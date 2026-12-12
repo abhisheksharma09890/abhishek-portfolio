@@ -307,7 +307,7 @@ export const tabs: Record<TabId, TabData> = {
       sub: 'of weekly hours',
       segs: [
         { c: G, t: 'Saved', v: '87.5%', p: 87.5 },
-        { c: N, t: 'Remaining', v: '12.5%', p: 12.5 },
+        { c: N, t: 'Remaining', v: 'the rest', p: 12.5 },
       ],
     },
     trend: {

@@ -87,6 +87,10 @@
     overflow: clip;
     padding-block: 56px 30px;
   }
+  .lazy .section:not([data-ready]) {
+    content-visibility: auto;
+    contain-intrinsic-height: auto 1500px;
+  }
   .eyebrow {
     display: flex;
     align-items: center;

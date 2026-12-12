@@ -123,7 +123,6 @@ function Badge({ r, i }: { r: Role; i: number }) {
                   {ui.back}
                 </button>
                 {site.linkedin ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- static export, 46px SVG
                   <img
                     src="/images/linkedin-qr.svg"
                     alt="QR code for my LinkedIn profile"

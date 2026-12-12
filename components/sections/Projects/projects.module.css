@@ -1,5 +1,7 @@
 .room {
   position: relative;
+  content-visibility: auto;
+  contain-intrinsic-height: auto 720px;
   overflow: hidden;
   border-radius: 28px;
   background: linear-gradient(180deg, #cfc9c0 0%, #e6e2db 14%, #ece9e3 58%, #cdc4b6 58.2%, #bfb4a4 100%);
@@ -87,6 +89,12 @@
   color: #fff;
 }
 
+@media (max-width: 479.98px) {
+  .dock svg {
+    display: none;
+  }
+}
+
 .slot {
   position: relative;
   max-width: 480px;
@@ -161,13 +169,15 @@
   margin-top: 10px;
 }
 .dots button {
-  padding: 9px 3px;
+  min-width: 26px;
+  padding: 11px 4px;
 }
 .dots button::before {
   content: '';
   display: block;
   height: 6px;
   width: 6px;
+  margin: auto;
   border-radius: 3px;
   background: rgba(18, 18, 18, 0.35);
   transition:

@@ -14,6 +14,7 @@
 }
 .scene {
   position: relative;
+  content-visibility: auto;
   height: calc(860px * var(--s));
   overflow: hidden;
   border-radius: 28px;
