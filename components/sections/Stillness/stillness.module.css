@@ -1,0 +1,321 @@
+.root {
+  background: linear-gradient(180deg, #f4f3ef 0%, #fbf6ee 30%, #f7f1e6 78%, #ffffff 93%, #f4f3ef 100%);
+}
+.track {
+  margin-top: 28px;
+  padding-inline: var(--gutter);
+}
+.stage {
+  position: relative;
+}
+.hall {
+  position: relative;
+  height: min(120vw, 560px);
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #e9dcc4 0%, #f6eedf 40%, #eadfcb 100%);
+  box-shadow: 0 40px 80px rgba(120, 96, 60, 0.28);
+}
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+.board {
+  display: none;
+}
+.tint {
+  position: absolute;
+  inset: 0;
+}
+.gold {
+  background: rgba(242, 190, 110, 0.16);
+}
+.blue {
+  background: rgba(150, 190, 230, 0.2);
+  opacity: 0;
+}
+.ray {
+  position: absolute;
+  top: -10%;
+  width: 12%;
+  height: 112%;
+  background: linear-gradient(180deg, rgba(255, 246, 214, 0.8), rgba(255, 246, 214, 0));
+  filter: blur(8px);
+  opacity: 0.5;
+}
+.mote {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff6d6;
+  box-shadow: 0 0 8px 2px rgba(242, 163, 58, 0.6);
+  opacity: 0;
+}
+.label {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  font: 500 10px var(--font-mono);
+  letter-spacing: 0.08em;
+  color: #4a3820;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+.intro {
+  color: #4a3820;
+  padding: 22px 4px 0;
+}
+.plaque {
+  position: relative;
+  margin-top: 18px;
+  text-align: center;
+  background: linear-gradient(180deg, #fffdf8, #f6eedf);
+  border: 1px solid #e2d3b6;
+  border-radius: 22px;
+  padding: 18px 20px 20px;
+  box-shadow: 0 24px 50px rgba(120, 96, 60, 0.2);
+}
+.gens {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: min(6px, 1vw);
+}
+.gen {
+  width: min(10px, 2vw);
+  height: min(10px, 2vw);
+  border-radius: 50%;
+  background: #b8a687;
+}
+.me {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f2a33a;
+  color: #121212;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    --s: clamp(0.6, min(calc((var(--vw) - 160) / 1280), calc((var(--vh) - 94) / 740)), 1.2);
+    width: calc(1280px * var(--s));
+    height: calc(740px * var(--s));
+    margin-inline: auto;
+  }
+  .hall {
+    height: 100%;
+    border-radius: 32px;
+  }
+  .board {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1280px;
+    height: 740px;
+    transform: scale(var(--s));
+    transform-origin: 0 0;
+    background: linear-gradient(180deg, #e9dcc4 0%, #f6eedf 40%, #eadfcb 100%);
+  }
+  .intro {
+    position: absolute;
+    left: 36px;
+    top: 32px;
+    padding: 14px 18px;
+    max-width: 400px;
+    border-radius: 18px;
+    background: rgba(250, 244, 232, 0.82);
+  }
+  .plaque {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    width: min(640px, 80%);
+    margin: 0;
+    translate: -50% 0;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .track {
+    height: calc(
+      clamp(0.6, min(calc((var(--vw) - 160) / 1280), calc((var(--vh) - 94) / 740)), 1.2) * 740px + 150vh
+    );
+  }
+  .stage {
+    position: sticky;
+    top: 80px;
+  }
+}
+
+/* Five carved columns */
+.columns {
+  margin-top: 40px;
+  display: grid;
+  gap: 24px;
+}
+.eq {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 20px;
+}
+.col {
+  position: relative;
+  height: 150px;
+  margin: 12px 10px 0;
+  border-radius: 6px 6px 2px 2px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 24px,
+      rgba(150, 128, 96, 0.25) 24px 26px,
+      transparent 26px 40px
+    ),
+    repeating-linear-gradient(90deg, rgba(150, 128, 96, 0.12) 0 2px, transparent 2px 14px),
+    linear-gradient(90deg, #efe6d6, #fffdf8 45%, #e7dcc8);
+  box-shadow: 0 18px 30px rgba(120, 96, 60, 0.18);
+}
+.col::before,
+.col span {
+  position: absolute;
+  background: linear-gradient(180deg, #fffdf8, #e3d6bf);
+}
+.col::before {
+  content: '';
+  inset: -12px -10px auto;
+  height: 18px;
+  border-radius: 4px;
+}
+.col::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--c), transparent);
+  opacity: 0.5;
+  transform: scaleY(0.35);
+  transform-origin: bottom;
+  transition: transform 0.5s;
+}
+.eq:hover .col::after {
+  transform: none;
+}
+.col span {
+  left: 50%;
+  top: 22px;
+  translate: -50% 0;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font: 600 11px var(--font-mono);
+  color: #6e5a3e;
+}
+.sub {
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (min-width: 900px) {
+  .columns {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .eq {
+    display: block;
+  }
+  .col {
+    height: 180px;
+    margin-inline: 12px;
+  }
+}
+
+/* Hand-over to the flight log */
+.out {
+  margin-top: 20px;
+}
+.out svg {
+  width: 100%;
+}
+.out [data-line] {
+  stroke-dasharray: 1;
+}
+.plane {
+  offset-path: path('M90 40C420 10 520 230 760 170S1180 20 1350 190');
+  offset-distance: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gold {
+    animation: day 18s ease-in-out infinite reverse;
+  }
+  .blue {
+    animation: day 18s ease-in-out infinite;
+  }
+  .ray {
+    animation: ray 7s ease-in-out infinite;
+  }
+  .mote {
+    animation: mote 7s linear infinite;
+  }
+  .me {
+    animation: glow 2s ease-out infinite;
+  }
+  @media (max-width: 1023.98px) {
+    .poster {
+      animation: burns 26s ease-in-out infinite alternate;
+    }
+  }
+}
+@keyframes day {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes ray {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+@keyframes mote {
+  20% {
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(30px, -140px);
+    opacity: 0;
+  }
+}
+@keyframes glow {
+  from {
+    box-shadow: 0 0 0 0 rgba(242, 163, 58, 0.7);
+  }
+  to {
+    box-shadow: 0 0 0 10px rgba(242, 163, 58, 0);
+  }
+}
+@keyframes burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.18);
+  }
+}
