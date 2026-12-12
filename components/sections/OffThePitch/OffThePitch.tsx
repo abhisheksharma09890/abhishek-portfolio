@@ -10,6 +10,8 @@ import s from './offThePitch.module.css';
 export function OffThePitch() {
   const root = useRef<HTMLElement>(null);
   const replay = useRef<(() => void) | null>(null);
+  // A press that lands before the scene is built is kept and played as soon as it is.
+  const pressed = useRef(false);
 
   useScene(root, ({ gsap, ScrollTrigger, el, desktop }) => {
     const q = gsap.utils.selector(el);
@@ -81,9 +83,20 @@ export function OffThePitch() {
       );
     tl.to({}, { duration: 4 });
 
+    // While a replay runs it owns the timeline; leftover scroll momentum must not cancel it.
+    let playing = false;
     const play = () => {
+      playing = true;
       tl.progress(0);
-      gsap.to(tl, { progress: 1, duration: desktop ? 4 : 3, ease: 'none', overwrite: true });
+      gsap.to(tl, {
+        progress: 1,
+        duration: desktop ? 4 : 3,
+        ease: 'none',
+        overwrite: true,
+        onComplete: () => {
+          playing = false;
+        },
+      });
     };
     replay.current = play;
 
@@ -93,13 +106,19 @@ export function OffThePitch() {
         trigger: track,
         start: 'top 35%',
         end: 'bottom bottom',
-        onUpdate: (t) =>
-          gsap.to(tl, { progress: t.progress, duration: 0.35, ease: 'power1.out', overwrite: true }),
-        onRefresh: (t) => tl.progress(t.progress),
+        onUpdate: (t) => {
+          if (playing) return;
+          gsap.to(tl, { progress: t.progress, duration: 0.35, ease: 'power1.out', overwrite: true });
+        },
+        onRefresh: (t) => {
+          if (!playing) tl.progress(t.progress);
+        },
       });
     } else {
       ScrollTrigger.create({ trigger: track, start: 'top 55%', once: true, onEnter: play });
     }
+    if (pressed.current) play();
+    pressed.current = false;
     return () => {
       replay.current = null;
       clock.style.removeProperty('--min');
@@ -155,7 +174,14 @@ export function OffThePitch() {
             <span className={s.hint} aria-hidden="true">
               {scene.hint}
             </span>
-            <button type="button" className={s.replay} onClick={() => replay.current?.()}>
+            <button
+              type="button"
+              className={s.replay}
+              onClick={() => {
+                if (replay.current) replay.current();
+                else pressed.current = true;
+              }}
+            >
               <RotateCcw size={15} strokeWidth={2.2} aria-hidden="true" />
               {scene.replay}
             </button>
