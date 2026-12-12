@@ -14,7 +14,7 @@ export function MotionRoot() {
         }),
       { rootMargin: '0px 0px -8% 0px' },
     );
-    document.querySelectorAll('.rise').forEach((n) => rise.observe(n));
+    document.querySelectorAll('.rise, [data-see]').forEach((n) => rise.observe(n));
 
     const live = new IntersectionObserver(
       (es) => es.forEach((e) => e.target.setAttribute('data-live', e.isIntersecting ? 'on' : 'off')),
