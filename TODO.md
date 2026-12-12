@@ -5,19 +5,14 @@ Edit the file named in the last column, push, and the site updates.
 
 ## Missing facts and links
 
-| Needed                                                         | Placeholder on the site         | Where to edit                           |
-| -------------------------------------------------------------- | ------------------------------- | --------------------------------------- |
-| Email address                                                  | `[ADD: email address]`          | `content/site.ts` → `email`             |
-| LinkedIn URL                                                   | `[ADD: LinkedIn URL]`           | `content/site.ts` → `linkedin`          |
-| LinkedIn QR code                                               | `[ADD: LinkedIn QR]`            | save as `public/images/linkedin-qr.svg` |
-| Résumé PDF                                                     | placeholder PDF                 | replace `public/resume.pdf`             |
-| GitHub or repo link for each project                           | `[ADD: GitHub link]`            | `content/projects.ts`                   |
-| Boardroom Brawlz: the brief and the team's call, plus own role | `[ADD: the brief and our call]` | `content/cases.ts`                      |
-| Perfora: own role                                              | `[ADD: my part]`                | `content/cases.ts`                      |
-| ISRO (IIRS) internship year                                    | `[ADD: year]`                   | `content/roles.ts`                      |
-| Masters' Union start year                                      | not shown                       | `content/roles.ts`                      |
-| Paste Motion: launch date                                      | `[ADD: launch date]`            | `content/projects.ts`                   |
-| Paste Motion: live link                                        | `[ADD: live link]`              | `content/projects.ts`                   |
+| Needed                                                         | Placeholder on the site         | Where to edit         |
+| -------------------------------------------------------------- | ------------------------------- | --------------------- |
+| GitHub or repo link for each project                           | `[ADD: GitHub link]`            | `content/projects.ts` |
+| Boardroom Brawlz: the brief and the team's call, plus own role | `[ADD: the brief and our call]` | `content/cases.ts`    |
+| Perfora: own role                                              | `[ADD: my part]`                | `content/cases.ts`    |
+| Masters' Union start year                                      | not shown                       | `content/roles.ts`    |
+| Paste Motion: launch date                                      | `[ADD: launch date]`            | `content/projects.ts` |
+| Paste Motion: live link                                        | `[ADD: live link]`              | `content/projects.ts` |
 
 ## Please confirm
 

@@ -96,7 +96,7 @@ export function Hero() {
             ))}
           </nav>
           <a className="pill pill-dark" href={site.resume}>
-            Résumé <ArrowUpRight size={14} aria-hidden="true" />
+            Resume <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </header>
 

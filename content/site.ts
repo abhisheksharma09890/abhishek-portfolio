@@ -1,12 +1,12 @@
-/** Links and identity. Anything still `null` renders as a visible placeholder and is listed in TODO.md. */
+/** Links and identity. */
 export const site = {
   name: 'Abhishek Sharma',
   title: 'Abhishek Sharma: Data → Decisions',
   description:
     "Category management, strategy and data. MBA at Masters' Union; ran a boutique hotel's P&L; 3 case finals in 2 months.",
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://abhishek-portfolio-v2.pages.dev',
-  email: null as string | null,
-  linkedin: null as string | null,
+  email: 'abhishek.sharma2027@mastersunion.org',
+  linkedin: 'https://www.linkedin.com/in/abhishek-sharma-176915195/',
   resume: '/resume.pdf',
 };
 

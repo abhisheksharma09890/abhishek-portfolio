@@ -36,8 +36,4 @@ export const flight = {
       failed: 'That did not go through. Your text is still here; please try again.',
     },
   },
-  footer: {
-    left: 'Built with Claude Code · © 2026 Abhishek Sharma',
-    right: 'Scroll to fly the route · hover the pass',
-  },
 };

@@ -122,18 +122,12 @@ function Badge({ r, i }: { r: Role; i: number }) {
                 >
                   {ui.back}
                 </button>
-                {site.linkedin ? (
-                  <img
-                    src="/images/linkedin-qr.svg"
-                    alt="QR code for my LinkedIn profile"
-                    width={46}
-                    height={46}
-                  />
-                ) : (
-                  <div className="max-w-[92px] text-center text-[10px]">
-                    <Copy>{ui.qr}</Copy>
-                  </div>
-                )}
+                <img
+                  src="/images/linkedin-qr.svg"
+                  alt="QR code for my LinkedIn profile"
+                  width={64}
+                  height={64}
+                />
               </div>
             </article>
           </div>
