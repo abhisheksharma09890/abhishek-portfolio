@@ -95,7 +95,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const address = 'abhishek.work/projects/';
+export const address = 'abhisheksharma.tech/projects/';
 export const placeholders = { repo: '[ADD: GitHub link]', live: '[ADD: live link]' };
 
 export const stats = [
