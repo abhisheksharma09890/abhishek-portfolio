@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { SectionFooter, SectionHeader, Stats, type Vars } from '@/components/ui';
+import { cue } from '@/components/sound/cue';
 import { useScene } from '@/components/motion/useScene';
 import { banners, footer, header, scene, stats } from '@/content/offThePitch';
 import { Player, Stadium } from './Stadium';
@@ -50,6 +51,7 @@ export function OffThePitch() {
         { keyframes: { opacity: [0, 1, 1, 0], scale: [0.4, 1.15, 1, 1.05] }, duration: 17 },
         25,
       );
+    tl.call(cue, ['kick'], 6).call(cue, ['goal'], 25);
     q(`.${s.conf}`).forEach((c: HTMLElement) =>
       tl.fromTo(
         c,
@@ -101,6 +103,16 @@ export function OffThePitch() {
     replay.current = play;
 
     const track = q(`.${s.track}`)[0];
+    // Walk out of the tunnel: the arch widens until the whole ground is in view.
+    gsap.fromTo(
+      q(`.${s.scene}`),
+      { clipPath: 'inset(12% 36% 0% 36% round 600px 600px 0px 0px)' },
+      {
+        clipPath: 'inset(-12% -12% -12% -12% round 28px 28px 28px 28px)',
+        ease: 'power1.in',
+        scrollTrigger: { trigger: track, start: 'top 88%', end: 'top 26%', scrub: 0.4 },
+      },
+    );
     if (desktop) {
       ScrollTrigger.create({
         trigger: track,

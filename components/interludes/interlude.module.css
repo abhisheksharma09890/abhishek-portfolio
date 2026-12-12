@@ -1,0 +1,238 @@
+/* The base is the still version: one picture with every line of text showing.
+   Scripted visitors who accept motion get the pinned scene further down. */
+.track {
+  --p: 0;
+  --in: 1;
+  --iris: 0;
+  position: relative;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  min-height: min(78svh, 760px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: 90px var(--gutter) 64px;
+  overflow: hidden;
+  color: #f4f3ef;
+  background: radial-gradient(ellipse 90% 80% at 50% 40%, #1d1a38, #0c0b16 75%);
+}
+.stage[data-scene='orbit'] {
+  background: radial-gradient(ellipse 70% 80% at 68% 46%, #16234a, #070912 72%);
+}
+.stage[data-scene='hush'] {
+  background: linear-gradient(180deg, #1b1740, #2b2358);
+}
+.canvas,
+.warm,
+.iris {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.warm,
+.iris,
+.rail {
+  display: none;
+}
+.lines {
+  display: grid;
+  gap: 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 6.4vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(7, 9, 18, 0.7);
+}
+.stage[data-scene='orbit'] .lines p {
+  max-width: 8.5em;
+}
+.lines p:nth-child(even) {
+  font-style: italic;
+}
+.hud {
+  display: grid;
+  justify-items: start;
+}
+.hud b {
+  font-family: var(--font-sans);
+  font-size: clamp(110px, 15vw, 220px);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--end);
+}
+.tag,
+.unit {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tag {
+  color: #f2a33a;
+  margin-bottom: 14px;
+}
+.unit {
+  margin-top: 14px;
+}
+.label {
+  position: absolute;
+  right: var(--gutter);
+  top: 84px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: #cfcbe6;
+}
+.paths {
+  position: absolute;
+  z-index: -1;
+  /* Sized and placed by height, like the globe it circles. */
+  left: calc(50% + 20svh);
+  top: 50%;
+  width: 107svh;
+  translate: -50% -50%;
+  fill: none;
+  stroke: #f2a33a;
+  stroke-width: 1.1;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) .track {
+    height: calc(var(--screens) * 100svh);
+    margin-bottom: calc(var(--over) * -100svh);
+  }
+  :global(.js) .stage {
+    position: sticky;
+    top: 0;
+    min-height: 0;
+    height: 100svh;
+    padding: 0;
+    /* The scene rises as a curved horizon and flattens as it fills the screen. */
+    border-radius: calc((1 - var(--in)) * 50vw) calc((1 - var(--in)) * 50vw) 0 0 /
+      calc((1 - var(--in)) * 22vh) calc((1 - var(--in)) * 22vh) 0 0;
+  }
+  :global(.js) .lines {
+    position: absolute;
+    left: max(var(--gutter), calc(50vw - 640px));
+    right: var(--gutter);
+    bottom: 11svh;
+  }
+  :global(.js) .lines p {
+    grid-area: 1 / 1;
+    align-self: end;
+    max-width: 12em;
+  }
+  :global(.js) .lines p:not(:first-child) {
+    opacity: 0;
+  }
+  :global(.js) .stage[data-scene='orbit'] .lines {
+    font-size: clamp(34px, 4.6vw, 74px);
+  }
+  :global(.js) .stage[data-scene='orbit'] .lines p {
+    max-width: 8.5em;
+  }
+  :global(.js) .stage[data-scene='hush'] .lines {
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+  :global(.js) .stage[data-scene='hush'] .lines p {
+    max-width: none;
+  }
+  .lines p[data-dark] {
+    color: #4a3517;
+    text-shadow: 0 0 34px #fbf6ee;
+  }
+  :global(.js) .hud {
+    position: absolute;
+    left: max(var(--gutter), calc(50vw - 640px));
+    top: 20svh;
+    opacity: 0;
+  }
+  /* Scaling starts from inside the foot of the "2", so the zoom ends in solid colour. */
+  .hud b {
+    transform-origin: 26% 86%;
+  }
+  .warm {
+    display: block;
+    background: radial-gradient(circle at 50% 50%, #fffaf0, #f7eddb 60%, #efe1c8);
+    opacity: clamp(0, (var(--p) - 0.16) * 4.5, 1);
+  }
+  .stage:not([data-scene='hush']) .warm {
+    display: none;
+  }
+  .iris {
+    display: block;
+    z-index: 3;
+    background: var(--end);
+  }
+  .stage[data-scene='signal'] .iris {
+    inset: auto;
+    left: 50%;
+    top: 44%;
+    width: 250vmax;
+    height: 250vmax;
+    margin: -125vmax;
+    border-radius: 50%;
+    transform: scale(var(--iris));
+  }
+  .stage:not([data-scene='signal']) .iris {
+    opacity: var(--iris);
+  }
+  .rail {
+    position: absolute;
+    display: block;
+    left: max(var(--gutter), calc(50vw - 640px));
+    right: max(var(--gutter), calc(50vw - 640px));
+    bottom: 5.5svh;
+    height: 1px;
+    background: rgba(150, 140, 190, 0.35);
+  }
+  .rail i {
+    position: absolute;
+    inset: 0;
+    background: #f2a33a;
+    transform: scaleX(var(--p));
+    transform-origin: 0 50%;
+  }
+  .label,
+  .rail {
+    opacity: clamp(0, 1 - var(--iris) * 8, 1);
+  }
+  .stage[data-scene='hush'] .label {
+    mix-blend-mode: normal;
+    color: color-mix(in srgb, #cfcbe6, #6e5230 calc(clamp(0, (var(--p) - 0.16) * 4.5, 1) * 100%));
+  }
+  .paths {
+    opacity: clamp(0, min((var(--p) - 0.18) * 12, (0.72 - var(--p)) * 12), 1);
+  }
+  .paths ellipse {
+    stroke-dasharray: 1;
+    stroke-dashoffset: clamp(0, 1 - (var(--p) - 0.18) * 4, 1);
+  }
+  .sat {
+    fill: #f2a33a;
+    stroke: none;
+    offset-path: path('M-345 0A345 92 0 0 1 345 0A345 92 0 0 1 -345 0Z');
+    animation: circle 9s linear infinite;
+  }
+}
+@media (max-width: 1023.98px) {
+  .paths {
+    display: none;
+  }
+}
+@keyframes circle {
+  to {
+    offset-distance: 100%;
+  }
+}

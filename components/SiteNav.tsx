@@ -3,6 +3,14 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { sections, site } from '@/content/site';
 
+/** Reading progress, drawn as a jittery trace that settles into a straight line by the end of the page. */
+const SIGNAL =
+  'M0 8' +
+  Array.from({ length: 180 }, (_, i) => {
+    const jitter = (((i * 7919 + i * i * 31) % 101) / 101 - 0.5) * 12 * (1 - i / 150);
+    return `L${(i + 1) * 8} ${(8 + (i < 150 ? jitter : 0)).toFixed(1)}`;
+  }).join('');
+
 /** Slides in once the hero has scrolled away; the hero carries its own nav. */
 export function SiteNav() {
   const [shown, setShown] = useState(false);
@@ -75,6 +83,9 @@ export function SiteNav() {
           </button>
         </div>
       </div>
+      <svg className="signal-line" viewBox="0 0 1440 14" preserveAspectRatio="none" aria-hidden="true">
+        <path d={SIGNAL} vectorEffect="non-scaling-stroke" />
+      </svg>
     </header>
   );
 }

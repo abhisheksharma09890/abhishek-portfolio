@@ -1,6 +1,8 @@
 'use client';
 import { useRef } from 'react';
 import { delay, Eyebrow, HeaderBlurb, type Vars } from '@/components/ui';
+import { Words } from '@/components/ui/Words';
+import { DotField } from '@/components/dots/DotField';
 import { useScene } from '@/components/motion/useScene';
 import { flight } from '@/content/flight';
 import { site } from '@/content/site';
@@ -29,10 +31,10 @@ export function Contact() {
       <div className={s.stage}>
         <div className={s.title}>
           <h2 className="display">
-            <span className="rise block">{flight.line1}</span>
-            <span className="rise block italic" style={delay(0.15)}>
+            <Words>{flight.line1}</Words>
+            <Words className="italic" start={2}>
               {flight.line2}
-            </span>
+            </Words>
           </h2>
           <p className="rise mt-4 text-[15.5px] text-muted" style={delay(0.3)}>
             {flight.sub}
@@ -40,6 +42,7 @@ export function Contact() {
         </div>
 
         <div className={s.board}>
+          <DotField scene="horizon" track={root} pinned={false} className={s.globe} />
           <svg className={s.route} viewBox="0 0 1440 1000" aria-hidden="true">
             <path
               d={ARC}

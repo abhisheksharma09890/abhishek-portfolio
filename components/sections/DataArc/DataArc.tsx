@@ -1,6 +1,7 @@
 'use client';
 import { useRef } from 'react';
 import { delay, Eyebrow, HeaderBlurb, SectionFooter, type Vars } from '@/components/ui';
+import { Words } from '@/components/ui/Words';
 import { useScene } from '@/components/motion/useScene';
 import { cta, example, footer, header, steps, sub, tiles } from '@/content/data';
 import { MiniChart } from './MiniChart';
@@ -65,10 +66,10 @@ export function DataArc() {
         </div>
         <div className={s.center}>
           <h2 className="display">
-            <span className="rise block">{header.line1}</span>
-            <span className="rise block italic" style={delay(0.15)}>
+            <Words>{header.line1}</Words>
+            <Words className="italic" start={2}>
               {header.line2}
-            </span>
+            </Words>
           </h2>
           <p className="rise mx-auto mt-4 max-w-[430px] text-[15.5px] text-muted" style={delay(0.3)}>
             {sub}
