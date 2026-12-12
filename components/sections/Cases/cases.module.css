@@ -1,0 +1,503 @@
+.root {
+  background: radial-gradient(ellipse 70% 40% at 50% 48%, #fff, #f4f3ef 70%);
+}
+.head {
+  position: relative;
+  text-align: center;
+  padding: 24px var(--gutter) 0;
+}
+.badge {
+  display: none;
+}
+.card {
+  width: 250px;
+  height: 384px;
+  background: #fff;
+  border: 1px solid #e8e6e0;
+  border-radius: 24px;
+  padding: 12px;
+  box-shadow: 0 24px 46px rgba(18, 18, 30, 0.1);
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s;
+}
+.art {
+  position: relative;
+  height: 150px;
+  flex: none;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.chip {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.deck {
+  margin-top: 34px;
+}
+.hand {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+.deal {
+  transform: rotate(var(--tilt));
+}
+.deal .card {
+  width: min(320px, 82vw);
+  height: auto;
+  min-height: 360px;
+  padding-bottom: 18px;
+}
+
+/* Art */
+.field {
+  width: 176px;
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 4px;
+  margin-top: 14px;
+}
+.field i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #a59ddb;
+  opacity: 0.22;
+}
+.field i[data-k] {
+  opacity: 1;
+  background: #121212;
+}
+.field i[data-k='me'] {
+  background: #5b4fb8;
+}
+.ladder {
+  position: relative;
+  width: 180px;
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  font: 500 9.5px var(--font-mono);
+}
+.ladder span {
+  height: 24px;
+  border: 1px dashed #b89a6a;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.ticket {
+  position: absolute;
+  right: 6px;
+  bottom: 2px;
+  background: #121212;
+  color: #fff;
+  border-radius: 6px;
+  padding: 4px 7px;
+  font-weight: 500;
+  transform: translateY(-68px);
+}
+.ok {
+  position: absolute;
+  right: -10px;
+  top: -18px;
+  background: #fff;
+  border: 1.5px solid #1e7a48;
+  color: #1e7a48;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-weight: 700;
+  transform: rotate(-8deg);
+}
+.ceiling {
+  position: relative;
+  width: 180px;
+  height: 116px;
+  align-self: end;
+  margin-top: 22px;
+}
+.ceiling::before {
+  content: '';
+  position: absolute;
+  inset: 40px 0 auto;
+  border-top: 2px dashed #b4462e;
+}
+.ceiling span {
+  position: absolute;
+  left: 0;
+  top: 22px;
+  font: 500 9.5px var(--font-mono);
+  color: #8e3420;
+}
+.ceiling b {
+  position: absolute;
+  left: 148px;
+  top: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.low,
+.high {
+  position: absolute;
+  bottom: 0;
+  width: 44px;
+  border-radius: 6px 6px 0 0;
+}
+.low {
+  left: 22px;
+  height: 64px;
+  background: #e7c7bc;
+}
+.high {
+  left: 96px;
+  height: 112px;
+  background: #121212;
+  transform-origin: bottom;
+}
+.crack {
+  position: absolute;
+  left: 88px;
+  top: 25px;
+}
+.seq {
+  position: relative;
+  width: 186px;
+  height: 100px;
+  margin-top: 38px;
+  font: 500 9px var(--font-mono);
+}
+.seq div {
+  display: flex;
+  justify-content: space-between;
+}
+.seq span {
+  background: #fff;
+  border-radius: 5px;
+  padding: 3px 5px;
+}
+.seq span[data-me] {
+  background: #121212;
+  color: #fff;
+}
+.seq i {
+  position: absolute;
+  width: 68px;
+  font-style: normal;
+  text-align: center;
+  line-height: 10px;
+}
+.seq em {
+  display: block;
+  height: 2px;
+  background: #2f5e9e;
+  margin-top: 1px;
+  transform-origin: left;
+}
+.seq [data-n='3'] em,
+.seq [data-n='4'] em {
+  background: #1e7a48;
+  transform-origin: right;
+}
+.quads {
+  width: 156px;
+  height: 100px;
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.quads span {
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+.quads small {
+  font: 400 9px var(--font-mono);
+}
+
+/* Five moves */
+.moves {
+  margin-top: 52px;
+}
+.lineOff,
+.lineOn {
+  position: absolute;
+  background: #dcd9d0;
+  left: 22px;
+  width: 1px;
+  top: 22px;
+  bottom: 40px;
+}
+.lineOn {
+  background: #121212;
+  transform-origin: left top;
+}
+.row {
+  position: relative;
+  display: grid;
+  gap: 22px;
+}
+.row li {
+  display: flex;
+  gap: 18px;
+}
+.num {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #121212;
+  background: #121212;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 500 13px var(--font-mono);
+}
+@media (min-width: 768px) {
+  .lineOff,
+  .lineOn {
+    inset: 22px 10% auto;
+    width: auto;
+    height: 1px;
+  }
+  .row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    text-align: center;
+  }
+  .row li {
+    display: block;
+    padding: 0 14px;
+  }
+  .num {
+    margin: 0 auto 14px;
+  }
+  .hand {
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+  }
+}
+@media (min-width: 1024px) {
+  .head {
+    margin-top: -58px;
+    padding-top: 0;
+    pointer-events: none;
+  }
+  .badge {
+    display: block;
+    position: absolute;
+    left: calc(50% + 300px);
+    top: 70px;
+  }
+  .deck {
+    --s: clamp(0.7, calc(var(--vw) / 1440), 1.25);
+    height: calc(490px * var(--s));
+  }
+  .hand {
+    display: block;
+    width: 0;
+    height: 0;
+    margin-left: 50%;
+    transform: scale(var(--s));
+  }
+  .deal {
+    position: absolute;
+    left: -125px;
+    top: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+  }
+  .deal .card {
+    width: 250px;
+    height: 384px;
+    min-height: 0;
+    padding: 12px;
+  }
+}
+@media (hover: hover) {
+  .deal:hover {
+    z-index: 9 !important;
+  }
+  .deal .card:hover {
+    transform: translateY(-22px) scale(1.04);
+    box-shadow: 0 36px 60px rgba(18, 18, 30, 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .field i:not([data-k]) {
+    animation: out 7s ease-in-out calc(var(--i) * 0.08s) infinite;
+  }
+  .field i[data-k='me'] {
+    animation: pulse 1.8s ease-out infinite;
+  }
+  .ticket {
+    animation: climb 6s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+  }
+  .ok {
+    animation: ok 6s ease-out infinite;
+  }
+  .high {
+    animation: burst 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .crack {
+    animation: crack 6s linear infinite;
+  }
+  .seq i[data-n='1'] em {
+    animation: a1 7s ease-out infinite;
+  }
+  .seq i[data-n='2'] em {
+    animation: a2 7s ease-out infinite;
+  }
+  .seq i[data-n='3'] em {
+    animation: a3 7s ease-out infinite;
+  }
+  .seq i[data-n='4'] em {
+    animation: a4 7s ease-out infinite;
+  }
+  .quads span {
+    animation: quad 6s linear var(--q) infinite;
+  }
+}
+@keyframes out {
+  0%,
+  10%,
+  100% {
+    opacity: 0.9;
+    transform: none;
+  }
+  35%,
+  92% {
+    opacity: 0.16;
+    transform: scale(0.5);
+  }
+}
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(91, 79, 184, 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 7px rgba(91, 79, 184, 0);
+  }
+}
+@keyframes climb {
+  0%,
+  12%,
+  100% {
+    transform: none;
+  }
+  30%,
+  40% {
+    transform: translateY(-34px);
+  }
+  58%,
+  92% {
+    transform: translateY(-68px);
+  }
+}
+@keyframes ok {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+    transform: rotate(-8deg) scale(1.8);
+  }
+  66%,
+  92% {
+    opacity: 1;
+    transform: rotate(-8deg);
+  }
+}
+@keyframes burst {
+  0%,
+  10%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  55%,
+  90% {
+    transform: none;
+  }
+}
+@keyframes crack {
+  0%,
+  35%,
+  100% {
+    opacity: 0;
+  }
+  40%,
+  90% {
+    opacity: 1;
+  }
+}
+@keyframes a1 {
+  0%,
+  4%,
+  100% {
+    transform: scaleX(0);
+  }
+  18%,
+  92% {
+    transform: none;
+  }
+}
+@keyframes a2 {
+  0%,
+  22%,
+  100% {
+    transform: scaleX(0);
+  }
+  36%,
+  92% {
+    transform: none;
+  }
+}
+@keyframes a3 {
+  0%,
+  40%,
+  100% {
+    transform: scaleX(0);
+  }
+  54%,
+  92% {
+    transform: none;
+  }
+}
+@keyframes a4 {
+  0%,
+  58%,
+  100% {
+    transform: scaleX(0);
+  }
+  72%,
+  92% {
+    transform: none;
+  }
+}
+@keyframes quad {
+  0%,
+  28%,
+  100% {
+    background: #fff;
+    color: #121212;
+  }
+  6%,
+  22% {
+    background: #121212;
+    color: #fff;
+  }
+}
