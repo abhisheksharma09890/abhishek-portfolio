@@ -126,17 +126,18 @@ test.describe('laptop only', () => {
     const replay = page.getByRole('button', { name: 'Replay the kick' });
     await replay.click();
     const last = page.getByTestId('banners').getByText('Tritiya Sopan, Stage III');
-    await expect
-      .poll(
-        () =>
-          last.evaluate((n) => {
-            let o = 1;
-            for (let e: Element | null = n; e; e = e.parentElement) o *= +getComputedStyle(e).opacity;
-            return o;
-          }),
-        { timeout: 8000 },
-      )
-      .toBeGreaterThan(0.95);
+    const opacity = () =>
+      last.evaluate((n) => {
+        let o = 1;
+        for (let e: Element | null = n; e; e = e.parentElement) o *= +getComputedStyle(e).opacity;
+        return o;
+      });
+    // The banners start raised, so first see them go down: otherwise this passes without a replay.
+    await expect.poll(opacity, { timeout: 10_000 }).toBeLessThan(0.05);
+    // Leftover scroll movement must not cancel the replay.
+    await page.mouse.move(720, 450);
+    await page.mouse.wheel(0, 20);
+    await expect.poll(opacity, { timeout: 10_000 }).toBeGreaterThan(0.95);
   });
 });
 
