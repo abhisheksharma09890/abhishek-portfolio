@@ -275,7 +275,7 @@
     opacity 0.35s,
     margin 0.35s;
 }
-html:not([data-night]) body:has(.site-nav[data-shown='true']) .sound:not(:hover, :focus-visible) .sound-word {
+html:not([data-night]) body:has(.site-nav[data-top='false']) .sound:not(:hover, :focus-visible) .sound-word {
   max-width: 0;
   margin-left: -9px;
   opacity: 0;
@@ -344,7 +344,7 @@ html:not([data-night]) body:has(.site-nav[data-shown='true']) .sound:not(:hover,
   initial-value: 90;
 }
 
-/* Sticky site nav: hidden over the hero, which has its own */
+/* One menu bar for the whole page. Only its backing and the colour of its type ever change. */
 .site-nav {
   position: fixed;
   inset: 0 0 auto;
@@ -352,20 +352,17 @@ html:not([data-night]) body:has(.site-nav[data-shown='true']) .sound:not(:hover,
   background: rgba(247, 246, 242, 0.86);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(18, 18, 18, 0.07);
-  transform: translateY(-110%);
-  visibility: hidden;
-  transition:
-    transform 0.45s var(--ease),
-    visibility 0.45s;
+  transition: 0.3s var(--ease);
 }
-.site-nav[data-shown='true'] {
-  transform: none;
-  visibility: visible;
+.site-nav[data-top='true'] {
+  background: transparent;
+  backdrop-filter: none;
+  border-color: transparent;
 }
 /* Over a dark scene the bar goes clear and its type turns light. */
 .site-nav,
 .site-nav * {
-  transition-property: transform, visibility, background-color, border-color, color;
+  transition-property: transform, background-color, border-color, color;
 }
 [data-night] .site-nav {
   color: #f4f3ef;
@@ -380,20 +377,6 @@ html:not([data-night]) body:has(.site-nav[data-shown='true']) .sound:not(:hover,
 [data-night] .site-nav .pill-dark {
   color: #121212;
   background: #f4f3ef;
-}
-@media (min-width: 1024px) {
-  [data-night] .site-links {
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.16);
-  }
-  [data-night] .site-links a {
-    color: #e6e3f5;
-  }
-  [data-night] .site-links a[aria-current],
-  [data-night] .site-links a:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.16);
-  }
 }
 .signal-line {
   position: absolute;
@@ -436,12 +419,11 @@ html:not([data-night]) body:has(.site-nav[data-shown='true']) .sound:not(:hover,
   transition: background 0.25s;
 }
 .site-links a:hover {
-  background: #fff;
+  background: #f1eeff;
 }
 .site-links a[aria-current] {
   background: #e9e4ff;
   color: #3f3399;
-  font-weight: 500;
 }
 @media (max-width: 1023.98px) {
   .site-links[data-open='true'] {
@@ -464,7 +446,7 @@ html:not([data-night]) body:has(.site-nav[data-shown='true']) .sound:not(:hover,
     display: flex;
     padding: 4px;
     font-size: 13px;
-    background: rgba(255, 255, 255, 0.65);
+    background: #fff;
     border: 1px solid #e6deff;
     border-radius: 999px;
   }

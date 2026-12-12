@@ -11,27 +11,31 @@ const SIGNAL =
     return `L${(i + 1) * 8} ${(8 + (i < 150 ? jitter : 0)).toFixed(1)}`;
   }).join('');
 
-/** Slides in once the hero has scrolled away; the hero carries its own nav. */
+/** The one menu bar, in the same place with the same links from the hero to the end of the page. */
 export function SiteNav() {
-  const [shown, setShown] = useState(false);
+  const [top, setTop] = useState(true);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
 
   useEffect(() => {
-    const hero = new IntersectionObserver(([e]) => setShown(!e.isIntersecting), {
-      rootMargin: '-72px 0px 0px',
-    });
-    hero.observe(document.getElementById('top')!);
-    // A thin band across the middle of the screen decides which section is current.
+    const scroll = () => setTop(scrollY < 12);
+    scroll();
+    addEventListener('scroll', scroll, { passive: true });
+    // A thin band across the middle of the screen decides which section is current. Sections slide over
+    // the scene before them, so when two meet the band the later one wins. Scenes mark no section.
+    const parts = [...document.querySelectorAll<HTMLElement>('main > *')];
+    const inBand = new Set<Element>();
     const spy = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      {
-        rootMargin: '-45% 0px -54% 0px',
+      (es) => {
+        es.forEach((e) => (e.isIntersecting ? inBand.add(e.target) : inBand.delete(e.target)));
+        const now = parts.findLast((x) => inBand.has(x));
+        if (now) setActive(now.id);
       },
+      { rootMargin: '-45% 0px -54% 0px' },
     );
-    sections.forEach((x) => spy.observe(document.getElementById(x.id)!));
+    parts.forEach((x) => spy.observe(x));
     return () => {
-      hero.disconnect();
+      removeEventListener('scroll', scroll);
       spy.disconnect();
     };
   }, []);
@@ -48,7 +52,7 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header className="site-nav" data-shown={shown} inert={!shown} data-testid="site-nav">
+    <header className="site-nav" data-top={top} data-testid="site-nav">
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <a href="#top" className="shrink-0 text-[16px] font-semibold tracking-tight">
           {site.name}
