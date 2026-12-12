@@ -1,0 +1,212 @@
+/* No opacity, filter or blend mode on anything from .scene down to a 3D child: it would flatten the hall. */
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 900px;
+  perspective-origin: 50% 40%;
+}
+.world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(760px);
+}
+.world > *,
+.row > *,
+.pillar > * {
+  position: absolute;
+}
+.row,
+.pillar {
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.ceiling,
+.floor {
+  left: -900px;
+  width: 1800px;
+  height: 3000px;
+  transform-origin: 50% 0;
+  transform: translateZ(500px) rotateX(-90deg);
+}
+/* Concentric carved rings close on the pendant above the platform. */
+.ceiling {
+  top: -300px;
+  background:
+    radial-gradient(
+      circle 280px at 900px 1900px,
+      transparent 0 60px,
+      rgba(150, 128, 96, 0.3) 61px 63px,
+      rgba(255, 250, 240, 0.9) 64px 90px,
+      rgba(150, 128, 96, 0.3) 91px 93px,
+      rgba(255, 250, 240, 0.9) 94px 130px,
+      rgba(150, 128, 96, 0.3) 131px 133px,
+      rgba(255, 250, 240, 0.9) 134px 175px,
+      rgba(150, 128, 96, 0.35) 176px 178px,
+      rgba(240, 230, 212, 0.9) 179px 230px,
+      rgba(150, 128, 96, 0.35) 231px 233px,
+      transparent 234px
+    ),
+    repeating-linear-gradient(0deg, transparent 0 196px, rgba(150, 128, 96, 0.22) 196px 200px),
+    repeating-linear-gradient(90deg, #eadfcb 0 238px, #d8cab0 238px 242px);
+}
+.floor {
+  top: 260px;
+  background:
+    linear-gradient(0deg, transparent, rgba(255, 255, 255, 0.5)),
+    repeating-linear-gradient(90deg, transparent 0 120px, rgba(150, 128, 96, 0.2) 120px 122px),
+    repeating-linear-gradient(0deg, #f3ecdf 0 120px, #e2d6c2 120px 122px);
+}
+.front,
+.cheek {
+  left: -28px;
+  top: -300px;
+  width: 56px;
+  height: 560px;
+}
+.front {
+  transform: translateZ(28px);
+  box-shadow: inset 0 0 0 1px rgba(150, 128, 96, 0.18);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 34px,
+      rgba(150, 128, 96, 0.28) 34px 36px,
+      rgba(255, 255, 255, 0.6) 36px 40px,
+      transparent 40px 70px
+    ),
+    repeating-linear-gradient(90deg, rgba(150, 128, 96, 0.18) 0 2px, transparent 2px 9px),
+    linear-gradient(90deg, #efe6d6, #fffdf8 45%, #e7dcc8);
+}
+/* No two pillars alike: vary the carving a little across each row. */
+.pillar:nth-of-type(3n) .front {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 52px,
+      rgba(150, 128, 96, 0.3) 52px 54px,
+      rgba(255, 255, 255, 0.7) 54px 60px,
+      rgba(150, 128, 96, 0.22) 60px 61px,
+      transparent 61px 84px
+    ),
+    repeating-linear-gradient(90deg, rgba(150, 128, 96, 0.16) 0 3px, transparent 3px 14px),
+    linear-gradient(90deg, #efe6d6, #fffdf8 45%, #e7dcc8);
+}
+.cheek {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 34px,
+      rgba(120, 100, 70, 0.25) 34px 36px,
+      transparent 36px 70px
+    ),
+    linear-gradient(90deg, #dccfb8, #cbbc9f);
+}
+.cap {
+  left: -44px;
+  top: -300px;
+  width: 88px;
+  height: 34px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fffdf8, #e3d6bf);
+  box-shadow: 0 6px 10px rgba(120, 96, 60, 0.15);
+  transform: translateZ(34px);
+}
+.base {
+  left: -40px;
+  top: 222px;
+  width: 80px;
+  height: 38px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f3eadb, #d9cbb1);
+  transform: translateZ(34px);
+}
+.arch {
+  left: -658px;
+  top: -300px;
+  max-width: none;
+  transform: translateZ(30px);
+}
+.pendant {
+  left: -60px;
+  top: -300px;
+  transform: translateZ(-1400px);
+}
+.pend {
+  transform-origin: 50% 0;
+}
+.plinth {
+  left: -230px;
+  top: 216px;
+  width: 460px;
+  height: 44px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fffdf8, #dccdb2);
+  box-shadow: 0 10px 20px rgba(120, 96, 60, 0.2);
+  transform: translateZ(-1330px);
+}
+.plinthTop {
+  left: -230px;
+  top: 216px;
+  width: 460px;
+  height: 70px;
+  transform-origin: 50% 0;
+  transform: translateZ(-1330px) rotateX(-90deg);
+  background: linear-gradient(180deg, #f6eedf, #e9dcc4);
+}
+.priest {
+  left: -170px;
+  top: -136px;
+  transform: translateZ(-1360px);
+}
+.torso {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .torso {
+    animation: breathe 6s ease-in-out infinite;
+  }
+  .aura {
+    animation: aura 6s ease-in-out infinite;
+  }
+  .pend {
+    animation: sway 8s ease-in-out infinite;
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scaleY(1.035);
+  }
+}
+@keyframes aura {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
