@@ -1,0 +1,25 @@
+export const hero = {
+  words: ['From', 'raw', 'data'],
+  line2: 'to the right call.',
+  sub: "I'm Abhishek. I build the dashboard, then make the decision it points to. Engineer by degree, hotel operator by trade, MBA by choice.",
+  ctaWork: 'See the work',
+  ctaCall: 'Book a call',
+  badge: 'DATA · DASHBOARDS · DECISIONS · ',
+  left: { title: ['Turn rows', 'into signal.'], body: 'Query, clean, chart: SQL, Python, Tableau, Excel.' },
+  right: {
+    chips: ['IIMB', 'PF', 'PR', '+'],
+    title: ['Finalist,', 'three times.'],
+    body: "IIM Bangalore, Pepperfry and Perfora case finals, Oct–Nov '26.",
+  },
+  proof: { big: 'Top 10 of 496 teams', small: 'Boardroom Brawlz · IIM Bangalore' },
+  motto: ['Less noise.', 'More decisions.'],
+  orbit: [
+    { k: '01', t: 'Query', s: 'SQL', bg: '#DCEBFB', c: '#2468AB', icon: 'database' },
+    { k: '02', t: 'Clean', s: 'Python · Pandas', bg: '#D6F2E1', c: '#1A7A43', icon: 'code' },
+    { k: '03', t: 'Model', s: 'Excel', bg: '#FFE6C2', c: '#A85A0E', icon: 'table' },
+    { k: '04', t: 'See', s: 'Tableau dashboards', bg: '#E4DEFF', c: '#5B4FB8', icon: 'chart' },
+    { k: '05', t: 'Price', s: 'seasonal ADR tiers', bg: '#FBDDE9', c: '#B23569', icon: 'tag' },
+    { k: '06', t: 'Decide', s: '4Ps · category', bg: '#F6E7C4', c: '#8A5F12', icon: 'target' },
+    { k: '07', t: 'Ship', s: 'Claude Code · deployed', bg: '#E8E6E0', c: '#3A3A40', icon: 'ship' },
+  ],
+} as const;
