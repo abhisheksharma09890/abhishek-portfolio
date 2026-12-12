@@ -17,14 +17,23 @@ export function OffThePitch() {
     const tl = gsap.timeline({ paused: true });
     const clock = q(`.${s.clock}`)[0] as HTMLElement;
     const match = { min: 0 };
-    tl.to(match, { min: 90, duration: 30, onUpdate: () => clock.style.setProperty('--min', `${Math.round(match.min)}`) }, 0)
+    tl.to(
+      match,
+      { min: 90, duration: 30, onUpdate: () => clock.style.setProperty('--min', `${Math.round(match.min)}`) },
+      0,
+    )
       .fromTo(
         q(`.${s.leg}`),
         { rotation: -30 },
         { keyframes: { rotation: [-30, -55, 38, 8], easeEach: 'power1.inOut' }, duration: 8 },
         2,
       )
-      .fromTo(q(`.${s.ball}`), { offsetDistance: '0%' }, { offsetDistance: '100%', duration: 20, ease: 'power1.out' }, 6)
+      .fromTo(
+        q(`.${s.ball}`),
+        { offsetDistance: '0%' },
+        { offsetDistance: '100%', duration: 20, ease: 'power1.out' },
+        6,
+      )
       .fromTo(q(`.${s.depth}`), { scale: 1 }, { scale: 0.42, duration: 20, ease: 'power1.out' }, 6)
       .fromTo(q(`.${s.spin}`), { rotation: 0 }, { rotation: 1080, duration: 20, ease: 'power1.out' }, 6)
       .fromTo(
@@ -62,7 +71,13 @@ export function OffThePitch() {
       );
     else
       cloths.forEach((b: Element) =>
-        gsap.from(b, { opacity: 0, y: 70, duration: 0.8, ease: 'back.out(1.4)', scrollTrigger: { trigger: b, start: 'top 92%' } }),
+        gsap.from(b, {
+          opacity: 0,
+          y: 70,
+          duration: 0.8,
+          ease: 'back.out(1.4)',
+          scrollTrigger: { trigger: b, start: 'top 92%' },
+        }),
       );
     tl.to({}, { duration: 4 });
 
@@ -78,7 +93,8 @@ export function OffThePitch() {
         trigger: track,
         start: 'top 35%',
         end: 'bottom bottom',
-        onUpdate: (t) => gsap.to(tl, { progress: t.progress, duration: 0.35, ease: 'power1.out', overwrite: true }),
+        onUpdate: (t) =>
+          gsap.to(tl, { progress: t.progress, duration: 0.35, ease: 'power1.out', overwrite: true }),
         onRefresh: (t) => tl.progress(t.progress),
       });
     } else {
@@ -114,10 +130,16 @@ export function OffThePitch() {
                 <li
                   key={b.title}
                   className={s.ban}
-                  style={{ '--x': `${b.x}px`, '--y': `${b.y}px`, '--w': `${b.w}px`, '--rot': `${b.r}deg` } as Vars}
+                  style={
+                    { '--x': `${b.x}px`, '--y': `${b.y}px`, '--w': `${b.w}px`, '--rot': `${b.r}deg` } as Vars
+                  }
                 >
                   <div className={s.sway} style={{ animationDelay: `${i * -0.7}s` }}>
-                    <div className={s.cloth} data-main={i === 0} style={{ background: b.bg, color: b.light ? '#fff' : '#121212' }}>
+                    <div
+                      className={s.cloth}
+                      data-main={i === 0}
+                      style={{ background: b.bg, color: b.light ? '#fff' : '#121212' }}
+                    >
                       <div className={s.tag}>{b.tag}</div>
                       <h3>{b.title}</h3>
                       <p>{b.text}</p>

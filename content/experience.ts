@@ -15,13 +15,22 @@ export const header: HeaderCopy = {
     'A 20-room heritage hotel has everything a category manager runs: a range to curate, a price ladder, perishable inventory, trade partners and promotions. The numbers are real; the 3D model is stylised.',
   note: '6 category levers, one P&L',
 };
-export const footer = { left: 'The hotel was my first category', right: 'Switch levers · click a zone · change the view' };
+export const footer = {
+  left: 'The hotel was my first category',
+  right: 'Switch levers · click a zone · change the view',
+};
 
 export type TabId = 'category' | 'assortment' | 'pricing' | 'inventory' | 'promotions' | 'growth';
 export type ZoneId = 'rooms' | 'exp' | 'cafe' | 'kitchen' | 'out' | 'in';
 
 type Kpi = { label: string; value: string; before: string; delta: string; down?: boolean };
-const k = (label: string, value: string, before: string, delta: string, down = false): Kpi => ({ label, value, before, delta, down });
+const k = (label: string, value: string, before: string, delta: string, down = false): Kpi => ({
+  label,
+  value,
+  before,
+  delta,
+  down,
+});
 
 export type TabData = {
   label: string;
@@ -33,10 +42,30 @@ export type TabData = {
   kpis: Kpi[];
   /** pct / p / h are drawing sizes for the meter, ring and bars. */
   health: { title: string; value: string; pct: number; legend: { c: string; t: string; v: string }[] };
-  donut: { title: string; center: string; sub: string; note?: string; segs: { c: string; t: string; v: string; p: number }[] };
-  trend: { title: string; value: string; delta: string; note?: string; bars: { t: string; v: string; h: number; c: string }[] };
+  donut: {
+    title: string;
+    center: string;
+    sub: string;
+    note?: string;
+    segs: { c: string; t: string; v: string; p: number }[];
+  };
+  trend: {
+    title: string;
+    value: string;
+    delta: string;
+    note?: string;
+    bars: { t: string; v: string; h: number; c: string }[];
+  };
   table: { title: string; cols: [string, string, string]; rows: [string, string, string][] };
-  mid: { title: string; big: string; sub: string; pct: number; oppTitle: string; oppNum: string; oppSub: string };
+  mid: {
+    title: string;
+    big: string;
+    sub: string;
+    pct: number;
+    oppTitle: string;
+    oppNum: string;
+    oppSub: string;
+  };
   actions: string[];
 };
 
@@ -94,8 +123,21 @@ export const tabs: Record<TabId, TabData> = {
         ['Specialty coffee', 'New launch', 'AOV +30%'],
       ],
     },
-    mid: { title: 'Team & operations', big: '35', sub: 'people led across rooms, F&B and ops', pct: 100, oppTitle: 'Reporting time', oppNum: '−87.5%', oppSub: '8+ KPIs in one AI dashboard' },
-    actions: ['Signed 20+ tour-operator & referral partners', 'Split one flat rate into two seasonal tiers', 'Launched the only authentic-bean coffee in Ranakpur', 'Built an AI KPI dashboard for 8+ KPIs'],
+    mid: {
+      title: 'Team & operations',
+      big: '35',
+      sub: 'people led across rooms, F&B and ops',
+      pct: 100,
+      oppTitle: 'Reporting time',
+      oppNum: '−87.5%',
+      oppSub: '8+ KPIs in one AI dashboard',
+    },
+    actions: [
+      'Signed 20+ tour-operator & referral partners',
+      'Split one flat rate into two seasonal tiers',
+      'Launched the only authentic-bean coffee in Ranakpur',
+      'Built an AI KPI dashboard for 8+ KPIs',
+    ],
   },
   assortment: {
     label: 'Assortment',
@@ -153,8 +195,21 @@ export const tabs: Record<TabId, TabData> = {
         ['Specialty coffee ×8', 'New launch', 'AOV +30%'],
       ],
     },
-    mid: { title: 'Assortment health', big: '80%', sub: 'room range live (20 of 25)', pct: 80, oppTitle: 'Range extension', oppNum: '5', oppSub: 'terrace rooms in build' },
-    actions: ['Curated 10+ off-season experiences', 'Added an 8-drink specialty-coffee menu', 'Got 90%+ of tour operators to adopt it', 'Planned 5 terrace rooms as a range extension'],
+    mid: {
+      title: 'Assortment health',
+      big: '80%',
+      sub: 'room range live (20 of 25)',
+      pct: 80,
+      oppTitle: 'Range extension',
+      oppNum: '5',
+      oppSub: 'terrace rooms in build',
+    },
+    actions: [
+      'Curated 10+ off-season experiences',
+      'Added an 8-drink specialty-coffee menu',
+      'Got 90%+ of tour operators to adopt it',
+      'Planned 5 terrace rooms as a range extension',
+    ],
   },
   pricing: {
     label: 'Pricing',
@@ -207,8 +262,21 @@ export const tabs: Record<TabId, TabData> = {
         ['Diwali / NYE package', '₹12,000', '₹16,000'],
       ],
     },
-    mid: { title: 'Price realisation', big: '+6.7%', sub: 'ADR: ₹6,986 → ₹7,452', pct: 67, oppTitle: 'Bundles', oppNum: '10+', oppSub: 'experiences paired with off-season stays' },
-    actions: ['Mapped demand into two clear seasons', 'Priced summer and winter rate tiers', 'Built meal-plan and festive-package rungs', 'Paired the off-season with experiences'],
+    mid: {
+      title: 'Price realisation',
+      big: '+6.7%',
+      sub: 'ADR: ₹6,986 → ₹7,452',
+      pct: 67,
+      oppTitle: 'Bundles',
+      oppNum: '10+',
+      oppSub: 'experiences paired with off-season stays',
+    },
+    actions: [
+      'Mapped demand into two clear seasons',
+      'Priced summer and winter rate tiers',
+      'Built meal-plan and festive-package rungs',
+      'Paired the off-season with experiences',
+    ],
   },
   inventory: {
     label: 'Inventory',
@@ -260,8 +328,21 @@ export const tabs: Record<TabId, TabData> = {
         ['F&B cost controls', 'Manvaar + Café', '−15% leakage'],
       ],
     },
-    mid: { title: 'Shrink control', big: '−15%', sub: 'food-cost leakage across 2 outlets', pct: 15, oppTitle: 'Savings', oppNum: '₹2L', oppSub: 'a year' },
-    actions: ['Pulled 8+ scattered KPIs into one AI view', 'Re-ranked receivables so we chased the right invoice', 'Tightened F&B costing at Manvaar and Café Italiano', 'Tracked room-nights as perishable stock'],
+    mid: {
+      title: 'Shrink control',
+      big: '−15%',
+      sub: 'food-cost leakage across 2 outlets',
+      pct: 15,
+      oppTitle: 'Savings',
+      oppNum: '₹2L',
+      oppSub: 'a year',
+    },
+    actions: [
+      'Pulled 8+ scattered KPIs into one AI view',
+      'Re-ranked receivables so we chased the right invoice',
+      'Tightened F&B costing at Manvaar and Café Italiano',
+      'Tracked room-nights as perishable stock',
+    ],
   },
   promotions: {
     label: 'Promotions',
@@ -306,8 +387,21 @@ export const tabs: Record<TabId, TabData> = {
         ['Coffee via operators', 'Trade adoption', '90%+'],
       ],
     },
-    mid: { title: 'Channel shift', big: '43%', sub: 'of bookings now via partners, not OTAs', pct: 43, oppTitle: 'Partners', oppNum: '20+', oppSub: 'signed' },
-    actions: ['Spotted OTA commission eating the margin', 'Signed 20+ tour-operator & referral partners', 'Hosted creator stays (112K reach)', 'Kept ratings at 4.8 Google / 4.9 TripAdvisor'],
+    mid: {
+      title: 'Channel shift',
+      big: '43%',
+      sub: 'of bookings now via partners, not OTAs',
+      pct: 43,
+      oppTitle: 'Partners',
+      oppNum: '20+',
+      oppSub: 'signed',
+    },
+    actions: [
+      'Spotted OTA commission eating the margin',
+      'Signed 20+ tour-operator & referral partners',
+      'Hosted creator stays (112K reach)',
+      'Kept ratings at 4.8 Google / 4.9 TripAdvisor',
+    ],
   },
   growth: {
     label: 'Growth',
@@ -360,8 +454,21 @@ export const tabs: Record<TabId, TabData> = {
         ['Penetration', 'Off-season experiences', 'Occ. +20%'],
       ],
     },
-    mid: { title: 'Category size', big: '₹1.2 Cr', sub: 'annual revenue under my office', pct: 100, oppTitle: 'Team', oppNum: '35', oppSub: 'people led' },
-    actions: ['Grew ADR with seasonal tiers', 'Grew basket size with a premium coffee line', 'Filled the off-season with experiences', 'Kept 90% of HNI/CXO guests coming back'],
+    mid: {
+      title: 'Category size',
+      big: '₹1.2 Cr',
+      sub: 'annual revenue under my office',
+      pct: 100,
+      oppTitle: 'Team',
+      oppNum: '35',
+      oppSub: 'people led',
+    },
+    actions: [
+      'Grew ADR with seasonal tiers',
+      'Grew basket size with a premium coffee line',
+      'Filled the off-season with experiences',
+      'Kept 90% of HNI/CXO guests coming back',
+    ],
   },
 };
 export const tabIds = Object.keys(tabs) as TabId[];
@@ -384,12 +491,102 @@ export type Zone = {
   res: string;
 };
 export const zones: Record<ZoneId, Zone> = {
-  rooms: { tab: 'pricing', x: 195, y: 75, h: 150, foot: [54, 54, 282, 46], c: '#5B4FB8', ring: '#8A7FD6', role: 'AISLE A1 · CORE RANGE', name: 'Rooms ×20 (+5 coming)', val: 'ADR ₹7,452', delta: '▲ 6.7%', lever: 'Pricing', what: 'Two seasonal rate tiers', res: 'ADR +6.7%' },
-  exp: { tab: 'assortment', x: 195, y: 205, h: 126, foot: [54, 184, 282, 46], c: '#1E7A48', ring: '#6FCF97', role: 'AISLE A2 · SEASONAL', name: 'Experiences ×10+', val: 'Off-season occ.', delta: '▲ 20%', lever: 'Assortment', what: 'Curated off-season range', res: 'Occupancy +20%' },
-  cafe: { tab: 'growth', x: 426, y: 158, h: 96, foot: [374, 106, 104, 104], c: '#A85A0E', ring: '#F2A33A', role: 'ENDCAP · NEW LAUNCH', name: 'Specialty coffee ×8', val: 'AOV', delta: '▲ 30%', lever: 'Growth', what: 'Premium add-on, only one in Ranakpur', res: 'AOV +30%' },
-  kitchen: { tab: 'inventory', x: 610, y: 62, h: 170, foot: [514, 34, 198, 56], c: '#7E5A12', ring: '#C9A26B', role: 'BACK OF HOUSE · STOCK', name: 'F&B stockroom', val: 'Leakage', delta: '▼ 15%', lever: 'Inventory', what: 'F&B costing at 2 outlets', res: '₹2L saved a year' },
-  out: { tab: 'category', x: 610, y: 322, h: 96, foot: [514, 294, 192, 56], c: '#B23569', ring: '#F28DB2', role: 'CHECKOUT · SHOPPER VOICE', name: 'Reviews & repeat', val: '4.9★', delta: '90% repeat', lever: 'Category', what: 'Guest experience across the stay', res: 'Top 10% globally' },
-  in: { tab: 'promotions', x: 106, y: 402, h: 64, foot: [4, 348, 204, 108], c: '#2468AB', ring: '#5AA9E6', role: 'TRADE DOCK · CHANNEL', name: 'Partners ×20+', val: '43%', delta: 'of bookings', lever: 'Promotions', what: 'Tour-operator & referral deals', res: '43% of bookings' },
+  rooms: {
+    tab: 'pricing',
+    x: 195,
+    y: 75,
+    h: 150,
+    foot: [54, 54, 282, 46],
+    c: '#5B4FB8',
+    ring: '#8A7FD6',
+    role: 'AISLE A1 · CORE RANGE',
+    name: 'Rooms ×20 (+5 coming)',
+    val: 'ADR ₹7,452',
+    delta: '▲ 6.7%',
+    lever: 'Pricing',
+    what: 'Two seasonal rate tiers',
+    res: 'ADR +6.7%',
+  },
+  exp: {
+    tab: 'assortment',
+    x: 195,
+    y: 205,
+    h: 126,
+    foot: [54, 184, 282, 46],
+    c: '#1E7A48',
+    ring: '#6FCF97',
+    role: 'AISLE A2 · SEASONAL',
+    name: 'Experiences ×10+',
+    val: 'Off-season occ.',
+    delta: '▲ 20%',
+    lever: 'Assortment',
+    what: 'Curated off-season range',
+    res: 'Occupancy +20%',
+  },
+  cafe: {
+    tab: 'growth',
+    x: 426,
+    y: 158,
+    h: 96,
+    foot: [374, 106, 104, 104],
+    c: '#A85A0E',
+    ring: '#F2A33A',
+    role: 'ENDCAP · NEW LAUNCH',
+    name: 'Specialty coffee ×8',
+    val: 'AOV',
+    delta: '▲ 30%',
+    lever: 'Growth',
+    what: 'Premium add-on, only one in Ranakpur',
+    res: 'AOV +30%',
+  },
+  kitchen: {
+    tab: 'inventory',
+    x: 610,
+    y: 62,
+    h: 170,
+    foot: [514, 34, 198, 56],
+    c: '#7E5A12',
+    ring: '#C9A26B',
+    role: 'BACK OF HOUSE · STOCK',
+    name: 'F&B stockroom',
+    val: 'Leakage',
+    delta: '▼ 15%',
+    lever: 'Inventory',
+    what: 'F&B costing at 2 outlets',
+    res: '₹2L saved a year',
+  },
+  out: {
+    tab: 'category',
+    x: 610,
+    y: 322,
+    h: 96,
+    foot: [514, 294, 192, 56],
+    c: '#B23569',
+    ring: '#F28DB2',
+    role: 'CHECKOUT · SHOPPER VOICE',
+    name: 'Reviews & repeat',
+    val: '4.9★',
+    delta: '90% repeat',
+    lever: 'Category',
+    what: 'Guest experience across the stay',
+    res: 'Top 10% globally',
+  },
+  in: {
+    tab: 'promotions',
+    x: 106,
+    y: 402,
+    h: 64,
+    foot: [4, 348, 204, 108],
+    c: '#2468AB',
+    ring: '#5AA9E6',
+    role: 'TRADE DOCK · CHANNEL',
+    name: 'Partners ×20+',
+    val: '43%',
+    delta: 'of bookings',
+    lever: 'Promotions',
+    what: 'Tour-operator & referral deals',
+    res: '43% of bookings',
+  },
 };
 export const zoneIds = Object.keys(zones) as ZoneId[];
 

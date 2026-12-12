@@ -40,7 +40,11 @@ export const projects: Project[] = [
     quote: 'Never leave a guest unanswered.',
     role: 'Founder · built end to end',
     where: 'Next.js · Supabase · Claude API',
-    story: ['AI drafts replies to Google reviews', 'Owner approves in one tap', 'Insights layer is what they pay for'],
+    story: [
+      'AI drafts replies to Google reviews',
+      'Owner approves in one tap',
+      'Insights layer is what they pay for',
+    ],
     stack: ['Next.js', 'Supabase', 'Vercel', 'Claude API', 'Google Business Profile API'],
     proof: ['2 paying customers', '₹0 ad spend', 'Launched Nov 2026'],
     bg: 'linear-gradient(160deg,#FBE6EE,#F6D9F2 60%,#ECE8FF)',

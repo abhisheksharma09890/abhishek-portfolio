@@ -12,7 +12,10 @@ for (const [src, widths] of jobs) {
   console.log(src, width, height);
   for (const w of widths) {
     let img = sharp(dir + src).resize({ width: w, withoutEnlargement: true });
-    if (src === 'portrait.jpg') img = sharp(dir + src).extract({ left: 225, top: 240, width: 430, height: 430 }).resize(w, w);
+    if (src === 'portrait.jpg')
+      img = sharp(dir + src)
+        .extract({ left: 225, top: 240, width: 430, height: 430 })
+        .resize(w, w);
     await img.clone().avif({ quality: 62 }).toFile(`${dir}${base}-${w}.avif`);
     await img.clone().webp({ quality: 82 }).toFile(`${dir}${base}-${w}.webp`);
   }

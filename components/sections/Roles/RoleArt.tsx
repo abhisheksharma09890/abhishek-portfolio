@@ -16,7 +16,16 @@ const art: Record<Role['id'], React.ReactNode> = {
   ),
   isro: (
     <>
-      <ellipse cx="75" cy="62" rx="62" ry="22" fill="none" stroke="#121212" strokeWidth="1.2" strokeDasharray="3 4" />
+      <ellipse
+        cx="75"
+        cy="62"
+        rx="62"
+        ry="22"
+        fill="none"
+        stroke="#121212"
+        strokeWidth="1.2"
+        strokeDasharray="3 4"
+      />
       <g className={s.sat}>
         <rect x="63" y="48" width="24" height="28" rx="4" fill="#121212" />
         <rect x="22" y="54" width="36" height="16" rx="2" fill="#5B4FB8" />
@@ -59,7 +68,13 @@ const art: Record<Role['id'], React.ReactNode> = {
           fill={String(c)}
         />
       ))}
-      <path d="M28 60 60 44 90 30 124 12" fill="none" stroke="#D9821E" strokeWidth="2" strokeDasharray="4 3" />
+      <path
+        d="M28 60 60 44 90 30 124 12"
+        fill="none"
+        stroke="#D9821E"
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
     </>
   ),
 };

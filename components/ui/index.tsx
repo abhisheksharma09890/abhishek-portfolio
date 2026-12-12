@@ -68,17 +68,15 @@ export function SectionFooter({ left, right }: { left: string; right: string }) 
 
 /** Renders copy and turns any [ADD: …] / [CONFIRM: …] token into a visible placeholder. */
 export function Copy({ children }: { children: string }) {
-  return children
-    .split(/(\[(?:ADD|CONFIRM)[^\]]*\])/g)
-    .map((t, i) =>
-      /^\[(ADD|CONFIRM)/.test(t) ? (
-        <span key={i} className="placeholder">
-          {t}
-        </span>
-      ) : (
-        t
-      ),
-    );
+  return children.split(/(\[(?:ADD|CONFIRM)[^\]]*\])/g).map((t, i) =>
+    /^\[(ADD|CONFIRM)/.test(t) ? (
+      <span key={i} className="placeholder">
+        {t}
+      </span>
+    ) : (
+      t
+    ),
+  );
 }
 
 export function Stats({ items }: { items: { value: string; label: string }[] }) {
@@ -100,7 +98,13 @@ export function Stats({ items }: { items: { value: string; label: string }[] }) 
 }
 
 export const Sparkle = ({ size = 22, fill = '#F2A33A' }: { size?: number; fill?: string }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className="animate-[twinkle_3s_ease-in-out_infinite]">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    className="animate-[twinkle_3s_ease-in-out_infinite]"
+  >
     <path d="M12 2L13.8 10.2 22 12 13.8 13.8 12 22 10.2 13.8 2 12 10.2 10.2Z" fill={fill} />
   </svg>
 );
@@ -122,8 +126,17 @@ export function SpinBadge({
   children: ReactNode;
 }) {
   return (
-    <div aria-hidden="true" className="relative grid place-items-center rounded-full" style={{ width: size, height: size }}>
-      <svg className="absolute inset-0 animate-[spin_22s_linear_infinite]" width={size} height={size} viewBox="0 0 116 116">
+    <div
+      aria-hidden="true"
+      className="relative grid place-items-center rounded-full"
+      style={{ width: size, height: size }}
+    >
+      <svg
+        className="absolute inset-0 animate-[spin_22s_linear_infinite]"
+        width={size}
+        height={size}
+        viewBox="0 0 116 116"
+      >
         <defs>
           <path id={id} d="M58,58 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
         </defs>

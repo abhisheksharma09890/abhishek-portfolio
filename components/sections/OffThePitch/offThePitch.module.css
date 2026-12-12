@@ -130,13 +130,23 @@
 }
 .beamL {
   left: 40px;
-  background: conic-gradient(from 120deg at 0 0, transparent 0deg, rgba(255, 246, 214, 0.4) 18deg, transparent 40deg);
+  background: conic-gradient(
+    from 120deg at 0 0,
+    transparent 0deg,
+    rgba(255, 246, 214, 0.4) 18deg,
+    transparent 40deg
+  );
   -webkit-mask-image: radial-gradient(circle at 0 0, #000 30%, transparent 98%);
   mask-image: radial-gradient(circle at 0 0, #000 30%, transparent 98%);
 }
 .beamR {
   right: 40px;
-  background: conic-gradient(from 200deg at 100% 0, transparent 0deg, rgba(255, 246, 214, 0.4) 22deg, transparent 42deg);
+  background: conic-gradient(
+    from 200deg at 100% 0,
+    transparent 0deg,
+    rgba(255, 246, 214, 0.4) 22deg,
+    transparent 42deg
+  );
   -webkit-mask-image: radial-gradient(circle at 100% 0, #000 30%, transparent 98%);
   mask-image: radial-gradient(circle at 100% 0, #000 30%, transparent 98%);
 }
@@ -373,7 +383,9 @@
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .track {
-    height: calc(clamp(0.6, min(calc((var(--vw) - 80) / 1280), calc((var(--vh) - 94) / 860)), 1.2) * 860px + 150vh);
+    height: calc(
+      clamp(0.6, min(calc((var(--vw) - 80) / 1280), calc((var(--vh) - 94) / 860)), 1.2) * 860px + 150vh
+    );
   }
   .stage {
     position: sticky;

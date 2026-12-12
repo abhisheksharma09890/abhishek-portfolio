@@ -11,7 +11,15 @@ const Bars = ({ hs, cs }: { hs: number[]; cs: string[] }) => (
 );
 const Line = ({ d, c }: { d: string; c: string }) => (
   <svg viewBox="0 0 122 52" className={s.line}>
-    <path d={d} pathLength={1} fill="none" stroke={c} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+    <path
+      d={d}
+      pathLength={1}
+      fill="none"
+      stroke={c}
+      strokeWidth="2.4"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    />
   </svg>
 );
 const kept = [3, 9, 17, 22, 30, 35];
@@ -23,13 +31,31 @@ const charts: Record<Chart, () => React.ReactNode> = {
   ring: () => (
     <svg viewBox="0 0 56 56" className={s.ring}>
       <circle cx="28" cy="28" r="20" fill="none" stroke="#3A3A40" strokeWidth="7" />
-      <circle cx="28" cy="28" r="20" fill="none" stroke="#B9B0F2" strokeWidth="7" pathLength={100} strokeDasharray="100" strokeDashoffset="12.5" />
+      <circle
+        cx="28"
+        cy="28"
+        r="20"
+        fill="none"
+        stroke="#B9B0F2"
+        strokeWidth="7"
+        pathLength={100}
+        strokeDasharray="100"
+        strokeDashoffset="12.5"
+      />
     </svg>
   ),
   heat: () => (
     <div className={s.heat}>
       {Array.from({ length: 24 }, (_, i) => (
-        <i key={i} style={{ background: `rgba(18,18,18,${(0.1 + ((i * 5) % 9) * 0.084).toFixed(2)})`, '--i': (i * 5) % 9 } as Vars} />
+        <i
+          key={i}
+          style={
+            {
+              background: `rgba(18,18,18,${(0.1 + ((i * 5) % 9) * 0.084).toFixed(2)})`,
+              '--i': (i * 5) % 9,
+            } as Vars
+          }
+        />
       ))}
     </div>
   ),
@@ -45,7 +71,11 @@ const charts: Record<Chart, () => React.ReactNode> = {
   field: () => (
     <div className={s.field}>
       {Array.from({ length: 36 }, (_, i) => (
-        <i key={i} data-k={i === 17 ? 'me' : kept.includes(i) ? 'in' : undefined} style={{ '--i': (i * 7) % 12 } as Vars} />
+        <i
+          key={i}
+          data-k={i === 17 ? 'me' : kept.includes(i) ? 'in' : undefined}
+          style={{ '--i': (i * 7) % 12 } as Vars}
+        />
       ))}
     </div>
   ),
@@ -55,7 +85,9 @@ const charts: Record<Chart, () => React.ReactNode> = {
       <span>AI reply · approved ✓</span>
     </div>
   ),
-  riseBars: () => <Bars hs={[14, 20, 26, 34, 46]} cs={['#E8D48A', '#E8D48A', '#D9BE5C', '#C7A63A', '#121212']} />,
+  riseBars: () => (
+    <Bars hs={[14, 20, 26, 34, 46]} cs={['#E8D48A', '#E8D48A', '#D9BE5C', '#C7A63A', '#121212']} />
+  ),
   ten: () => (
     <div className={s.ten}>
       {Array.from({ length: 10 }, (_, i) => (

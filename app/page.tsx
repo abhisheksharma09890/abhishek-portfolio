@@ -6,10 +6,13 @@ import { Cases } from '@/components/sections/Cases/Cases';
 import { Projects } from '@/components/sections/Projects/Projects';
 import { OffThePitch } from '@/components/sections/OffThePitch/OffThePitch';
 import { Stillness } from '@/components/sections/Stillness/Stillness';
+import { Contact } from '@/components/sections/Contact/Contact';
+import { SiteNav } from '@/components/SiteNav';
 
 export default function Page() {
   return (
     <>
+      <SiteNav />
       <main id="main">
         <Hero />
         <Experience />
@@ -19,6 +22,7 @@ export default function Page() {
         <Projects />
         <OffThePitch />
         <Stillness />
+        <Contact />
       </main>
     </>
   );
