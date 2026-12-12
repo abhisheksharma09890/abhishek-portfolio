@@ -36,6 +36,8 @@ import s from './projects.module.css';
 const N = projects.length;
 const icons = { story: AlignLeft, stack: Layers, proof: Check };
 
+const linkClass = 'font-medium text-lavender-ink underline underline-offset-4 hover:text-violet-deep';
+
 export function Projects() {
   const root = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -318,9 +320,18 @@ export function Projects() {
             <Chips key={v.id} p={cur} view={v.id} />
           ))}
           <div className="mt-5 flex flex-wrap gap-2 border-t border-hairline pt-5 text-[13px]">
-            {cur.repo ? <a href={cur.repo}>GitHub</a> : <Copy>{placeholders.repo}</Copy>}
-            {'live' in cur &&
-              (cur.live ? <a href={cur.live}>Live site</a> : <Copy>{placeholders.live}</Copy>)}
+            {cur.repo ? (
+              <a href={cur.repo} className={linkClass}>
+                GitHub ↗
+              </a>
+            ) : (
+              <Copy>{placeholders.repo}</Copy>
+            )}
+            {cur.live && (
+              <a href={cur.live} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                Live site ↗
+              </a>
+            )}
           </div>
         </div>
       </dialog>

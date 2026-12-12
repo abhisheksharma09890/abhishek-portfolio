@@ -12,7 +12,6 @@ Edit the file named in the last column, push, and the site updates.
 | Perfora: own role                                              | `[ADD: my part]`                | `content/cases.ts`    |
 | Masters' Union start year                                      | not shown                       | `content/roles.ts`    |
 | Paste Motion: launch date                                      | `[ADD: launch date]`            | `content/projects.ts` |
-| Paste Motion: live link                                        | `[ADD: live link]`              | `content/projects.ts` |
 
 ## Please confirm
 
