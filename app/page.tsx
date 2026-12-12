@@ -4,6 +4,7 @@ import { DataArc } from '@/components/sections/DataArc/DataArc';
 import { Roles } from '@/components/sections/Roles/Roles';
 import { Cases } from '@/components/sections/Cases/Cases';
 import { Projects } from '@/components/sections/Projects/Projects';
+import { OffThePitch } from '@/components/sections/OffThePitch/OffThePitch';
 
 export default function Page() {
   return (
@@ -14,6 +15,7 @@ export default function Page() {
       <Roles />
       <Cases />
       <Projects />
+      <OffThePitch />
     </main>
   );
 }
