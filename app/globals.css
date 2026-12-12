@@ -245,3 +245,10 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Match clock in section 06: an integer the timeline can count up. */
+@property --min {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 90;
+}
