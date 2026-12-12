@@ -5,9 +5,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const brief = process.argv[2] || 'CLAUDE.md';
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
-const literals = (s) => [...strip(s).matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`([^`]*)`/g)].map((m) => m[1] ?? m[2] ?? m[3]);
+const literals = (s) =>
+  [...strip(s).matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`([^`]*)`/g)].map(
+    (m) => m[1] ?? m[2] ?? m[3],
+  );
 const isCode = (t) => /^(@\/|#|\/|https?:|rgba?\(|linear-gradient|rotate|M ?-?\d)/.test(t.trim());
-const numbers = (t) => t.match(/\d[\d,]*(?:\.\d+)?/g)?.map((n) => n.replace(/,/g, '').replace(/^0+(?=\d)/, '')) ?? [];
+const numbers = (t) =>
+  t.match(/\d[\d,]*(?:\.\d+)?/g)?.map((n) => n.replace(/,/g, '').replace(/^0+(?=\d)/, '')) ?? [];
 
 let bad = 0;
 const texts = readdirSync('content').map((f) => [f, literals(readFileSync(`content/${f}`, 'utf8'))]);

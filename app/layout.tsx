@@ -29,7 +29,21 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: '#F7F3FF', width: 'device-width', initialScale: 1 };
 
-const boot = `(function(d){d.classList.add('js');d.style.setProperty('--vw',d.clientWidth||innerWidth);d.style.setProperty('--vh',innerHeight)})(document.documentElement)`;
+const boot = `(function(d){d.classList.add('js');location.hash||d.classList.add('lazy');d.style.setProperty('--vw',d.clientWidth||innerWidth);d.style.setProperty('--vh',innerHeight)})(document.documentElement)`;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'SRM IST' },
+    { '@type': 'CollegeOrUniversity', name: "Masters' Union" },
+  ],
+  ...(site.linkedin && { sameAs: [site.linkedin] }),
+};
+const beacon = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -47,6 +61,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {children}
         <MotionRoot />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+        {beacon && (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: beacon })}
+          />
+        )}
       </body>
     </html>
   );

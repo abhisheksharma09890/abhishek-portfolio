@@ -491,7 +491,6 @@ export default function Store({ active, view, zoom, spin, tick, onPick }: Props)
                 className={`${s.tag} ${on ? s.tagOn : ''}`}
                 style={{ borderLeftColor: z.ring }}
                 onClick={() => onPick(id)}
-                aria-label={`Show ${z.name}: ${z.lever} tab`}
               >
                 <span className={s.role} style={on ? undefined : { color: z.c }}>
                   {z.role}
@@ -500,6 +499,7 @@ export default function Store({ active, view, zoom, spin, tick, onPick }: Props)
                 <span className={s.val}>
                   {z.val} <em>{z.delta}</em>
                 </span>
+                <span className="sr">: open the {z.lever} tab</span>
               </button>
             </div>
           </div>

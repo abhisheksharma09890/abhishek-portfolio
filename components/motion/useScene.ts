@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, type RefObject } from 'react';
 import { loadMotion, type Motion } from './gsap';
+import { inTurn } from './inTurn';
 
 type Build = (ctx: Motion & { el: HTMLElement; desktop: boolean }) => void | (() => void);
 
@@ -14,7 +15,12 @@ export function useScene(ref: RefObject<HTMLElement | null>, build: Build) {
   useEffect(() => {
     let dead = false;
     let revert = () => {};
-    loadMotion().then((m) => {
+    const build = inTurn(() => {
+      // Start-up skips the layout of sections below the fold; wake this one before measuring it.
+      ref.current?.closest('.section')?.setAttribute('data-ready', '');
+      return loadMotion();
+    });
+    build.then((m) => {
       const el = ref.current;
       if (dead || !el) return;
       const mm = m.gsap.matchMedia(el);

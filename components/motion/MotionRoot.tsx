@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { loadMotion } from './gsap';
+import { inTurn } from './inTurn';
 
 /** One place for page-wide motion: entrance observer, loop pausing and smooth scroll. */
 export function MotionRoot() {
@@ -21,6 +22,12 @@ export function MotionRoot() {
       { rootMargin: '80px' },
     );
     document.querySelectorAll('[data-live]').forEach((n) => live.observe(n));
+
+    // Scenes wake their own section; once all are awake, measure the page for good.
+    inTurn(() => {
+      document.documentElement.classList.remove('lazy');
+      return loadMotion();
+    }).then(({ ScrollTrigger }) => ScrollTrigger.refresh());
 
     let w = innerWidth;
     const size = () => {

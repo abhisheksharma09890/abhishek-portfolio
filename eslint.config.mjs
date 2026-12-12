@@ -3,7 +3,7 @@ import { FlatCompat } from '@eslint/eslintrc';
 const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
 
 const config = [
-  { ignores: ['.next/**', 'out/**', 'node_modules/**', 'design-reference/**', 'next-env.d.ts'] },
+  { ignores: ['.shots/**', '.next/**', 'out/**', 'node_modules/**', 'design-reference/**', 'next-env.d.ts'] },
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
   { rules: { '@next/next/no-img-element': 'off' } },
 ];
