@@ -4,7 +4,7 @@ export const site = {
   title: 'Abhishek Sharma: Data → Decisions',
   description:
     "Category management, strategy and data. MBA at Masters' Union; ran a boutique hotel's P&L; 3 case finals in 2 months.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://abhishek-portfolio-v2.pages.dev',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://abhisheksharma.tech',
   email: 'abhishek.sharma2027@mastersunion.org',
   linkedin: 'https://www.linkedin.com/in/abhishek-sharma-176915195/',
   resume: '/resume.pdf',

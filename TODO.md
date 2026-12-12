@@ -26,4 +26,3 @@ Edit the file named in the last column, push, and the site updates.
 - Formspree form ID → `NEXT_PUBLIC_FORMSPREE_ID`. Until it is set, the form says it is not connected.
 - Cloudflare Turnstile site key → `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, with the secret key entered in Formspree
 - Cloudflare Web Analytics token → `NEXT_PUBLIC_CF_BEACON_TOKEN`
-- Optional: a custom domain → `NEXT_PUBLIC_SITE_URL`
