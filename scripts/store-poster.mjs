@@ -2,7 +2,11 @@
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 const b = await chromium.launch();
-const p = await b.newPage({ viewport: { width: 1440, height: 1260 }, deviceScaleFactor: 1.5, reducedMotion: 'reduce' });
+const p = await b.newPage({
+  viewport: { width: 1440, height: 1260 },
+  deviceScaleFactor: 1.5,
+  reducedMotion: 'reduce',
+});
 await p.goto(process.env.URL || 'http://localhost:3117/');
 const world = p.locator('[data-testid=world]');
 await p.locator('#experience').scrollIntoViewIfNeeded();
@@ -14,5 +18,9 @@ await p.addStyleTag({
 await p.waitForTimeout(500);
 const shot = await world.locator('..').screenshot();
 await sharp(shot).resize(760).webp({ quality: 80 }).toFile('public/images/store.webp');
-console.log(await sharp('public/images/store.webp').metadata().then((m) => [m.width, m.height]));
+console.log(
+  await sharp('public/images/store.webp')
+    .metadata()
+    .then((m) => [m.width, m.height]),
+);
 await b.close();

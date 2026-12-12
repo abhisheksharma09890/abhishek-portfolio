@@ -1,11 +1,30 @@
-import { ArrowRight, ArrowUpRight, ChartColumn, Code, Database, Plane, Rocket, Table2, Tag, Target } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChartColumn,
+  Code,
+  Database,
+  Plane,
+  Rocket,
+  Table2,
+  Tag,
+  Target,
+} from 'lucide-react';
 import { hero } from '@/content/hero';
 import { sections, site } from '@/content/site';
 import { Sparkle, SpinBadge, type Vars } from '@/components/ui';
 import { HeroExit } from './HeroExit';
 import s from './hero.module.css';
 
-const icons = { database: Database, code: Code, table: Table2, chart: ChartColumn, tag: Tag, target: Target, ship: Rocket };
+const icons = {
+  database: Database,
+  code: Code,
+  table: Table2,
+  chart: ChartColumn,
+  tag: Tag,
+  target: Target,
+  ship: Rocket,
+};
 const navIds = ['experience', 'data', 'roles', 'cases', 'flight'];
 const L = 'M 330 420 C 400 470, 360 570, 430 610';
 const R = 'M 1110 500 C 1060 540, 1090 600, 1010 620';
@@ -17,7 +36,10 @@ function CardFace({ o }: { o: Orbit }) {
   return (
     <>
       <span className="flex items-center gap-2">
-        <span className="grid size-[30px] place-items-center rounded-[9px]" style={{ background: o.bg, color: o.c }}>
+        <span
+          className="grid size-[30px] place-items-center rounded-[9px]"
+          style={{ background: o.bg, color: o.c }}
+        >
           <Icon size={16} />
         </span>
         <span className="font-mono text-[10px] font-medium" style={{ color: o.c }}>
@@ -86,11 +108,24 @@ export function Hero() {
               <stop offset="1" stopColor="#F2A33A" />
             </linearGradient>
           </defs>
-          <ellipse cx="720" cy="600" rx="560" ry="170" fill="none" stroke="url(#ringGrad)" strokeOpacity=".5" strokeWidth="1.4" />
+          <ellipse
+            cx="720"
+            cy="600"
+            rx="560"
+            ry="170"
+            fill="none"
+            stroke="url(#ringGrad)"
+            strokeOpacity=".5"
+            strokeWidth="1.4"
+          />
           <path className={s.draw} d={L} fill="none" stroke="#8A7FD6" strokeOpacity=".6" strokeWidth="1.4" />
           <path className={s.draw} d={R} fill="none" stroke="#F2A33A" strokeOpacity=".7" strokeWidth="1.4" />
         </svg>
-        <span className={s.dot} style={{ offsetPath: `path('${L}')`, background: '#8A7FD6' }} aria-hidden="true" />
+        <span
+          className={s.dot}
+          style={{ offsetPath: `path('${L}')`, background: '#8A7FD6' }}
+          aria-hidden="true"
+        />
         <span
           className={s.dot}
           style={{ offsetPath: `path('${R}')`, background: '#D9821E', animationDelay: '2.2s' }}
@@ -146,7 +181,10 @@ export function Hero() {
         <div className={s.disc} aria-hidden="true" />
         <div className={s.portrait}>
           <picture>
-            <source type="image/avif" srcSet="/images/portrait-bw-380.avif 1x, /images/portrait-bw-573.avif 1.5x" />
+            <source
+              type="image/avif"
+              srcSet="/images/portrait-bw-380.avif 1x, /images/portrait-bw-573.avif 1.5x"
+            />
             <img
               src="/images/portrait-bw-573.webp"
               alt="Abhishek Sharma, arms crossed, in a charcoal blazer"

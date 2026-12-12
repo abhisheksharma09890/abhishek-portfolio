@@ -32,7 +32,9 @@ const Crowd = ({ seed }: { seed: number }) => (
 const flashes = Array.from({ length: 22 }, (_, i) => {
   const side = i % 3;
   return {
-    left: Math.round(side === 0 ? 200 + rnd(i, 1) * 880 : side === 1 ? 20 + rnd(i, 1) * 230 : 1030 + rnd(i, 1) * 230),
+    left: Math.round(
+      side === 0 ? 200 + rnd(i, 1) * 880 : side === 1 ? 20 + rnd(i, 1) * 230 : 1030 + rnd(i, 1) * 230,
+    ),
     top: Math.round(side === 0 ? 135 + rnd(i, 2) * 90 : 260 + rnd(i, 2) * 560),
     animationDelay: `${(rnd(i, 3) * -4.5).toFixed(2)}s`,
   };
@@ -60,7 +62,16 @@ export function Stadium() {
           <i style={{ inset: 30 }} />
           <i style={{ left: 350, top: 30, width: 700, height: 300, borderTop: 'none' }} />
           <i style={{ left: 540, top: 30, width: 320, height: 110, borderTop: 'none' }} />
-          <i style={{ left: 590, top: 324, width: 220, height: 80, borderTop: 'none', borderRadius: '0 0 110px 110px' }} />
+          <i
+            style={{
+              left: 590,
+              top: 324,
+              width: 220,
+              height: 80,
+              borderTop: 'none',
+              borderRadius: '0 0 110px 110px',
+            }}
+          />
           <i style={{ left: 30, right: 30, top: 1100, height: 0, borderWidth: '6px 0 0' }} />
           <i style={{ left: 555, top: 958, width: 290, height: 290, borderRadius: '50%' }} />
         </div>
@@ -116,7 +127,15 @@ export function Player() {
         </g>
         <rect x="110" y="62" width="20" height="56" rx="10" fill="#8A7FD6" transform="rotate(-14 120 62)" />
         <path d="M38 60Q75 44 112 60L118 132Q75 142 32 132Z" fill="url(#jersey)" />
-        <text x="75" y="80" textAnchor="middle" fontWeight="700" fontSize="11" letterSpacing="1.5" fill="#fff">
+        <text
+          x="75"
+          y="80"
+          textAnchor="middle"
+          fontWeight="700"
+          fontSize="11"
+          letterSpacing="1.5"
+          fill="#fff"
+        >
           {scene.jersey}
         </text>
         <text x="75" y="120" textAnchor="middle" fontWeight="800" fontSize="38" fill="#fff">
@@ -130,7 +149,11 @@ export function Player() {
           <svg className={s.spin} width="46" height="46" viewBox="0 0 46 46">
             <circle cx="23" cy="23" r="21" fill="#fff" stroke="#121212" strokeWidth="2" />
             <path d="M23 14 31 20 28 30H18L15 20Z" fill="#121212" />
-            <path d="M23 2V14M31 20 42 16M28 30 35 40M18 30 11 40M15 20 4 16" stroke="#121212" strokeWidth="2" />
+            <path
+              d="M23 2V14M31 20 42 16M28 30 35 40M18 30 11 40M15 20 4 16"
+              stroke="#121212"
+              strokeWidth="2"
+            />
           </svg>
         </div>
       </div>

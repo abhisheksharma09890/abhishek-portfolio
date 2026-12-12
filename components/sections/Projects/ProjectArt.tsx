@@ -16,7 +16,10 @@ const Skyline = ({ id }: { id: string }) => (
       d="M0 280V190h40v-50h36v70h30v-90h44v110h26v-60h40v40h30v-100h46v120h28v-70h38v50h34v-80h40v100h48V280z"
       fill="#1E2A3A"
     />
-    <path d="M54 162h8v8h-8zM120 150h8v8h-8zM190 190h8v8h-8zM264 130h8v8h-8zM408 170h8v8h-8z" fill="#F2C14E" />
+    <path
+      d="M54 162h8v8h-8zM120 150h8v8h-8zM190 190h8v8h-8zM264 130h8v8h-8zM408 170h8v8h-8z"
+      fill="#F2C14E"
+    />
   </svg>
 );
 
@@ -28,7 +31,9 @@ const art: Record<ProjectId, () => React.ReactNode> = {
           <span>Google review · example</span>
           <span className="tracking-[1px] text-[#B4690F]">★★★☆☆</span>
         </div>
-        <p className="mt-1 text-[13.5px] leading-snug">“Lovely food, but we waited 40 minutes for a table.”</p>
+        <p className="mt-1 text-[13.5px] leading-snug">
+          “Lovely food, but we waited 40 minutes for a table.”
+        </p>
       </div>
       <div className={s.draft}>
         <div className="font-mono text-[9.5px] text-[#B9B0F2]">AI DRAFT · WARM TONE</div>

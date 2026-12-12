@@ -1,0 +1,43 @@
+export const flight = {
+  eyebrow: '08 · Flight log',
+  blurb: "I love aviation, so here's the route so far. The last stop is open.",
+  note: "Boarding · class of '27",
+  line1: 'Cleared for',
+  line2: 'your next route.',
+  sub: 'Fill in the boarding pass. I reply within 24 hours, by email.',
+  stops: [
+    { code: 'MAA', when: '2019–23', what: 'B.Tech · SRM', city: 'Chennai', bg: '#E6F0FB', a: -76 },
+    { code: 'DED', when: 'internship', what: 'ISRO · IIRS', city: 'Dehradun', bg: '#EDE3F3', a: -48 },
+    { code: 'UDR', when: "Oct '23–Mar '26", what: 'Trishala Vilas', city: 'Udaipur', bg: '#FFF0DC', a: -26 },
+    { code: 'DEL', when: "MBA '27", what: "Masters' Union", city: 'Gurugram', bg: '#E3F3EA', a: 26 },
+    { code: 'BLR', when: "Nov '26", what: 'IIM B case final', city: 'Bengaluru', bg: '#FBE6EE', a: 48 },
+    { code: '???', when: 'next', what: 'Your team', city: 'Your city', bg: '#FFFFFF', a: 76, open: true },
+  ],
+  pass: {
+    title: 'BOARDING PASS · DATA → DECISIONS',
+    flight: 'FLT AS27',
+    note: 'Email only. No phone numbers collected.',
+    to: 'Abhishek',
+    gate: "GATE '27 · SEAT 1A",
+    submit: 'Board',
+    sending: 'Boarding…',
+    done: 'BOARDED ✓',
+    doneSub: 'reply within 24h',
+    fields: {
+      name: { label: 'Passenger', hint: 'your name', placeholder: 'Your name' },
+      company: { label: 'Airline', hint: 'your company', placeholder: 'Your company' },
+      email: { label: 'Frequency', hint: 'your email, required', placeholder: 'you@company.com' },
+      message: { label: 'Remarks', hint: 'your message', placeholder: 'A role, a case, a coffee?' },
+    },
+    errors: {
+      email: 'Please add a valid email so I can reply.',
+      check: 'Please finish the quick human check, then board again.',
+      offline: "This form isn't connected yet. Nothing was sent, and your text is still here.",
+      failed: 'That did not go through. Your text is still here; please try again.',
+    },
+  },
+  footer: {
+    left: 'Built with Claude Code · © 2026 Abhishek Sharma',
+    right: 'Scroll to fly the route · hover the pass',
+  },
+};

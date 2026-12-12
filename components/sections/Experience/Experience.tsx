@@ -1,8 +1,30 @@
 'use client';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { Bell, Box as BoxIcon, Droplet, Hotel, Layers, LayoutGrid, Minus, Plus, RotateCw, Search, Zap } from 'lucide-react';
-import { footer, header, store, tabIds, tabs, wholeStore, zoneIds, zones, type TabId } from '@/content/experience';
+import {
+  Bell,
+  Box as BoxIcon,
+  Droplet,
+  Hotel,
+  Layers,
+  LayoutGrid,
+  Minus,
+  Plus,
+  RotateCw,
+  Search,
+  Zap,
+} from 'lucide-react';
+import {
+  footer,
+  header,
+  store,
+  tabIds,
+  tabs,
+  wholeStore,
+  zoneIds,
+  zones,
+  type TabId,
+} from '@/content/experience';
 import { useScene } from '@/components/motion/useScene';
 import { SectionFooter, SectionHeader } from '@/components/ui';
 import { Avatar } from '@/components/ui/Avatar';
@@ -35,7 +57,10 @@ function Legend({ items, square }: { items: { c: string; t: string; v: string }[
       {items.map((l) => (
         <li key={l.t} className="flex justify-between gap-2 text-[11.5px] leading-snug">
           <span className="flex items-center gap-1.5">
-            <i className={`size-2 shrink-0 ${square ? 'rounded-[3px]' : 'rounded-full'}`} style={{ background: l.c }} />
+            <i
+              className={`size-2 shrink-0 ${square ? 'rounded-[3px]' : 'rounded-full'}`}
+              style={{ background: l.c }}
+            />
             {l.t}
           </span>
           <b className="text-right font-semibold">{l.v}</b>
@@ -78,7 +103,12 @@ export function Experience() {
     gsap.fromTo(
       dash,
       { rotateX: 10, y: 50, scale: 0.97, transformPerspective: 1600 },
-      { rotateX: 0, y: 0, scale: 1, scrollTrigger: { trigger: dash, start: 'top bottom', end: 'top 45%', scrub: true } },
+      {
+        rotateX: 0,
+        y: 0,
+        scale: 1,
+        scrollTrigger: { trigger: dash, start: 'top bottom', end: 'top 45%', scrub: true },
+      },
     );
   });
 
@@ -141,7 +171,11 @@ export function Experience() {
             <label className={s.search}>
               <Search size={15} aria-hidden="true" />
               <span className="sr">Search the dashboard, then press Enter</span>
-              <input type="search" placeholder="Search SKU, partner…" onKeyDown={(e) => e.key === 'Enter' && search(e.currentTarget.value)} />
+              <input
+                type="search"
+                placeholder="Search SKU, partner…"
+                onKeyDown={(e) => e.key === 'Enter' && search(e.currentTarget.value)}
+              />
             </label>
             <span className={s.bell} aria-hidden="true">
               <Bell size={20} />
@@ -170,7 +204,13 @@ export function Experience() {
                           <div className={/^([a-zA-Z]|1 )/.test(v) ? s.word : s.big}>{v}</div>
                           <Chip off={before}>{before ? 'before' : x.delta}</Chip>
                         </div>
-                        <svg width="60" height="31" viewBox="0 0 70 36" aria-hidden="true" className="shrink-0">
+                        <svg
+                          width="60"
+                          height="31"
+                          viewBox="0 0 70 36"
+                          aria-hidden="true"
+                          className="shrink-0"
+                        >
                           <path d={`${line} V36 H0 Z`} fill="rgba(46,158,91,.12)" />
                           <path d={line} fill="none" stroke="#2E9E5B" strokeWidth="2" />
                         </svg>
@@ -194,7 +234,9 @@ export function Experience() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div key={tab} className="swap">
                     <h3 className="text-[27px] leading-tight font-bold tracking-tight">{d.title}</h3>
-                    <div className="mt-0.5 text-[13.5px] text-muted">Hospitality › Luxury stays › {d.crumb}</div>
+                    <div className="mt-0.5 text-[13.5px] text-muted">
+                      Hospitality › Luxury stays › {d.crumb}
+                    </div>
                   </div>
                   <div role="group" aria-label="Period" className={s.toggle}>
                     <button type="button" aria-pressed={before} onClick={() => setBefore(true)}>
@@ -217,11 +259,30 @@ export function Experience() {
                 </div>
 
                 <div ref={stage} className={s.stage}>
-                  {near && <Store active={d.zone} view={view} zoom={zoom} spin={spin} tick={tick} onPick={(z) => pick(zones[z].tab)} />}
-                  <img className={s.poster} src="/images/store.webp" alt={store.alt} width={760} height={603} loading="lazy" />
+                  {near && (
+                    <Store
+                      active={d.zone}
+                      view={view}
+                      zoom={zoom}
+                      spin={spin}
+                      tick={tick}
+                      onPick={(z) => pick(zones[z].tab)}
+                    />
+                  )}
+                  <img
+                    className={s.poster}
+                    src="/images/store.webp"
+                    alt={store.alt}
+                    width={760}
+                    height={603}
+                    loading="lazy"
+                  />
                   <div className={s.stageTag}>{store.label}</div>
                   <div key={`h${tab}`} className={`swap ${s.hud}`}>
-                    <div className="font-mono text-[9.5px] font-medium tracking-[.06em]" style={{ color: hud.c }}>
+                    <div
+                      className="font-mono text-[9.5px] font-medium tracking-[.06em]"
+                      style={{ color: hud.c }}
+                    >
                       {hud.role}
                     </div>
                     <div className="mt-0.5 text-[14px] font-bold">{hud.name}</div>
@@ -233,7 +294,9 @@ export function Experience() {
                       <dt>Result</dt>
                       <dd className="text-green-ink">{hud.res}</dd>
                     </dl>
-                    {view === 'heat' && <p className="mt-1.5 text-[10.5px] text-[#8E3420]">{store.heatNote}</p>}
+                    {view === 'heat' && (
+                      <p className="mt-1.5 text-[10.5px] text-[#8E3420]">{store.heatNote}</p>
+                    )}
                   </div>
                   <div role="group" aria-label="Store view" className={s.views}>
                     {views.map(({ id, label, Icon }) => (
@@ -244,20 +307,38 @@ export function Experience() {
                     ))}
                   </div>
                   <div className={s.cam}>
-                    <button type="button" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(1.8, +(z + 0.2).toFixed(1)))}>
+                    <button
+                      type="button"
+                      aria-label="Zoom in"
+                      onClick={() => setZoom((z) => Math.min(1.8, +(z + 0.2).toFixed(1)))}
+                    >
                       <Plus size={16} />
                     </button>
-                    <button type="button" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.2).toFixed(1)))}>
+                    <button
+                      type="button"
+                      aria-label="Zoom out"
+                      onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.2).toFixed(1)))}
+                    >
                       <Minus size={16} />
                     </button>
-                    <button type="button" aria-label="Rotate the store 30 degrees" onClick={() => setSpin((r) => (r >= 60 ? 0 : r + 30))}>
+                    <button
+                      type="button"
+                      aria-label="Rotate the store 30 degrees"
+                      onClick={() => setSpin((r) => (r >= 60 ? 0 : r + 30))}
+                    >
                       <RotateCw size={15} />
                     </button>
                   </div>
                 </div>
                 <div className={s.zoneChips}>
                   {zoneIds.map((z) => (
-                    <button key={z} type="button" aria-pressed={d.zone === z} onClick={() => pick(zones[z].tab)} style={{ borderLeftColor: zones[z].ring }}>
+                    <button
+                      key={z}
+                      type="button"
+                      aria-pressed={d.zone === z}
+                      onClick={() => pick(zones[z].tab)}
+                      style={{ borderLeftColor: zones[z].ring }}
+                    >
                       <small style={{ color: zones[z].c }}>{zones[z].role}</small>
                       {zones[z].name}
                     </button>
@@ -269,7 +350,11 @@ export function Experience() {
                 <Panel className="p-3.5">
                   <div className="text-[15px] font-bold">{d.donut.title}</div>
                   <div className="mt-2.5 flex items-center gap-3">
-                    <div key={tab} className={s.donut} style={{ background: `conic-gradient(${stops.join(',')})` }}>
+                    <div
+                      key={tab}
+                      className={s.donut}
+                      style={{ background: `conic-gradient(${stops.join(',')})` }}
+                    >
                       <div>
                         <b className="text-[17px] leading-tight">{d.donut.center}</b>
                         <span className="text-[9.5px] text-muted">{d.donut.sub}</span>
@@ -339,7 +424,9 @@ export function Experience() {
                 <div className="text-[15px] font-bold">{d.mid.title}</div>
                 <div key={tab} className="swap mt-2 flex items-end gap-3">
                   <div className="min-w-0 flex-1">
-                    <div className="text-[36px] leading-tight font-bold tracking-tight text-green-ink">{d.mid.big}</div>
+                    <div className="text-[36px] leading-tight font-bold tracking-tight text-green-ink">
+                      {d.mid.big}
+                    </div>
                     <div className="text-[12.5px] text-muted-2">{d.mid.sub}</div>
                     <div className={`${s.meter} mt-2.5`}>
                       <i style={{ transform: `scaleX(${d.mid.pct / 100})`, background: '#1E7A48' }} />

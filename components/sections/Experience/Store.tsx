@@ -24,14 +24,20 @@ type BoxProps = {
 /** A solid with its four visible faces. The back never faces the camera, so it is left out. */
 function Box({ x, y, z = 0, w, d, h, front, side, top, children, className = '', delay = 0 }: BoxProps) {
   return (
-    <div className={s.bx} style={{ left: x, top: y, width: w, height: d, transform: z ? `translateZ(${z}px)` : undefined }}>
+    <div
+      className={s.bx}
+      style={{ left: x, top: y, width: w, height: d, transform: z ? `translateZ(${z}px)` : undefined }}
+    >
       <div className={`${s.bx} ${className}`} style={{ width: w, height: d, animationDelay: `${delay}s` }}>
         <i className={s.right} style={{ left: w - h, width: h, height: d, background: side }} />
         <i className={s.leftf} style={{ width: h, height: d, background: side }} />
         <i className={s.frontf} style={{ width: w, height: h, background: front }}>
           {children}
         </i>
-        <i className={s.topf} style={{ width: w, height: d, background: top, transform: `translateZ(${h}px)` }} />
+        <i
+          className={s.topf}
+          style={{ width: w, height: d, background: top, transform: `translateZ(${h}px)` }}
+        />
       </div>
     </div>
   );
@@ -69,7 +75,10 @@ const CUPS = [
 type PersonProps = { color: string; cart?: boolean; path: string; dur: number; delay: number };
 function Person({ color, cart, path, dur, delay }: PersonProps) {
   return (
-    <div className={s.walker} style={{ offsetPath: `path('${path}')`, animationDuration: `${dur}s`, animationDelay: `${delay}s` }}>
+    <div
+      className={s.walker}
+      style={{ offsetPath: `path('${path}')`, animationDuration: `${dur}s`, animationDelay: `${delay}s` }}
+    >
       <div className={s.pv} style={{ left: -6, top: -6 }}>
         <Box x={0} y={0} w={12} d={12} h={18} front={color} side={color} top={color} />
         <Box x={2} y={2} z={18} w={8} d={8} h={8} front="#E8B88C" side="#D9A77A" top="#F2C9A0" />
@@ -96,26 +105,62 @@ const Building = memo(function Building() {
   return (
     <>
       <div className={s.floor} />
-      <div className={s.lane} style={{ left: 40, top: 118, width: 330, height: 52, background: 'rgba(138,127,214,.1)' }} />
-      <div className={s.lane} style={{ left: 40, top: 246, width: 470, height: 44, background: 'rgba(90,169,230,.1)' }} />
+      <div
+        className={s.lane}
+        style={{ left: 40, top: 118, width: 330, height: 52, background: 'rgba(138,127,214,.1)' }}
+      />
+      <div
+        className={s.lane}
+        style={{ left: 40, top: 246, width: 470, height: 44, background: 'rgba(90,169,230,.1)' }}
+      />
       <b className={s.paint} style={{ left: 14, top: 74 }}>
         A1
       </b>
       <b className={s.paint} style={{ left: 14, top: 204 }}>
         A2
       </b>
-      <Box x={0} y={-14} w={720} d={14} h={92} front="linear-gradient(180deg,#5B4FB8,#8A7FD6 60%,#B9B0F2)" side="#5B4FB8" top="#D6CFF0">
+      <Box
+        x={0}
+        y={-14}
+        w={720}
+        d={14}
+        h={92}
+        front="linear-gradient(180deg,#5B4FB8,#8A7FD6 60%,#B9B0F2)"
+        side="#5B4FB8"
+        top="#D6CFF0"
+      >
         <span className={s.sign}>
           {store.sign[0]} <em>✦</em> {store.sign[1]}
         </span>
       </Box>
-      <Box x={720} y={-14} w={14} d={488} h={92} front="#CFC7EE" side="repeating-linear-gradient(180deg,#E9E4FA 0 34px,#A9D0EE 34px 64px,#E9E4FA 64px 80px)" top="#D6CFF0" />
-      <Box x={520} y={300} w={180} d={44} h={38} front="linear-gradient(90deg,#3A3A40,#121212)" side="#1E1E24" top="#2A2A30">
+      <Box
+        x={720}
+        y={-14}
+        w={14}
+        d={488}
+        h={92}
+        front="#CFC7EE"
+        side="repeating-linear-gradient(180deg,#E9E4FA 0 34px,#A9D0EE 34px 64px,#E9E4FA 64px 80px)"
+        top="#D6CFF0"
+      />
+      <Box
+        x={520}
+        y={300}
+        w={180}
+        d={44}
+        h={38}
+        front="linear-gradient(90deg,#3A3A40,#121212)"
+        side="#1E1E24"
+        top="#2A2A30"
+      >
         <span className={s.sku} style={{ color: '#F2D45C' }}>
           CHECKOUT · REVIEWS
         </span>
       </Box>
-      <div className={s.bx} style={{ left: 530, top: 306, width: 110, height: 18, transform: 'translateZ(38.5px)' }}>
+      <div
+        className={s.bx}
+        style={{ left: 530, top: 306, width: 110, height: 18, transform: 'translateZ(38.5px)' }}
+      >
         <div className={s.belt} />
         {[0, 1.3, 2.6].map((d) => (
           <span key={d} className={s.star} style={{ animationDelay: `${d}s` }}>
@@ -123,19 +168,54 @@ const Building = memo(function Building() {
           </span>
         ))}
       </div>
-      <Box x={652} y={304} z={38} w={40} d={6} h={40} front="linear-gradient(180deg,#1E1E24,#2E2580)" side="#121212" top="#121212">
+      <Box
+        x={652}
+        y={304}
+        z={38}
+        w={40}
+        d={6}
+        h={40}
+        front="linear-gradient(180deg,#1E1E24,#2E2580)"
+        side="#121212"
+        top="#121212"
+      >
         <span className={s.sku} style={{ color: '#F2D45C', fontSize: 12 }}>
           4.9★
         </span>
       </Box>
       <div className={s.dock}>IN ›› TRADE PARTNERS</div>
       <div className={s.coach}>
-        <Box x={0} y={0} w={124} d={46} h={42} front="linear-gradient(90deg,#FFF 0 66%,#8A7FD6 66% 82%,#F2A33A 82%)" side="#F4F1EA" top="#FFF" />
+        <Box
+          x={0}
+          y={0}
+          w={124}
+          d={46}
+          h={42}
+          front="linear-gradient(90deg,#FFF 0 66%,#8A7FD6 66% 82%,#F2A33A 82%)"
+          side="#F4F1EA"
+          top="#FFF"
+        />
       </div>
       {['#5AA9E6', '#6FCF97', '#F28DB2'].map((c, i) => (
-        <Box key={c} x={232 + i * 58} y={412} w={48} d={30} h={26} front={`linear-gradient(90deg,#FFF 0 60%,${c} 60%)`} side="#ECE7DD" top="#FFF" />
+        <Box
+          key={c}
+          x={232 + i * 58}
+          y={412}
+          w={48}
+          d={30}
+          h={26}
+          front={`linear-gradient(90deg,#FFF 0 60%,${c} 60%)`}
+          side="#ECE7DD"
+          top="#FFF"
+        />
       ))}
-      <Person color="#F28DB2" cart dur={15} delay={0} path="M 110 400 L 350 260 L 350 145 L 80 145 L 350 145 L 350 260 Z" />
+      <Person
+        color="#F28DB2"
+        cart
+        dur={15}
+        delay={0}
+        path="M 110 400 L 350 260 L 350 145 L 80 145 L 350 145 L 350 260 Z"
+      />
       <Person color="#5AA9E6" cart dur={12} delay={-4} path="M 80 268 L 470 268 L 560 290 L 470 268 Z" />
       <Person color="#6FCF97" dur={10} delay={-2} path="M 200 395 L 420 240 L 430 214 L 420 240 Z" />
       <Person color="#F2A33A" cart dur={16} delay={-7} path="M 500 140 L 700 140 L 700 240 L 500 240 Z" />
@@ -147,7 +227,16 @@ const Building = memo(function Building() {
 const Gondola = ({ y, h }: { y: number; h: number }) => (
   <>
     <Box x={60} y={y} w={270} d={30} h={8} front="#2A2A30" side="#232328" top="#3A3A40" />
-    <Box x={60} y={y} w={270} d={6} h={h} front="linear-gradient(180deg,#F7F5FF,#E9E4FA)" side="#DDD6F3" top="#FFF" />
+    <Box
+      x={60}
+      y={y}
+      w={270}
+      d={6}
+      h={h}
+      front="linear-gradient(180deg,#F7F5FF,#E9E4FA)"
+      side="#DDD6F3"
+      top="#FFF"
+    />
   </>
 );
 
@@ -156,18 +245,46 @@ const Rooms = memo(function Rooms({ drop }: { drop: string }) {
     <>
       <Gondola y={60} h={124} />
       {[8, 48, 88].map((z) => (
-        <Box key={z} x={60} y={66} z={z} w={270} d={24} h={z === 8 ? 5 : 3} {...SHELF} front="linear-gradient(90deg,#5B4FB8,#2468AB)">
+        <Box
+          key={z}
+          x={60}
+          y={66}
+          z={z}
+          w={270}
+          d={24}
+          h={z === 8 ? 5 : 3}
+          {...SHELF}
+          front="linear-gradient(90deg,#5B4FB8,#2468AB)"
+        >
           {z === 8 && <span className={s.strip}>{store.strip1}</span>}
         </Box>
       ))}
       {slots.map((b, i) =>
         b.kind === 'ghost' ? (
-          <div key={i} className={s.bx} style={{ left: b.x, top: 68, width: 28, height: 18, transform: `translateZ(${b.z}px)` }}>
+          <div
+            key={i}
+            className={s.bx}
+            style={{ left: b.x, top: 68, width: 28, height: 18, transform: `translateZ(${b.z}px)` }}
+          >
             <i className={`${s.frontf} ${s.ghost}`} style={{ width: 28, height: 28 }} />
-            <i className={`${s.topf} ${s.ghost}`} style={{ width: 28, height: 18, transform: 'translateZ(28px)' }} />
+            <i
+              className={`${s.topf} ${s.ghost}`}
+              style={{ width: 28, height: 18, transform: 'translateZ(28px)' }}
+            />
           </div>
         ) : (
-          <Box key={i} x={b.x} y={68} z={b.z} w={b.w} d={18} h={28} className={drop} delay={i * 0.03} {...(b.kind === 'RH' ? LAV : SKY)}>
+          <Box
+            key={i}
+            x={b.x}
+            y={68}
+            z={b.z}
+            w={b.w}
+            d={18}
+            h={28}
+            className={drop}
+            delay={i * 0.03}
+            {...(b.kind === 'RH' ? LAV : SKY)}
+          >
             <span className={s.sku}>{b.kind}</span>
           </Box>
         ),
@@ -181,7 +298,17 @@ const Experiences = memo(function Experiences({ drop }: { drop: string }) {
     <>
       <Gondola y={190} h={104} />
       {[8, 54].map((z) => (
-        <Box key={z} x={60} y={196} z={z} w={270} d={24} h={z === 8 ? 5 : 3} {...SHELF} front="linear-gradient(90deg,#1E7A48,#7E5A12)">
+        <Box
+          key={z}
+          x={60}
+          y={196}
+          z={z}
+          w={270}
+          d={24}
+          h={z === 8 ? 5 : 3}
+          {...SHELF}
+          front="linear-gradient(90deg,#1E7A48,#7E5A12)"
+        >
           {z === 8 && <span className={s.strip}>{store.strip2}</span>}
         </Box>
       ))}
@@ -212,7 +339,16 @@ const Experiences = memo(function Experiences({ drop }: { drop: string }) {
 const Coffee = memo(function Coffee({ drop }: { drop: string }) {
   return (
     <>
-      <Box x={380} y={112} w={92} d={92} h={30} front="#A85A0E" side="#9A5210" top="linear-gradient(135deg,#F2A33A,#E8892A)">
+      <Box
+        x={380}
+        y={112}
+        w={92}
+        d={92}
+        h={30}
+        front="#A85A0E"
+        side="#9A5210"
+        top="linear-gradient(135deg,#F2A33A,#E8892A)"
+      >
         <span className={s.sku} style={{ fontSize: 10 }}>
           NEW LAUNCH
         </span>
@@ -249,7 +385,20 @@ const Stock = memo(function Stock({ drop }: { drop: string }) {
         <div key={z} className={s.pv}>
           <Box x={520} y={40} z={z} w={186} d={44} h={4} front="#E8892A" side="#C8701E" top="#F2A33A" />
           {[528, 572, 616, 660].map((x, i) => (
-            <Box key={x} x={x} y={46} z={z + 4} w={36} d={32} h={24} className={drop} delay={r * 0.15 + i * 0.05} front="#C9A26B" side="#B49160" top="#E1B577" />
+            <Box
+              key={x}
+              x={x}
+              y={46}
+              z={z + 4}
+              w={36}
+              d={32}
+              h={24}
+              className={drop}
+              delay={r * 0.15 + i * 0.05}
+              front="#C9A26B"
+              side="#B49160"
+              top="#E1B577"
+            />
           ))}
         </div>
       ))}
@@ -315,12 +464,35 @@ export default function Store({ active, view, zoom, spin, tick, onPick }: Props)
         const [left, top, width, height] = z.foot;
         return (
           <div key={id} className={s.pv}>
-            <div className={s.foot} style={{ left, top, width, height, opacity: op, '--ring': z.ring } as Vars} />
+            <div
+              className={s.foot}
+              style={{ left, top, width, height, opacity: op, '--ring': z.ring } as Vars}
+            />
             <div className={s.lbl} style={{ left: z.x, top: z.y, transform: face }}>
-              <span className={s.beam} style={{ opacity: view === 'planogram' ? 0 : op, background: `linear-gradient(0deg, ${z.ring}cc, ${z.ring}00)` }} />
+              <span
+                className={s.beam}
+                style={{
+                  opacity: view === 'planogram' ? 0 : op,
+                  background: `linear-gradient(0deg, ${z.ring}cc, ${z.ring}00)`,
+                }}
+              />
             </div>
-            <div className={s.lbl} style={{ left: z.x, top: z.y, transform: `translateZ(${z.h}px) ${face} translateZ(150px) scale(${0.96 / scale})`, ...hide(!on && view === 'planogram') }}>
-              <button type="button" className={`${s.tag} ${on ? s.tagOn : ''}`} style={{ borderLeftColor: z.ring }} onClick={() => onPick(id)} aria-label={`Show ${z.name}: ${z.lever} tab`}>
+            <div
+              className={s.lbl}
+              style={{
+                left: z.x,
+                top: z.y,
+                transform: `translateZ(${z.h}px) ${face} translateZ(150px) scale(${0.96 / scale})`,
+                ...hide(!on && view === 'planogram'),
+              }}
+            >
+              <button
+                type="button"
+                className={`${s.tag} ${on ? s.tagOn : ''}`}
+                style={{ borderLeftColor: z.ring }}
+                onClick={() => onPick(id)}
+                aria-label={`Show ${z.name}: ${z.lever} tab`}
+              >
                 <span className={s.role} style={on ? undefined : { color: z.c }}>
                   {z.role}
                 </span>

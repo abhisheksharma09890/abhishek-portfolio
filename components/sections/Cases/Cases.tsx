@@ -22,11 +22,17 @@ export function Cases() {
       });
     } else {
       q(`.${s.deal}`).forEach((c: Element) =>
-        gsap.from(c, { y: 80, rotation: 0, scrollTrigger: { trigger: c, start: 'top 100%', end: 'top 65%', scrub: 0.5 } }),
+        gsap.from(c, {
+          y: 80,
+          rotation: 0,
+          scrollTrigger: { trigger: c, start: 'top 100%', end: 'top 65%', scrub: 0.5 },
+        }),
       );
     }
     const row = q(`.${s.moves}`)[0];
-    const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 55%', scrub: 0.6 } });
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 55%', scrub: 0.6 },
+    });
     tl.from(q(`.${s.lineOn}`), { scaleX: 0, duration: 4 }, 0);
     q(`.${s.num}`).forEach((n: Element, i: number) =>
       tl.from(n, { backgroundColor: '#F4F3EF', color: '#121212', duration: 0.35 }, i * 0.95),

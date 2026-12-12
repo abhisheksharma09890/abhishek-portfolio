@@ -8,7 +8,11 @@ const art: Record<CaseId, React.ReactNode> = {
   brawlz: (
     <div className={s.field}>
       {Array.from({ length: 66 }, (_, i) => (
-        <i key={i} data-k={i === 27 ? 'me' : kept.includes(i) ? 'in' : undefined} style={{ '--i': (i * 7) % 12 } as Vars} />
+        <i
+          key={i}
+          data-k={i === 27 ? 'me' : kept.includes(i) ? 'in' : undefined}
+          style={{ '--i': (i * 7) % 12 } as Vars}
+        />
       ))}
     </div>
   ),

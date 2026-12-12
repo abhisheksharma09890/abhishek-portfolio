@@ -120,7 +120,12 @@ export function Projects() {
             </div>
 
             <div className={`${s.glass} ${s.toolbar}`}>
-              <button type="button" className={s.ico} aria-label="Back to the first project" onClick={() => go(0)}>
+              <button
+                type="button"
+                className={s.ico}
+                aria-label="Back to the first project"
+                onClick={() => go(0)}
+              >
                 <PanelLeft size={16} />
               </button>
               <button type="button" className={s.ico} aria-label="Previous project" onClick={prev}>
@@ -137,18 +142,33 @@ export function Projects() {
                   <b>{cur.id}</b>
                 </span>
               </div>
-              <button type="button" className={s.ico} aria-label={`Open the details of ${cur.title}`} onClick={open}>
+              <button
+                type="button"
+                className={s.ico}
+                aria-label={`Open the details of ${cur.title}`}
+                onClick={open}
+              >
                 <Plus size={17} />
               </button>
               <button type="button" className={s.ico} aria-label="Share the gallery" onClick={share}>
                 <Share size={15} />
               </button>
-              <button type="button" className={s.ico} aria-label="Copy a link to the gallery" onClick={copyLink}>
+              <button
+                type="button"
+                className={s.ico}
+                aria-label="Copy a link to the gallery"
+                onClick={copyLink}
+              >
                 <CopyIcon size={15} />
               </button>
             </div>
 
-            <div className={`${s.glass} ${s.dock}`} role="tablist" aria-label="Card view" onKeyDown={onTabKey}>
+            <div
+              className={`${s.glass} ${s.dock}`}
+              role="tablist"
+              aria-label="Card view"
+              onKeyDown={onTabKey}
+            >
               {views.map((v) => {
                 const Icon = icons[v.id];
                 return (
@@ -179,10 +199,20 @@ export function Projects() {
                       <div className={s.top} style={{ background: p.bg }}>
                         <ProjectArt id={p.id} />
                         <div className={s.over}>
-                          <button type="button" className={s.ico} aria-label="Previous project" onClick={prev}>
+                          <button
+                            type="button"
+                            className={s.ico}
+                            aria-label="Previous project"
+                            onClick={prev}
+                          >
                             <ChevronLeft size={15} />
                           </button>
-                          <button type="button" className={s.expand} onClick={open} aria-label={`Expand ${p.title}`}>
+                          <button
+                            type="button"
+                            className={s.expand}
+                            onClick={open}
+                            aria-label={`Expand ${p.title}`}
+                          >
                             <Maximize2 size={13} strokeWidth={2.2} aria-hidden="true" /> Expand
                           </button>
                           <span className={s.tag}>{p.tag}</span>
@@ -204,7 +234,12 @@ export function Projects() {
                       </div>
                     </article>
                     {!on && (
-                      <button type="button" className={s.pick} aria-label={`Show ${p.title}`} onClick={() => go(i)} />
+                      <button
+                        type="button"
+                        className={s.pick}
+                        aria-label={`Show ${p.title}`}
+                        onClick={() => go(i)}
+                      />
                     )}
                   </li>
                 );
@@ -284,7 +319,8 @@ export function Projects() {
           ))}
           <div className="mt-5 flex flex-wrap gap-2 border-t border-hairline pt-5 text-[13px]">
             {cur.repo ? <a href={cur.repo}>GitHub</a> : <Copy>{placeholders.repo}</Copy>}
-            {'live' in cur && (cur.live ? <a href={cur.live}>Live site</a> : <Copy>{placeholders.live}</Copy>)}
+            {'live' in cur &&
+              (cur.live ? <a href={cur.live}>Live site</a> : <Copy>{placeholders.live}</Copy>)}
           </div>
         </div>
       </dialog>
@@ -298,7 +334,9 @@ export function Projects() {
 function Chips({ p, view }: { p: Project; view: View }) {
   return (
     <div key={view} className="swap">
-      <h4 className="mt-2.5 text-[12px] font-semibold text-muted-2">{views.find((v) => v.id === view)?.label}</h4>
+      <h4 className="mt-2.5 text-[12px] font-semibold text-muted-2">
+        {views.find((v) => v.id === view)?.label}
+      </h4>
       <ul className="mt-1.5 flex flex-wrap gap-1.5">
         {p[view].map((t) => (
           <li key={t} className="rounded-full bg-black/6 px-2.5 py-1 text-[11.5px]">

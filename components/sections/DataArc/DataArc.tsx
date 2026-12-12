@@ -15,7 +15,10 @@ export function DataArc() {
       gsap.fromTo(
         q(`.${s.turn}`),
         { rotation: 16 },
-        { rotation: -16, scrollTrigger: { trigger: q(`.${s.stage}`)[0], start: 'top 80%', end: 'bottom 15%', scrub: 0.6 } },
+        {
+          rotation: -16,
+          scrollTrigger: { trigger: q(`.${s.stage}`)[0], start: 'top 80%', end: 'bottom 15%', scrub: 0.6 },
+        },
       );
     const trigger = q(`.${s.example}`)[0];
     const slide = { trigger, start: 'top 92%', end: 'top 42%', scrub: 0.6 };
@@ -119,14 +122,24 @@ export function DataArc() {
           </figure>
           <div className={s.link}>
             <svg viewBox="0 0 356 300" aria-hidden="true">
-              <path pathLength={1} d="M10 150C120 40 230 260 346 150" fill="none" stroke="#B9B5AB" strokeWidth="1.4" />
+              <path
+                pathLength={1}
+                d="M10 150C120 40 230 260 346 150"
+                fill="none"
+                stroke="#B9B5AB"
+                strokeWidth="1.4"
+              />
               <circle r="5" fill="#8A7FD6" className={s.dot} />
             </svg>
             <span>{example.link}</span>
           </div>
           <div className={s.call}>
-            <div className="font-mono text-[10.5px] tracking-[.12em] text-[#B9B0F2]">{example.call.title}</div>
-            <p className="mt-4 font-serif text-[clamp(26px,2.4vw,34px)] leading-[1.06]">{example.call.text}</p>
+            <div className="font-mono text-[10.5px] tracking-[.12em] text-[#B9B0F2]">
+              {example.call.title}
+            </div>
+            <p className="mt-4 font-serif text-[clamp(26px,2.4vw,34px)] leading-[1.06]">
+              {example.call.text}
+            </p>
             <div className="mt-auto flex flex-wrap gap-2 pt-5 text-[12.5px]">
               {example.call.chips.map((c) => (
                 <span key={c} className="rounded-full bg-[#2A2A2E] px-3 py-1.5">

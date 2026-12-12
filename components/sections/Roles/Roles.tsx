@@ -80,7 +80,13 @@ function Badge({ r, i }: { r: Role; i: number }) {
               </div>
               <h3 className="mt-3.5 font-serif text-[29px] leading-none">{r.org}</h3>
               <p className="mt-1 text-[13px] text-muted">{r.role}</p>
-              <button ref={front} type="button" onClick={flip} className={s.view} aria-label={`${ui.view}: ${r.org}`}>
+              <button
+                ref={front}
+                type="button"
+                onClick={flip}
+                className={s.view}
+                aria-label={`${ui.view}: ${r.org}`}
+              >
                 {ui.view}
                 <span>
                   <ArrowUpRight size={13} strokeWidth={2.6} aria-hidden="true" />
@@ -107,12 +113,23 @@ function Badge({ r, i }: { r: Role; i: number }) {
                 ))}
               </dl>
               <div className="mt-auto flex items-end justify-between">
-                <button ref={back} type="button" onClick={flip} className={s.flipBack} aria-label={`${ui.back}: ${r.org}`}>
+                <button
+                  ref={back}
+                  type="button"
+                  onClick={flip}
+                  className={s.flipBack}
+                  aria-label={`${ui.back}: ${r.org}`}
+                >
                   {ui.back}
                 </button>
                 {site.linkedin ? (
                   // eslint-disable-next-line @next/next/no-img-element -- static export, 46px SVG
-                  <img src="/images/linkedin-qr.svg" alt="QR code for my LinkedIn profile" width={46} height={46} />
+                  <img
+                    src="/images/linkedin-qr.svg"
+                    alt="QR code for my LinkedIn profile"
+                    width={46}
+                    height={46}
+                  />
                 ) : (
                   <div className="max-w-[92px] text-center text-[10px]">
                     <Copy>{ui.qr}</Copy>
