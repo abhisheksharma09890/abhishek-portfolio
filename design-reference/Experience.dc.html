@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>02 Experience — the hotel as a category</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#121212}a:hover{color:#5B4FB8}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes dashIn{from{opacity:0;transform:perspective(1600px) rotateX(10deg) translateY(50px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes swapA{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes swapB{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spinA{from{transform:rotate(-120deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes spinB{from{transform:rotate(-120deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--ring),0 0 24px var(--ring)}50%{box-shadow:0 0 0 4px var(--ring),0 0 56px var(--ring)}}
+@keyframes skuA{0%{transform:translateZ(80px);opacity:0}65%{transform:translateZ(-3px);opacity:1}100%{transform:none}}
+@keyframes skuB{0%{transform:translateZ(80px);opacity:0}65%{transform:translateZ(-3px);opacity:1}100%{transform:none}}
+@keyframes ledGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25) saturate(1.2)}}
+@keyframes beam{0%,100%{transform:translate(-50%,-100%) scaleX(1)}50%{transform:translate(-50%,-100%) scaleX(.8)}}
+@keyframes ghostP{0%,100%{opacity:.4}50%{opacity:.9}}
+@keyframes bob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 6px))}}
+@keyframes coach{0%{transform:translate(-170px,372px)}30%,72%{transform:translate(28px,372px)}100%{transform:translate(-170px,372px)}}
+@keyframes walk{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes belt{from{background-position:0 0}to{background-position:40px 0}}
+@keyframes ride{from{transform:translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}to{transform:translateX(95px);opacity:0}}
+@keyframes steam{0%,100%{box-shadow:0 0 0 5px #8C6E4E,0 0 0 0 rgba(255,255,255,.0)}50%{box-shadow:0 0 0 5px #8C6E4E,0 0 18px 8px rgba(255,255,255,.7)}}
+@keyframes terr{0%,100%{opacity:.35}50%{opacity:.8}}
+@keyframes live{50%{opacity:.3}}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.dash{animation:dashIn 1.1s cubic-bezier(.2,.8,.2,1) .2s both}
+.swapA{animation:swapA .55s cubic-bezier(.2,.8,.2,1) both}
+.swapB{animation:swapB .55s cubic-bezier(.2,.8,.2,1) both}
+.spinA{animation:spinA .9s cubic-bezier(.2,.8,.2,1) both}
+.spinB{animation:spinB .9s cubic-bezier(.2,.8,.2,1) both}
+.panel{background:#FFFFFF;border:1px solid #E8E6E0;border-radius:20px;box-shadow:0 14px 30px rgba(18,18,30,0.05)}
+.tabbtn{border:none;cursor:pointer;border-radius:12px;padding:10px 16px;font:500 15px 'Inter',sans-serif;transition:background .25s,color .25s}
+.tabbtn:hover{background:#ECE9E3}
+.chipbtn{border:1px solid #E3E1DA;cursor:pointer;border-radius:10px;padding:7px 12px;font:500 12.5px 'Inter',sans-serif;display:flex;align-items:center;gap:6px;transition:background .25s,color .25s}
+.sq{width:36px;height:36px;border:none;border-radius:10px;cursor:pointer;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font:500 18px 'Inter';transition:background .2s}
+.sq:hover{background:#ECE9E3}
+.world{position:absolute;left:50%;top:58%;width:640px;height:420px;transform-origin:0 0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.bx{position:absolute;transform-style:preserve-3d}
+.fc{position:absolute;box-sizing:border-box}
+.paint{font:800 26px 'Inter',sans-serif;color:rgba(91,79,184,0.35)}
+.dock{border:6px solid transparent;border-image:repeating-linear-gradient(45deg,#F2D45C 0 10px,#121212 10px 20px) 6;background:rgba(90,169,230,0.12);display:flex;align-items:flex-end;padding:6px;font:700 12px 'Inter';color:#1E5A8C}
+.coach{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:coach 9s cubic-bezier(.5,0,.3,1) infinite}
+.belt{background:repeating-linear-gradient(90deg,#5F646A 0 6px,#868C92 6px 20px);border-radius:3px;animation:belt 1s linear infinite}
+.star{width:16px;height:16px;color:#D9821E;font:700 14px 'Inter';display:flex;align-items:center;justify-content:center;animation:ride 4s linear infinite}
+.walker{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:walk 14s linear infinite}
+.steam{animation:steam 2.4s ease-in-out infinite}
+.terr{border:2px dashed #8A7FD6;background:rgba(138,127,214,0.12);animation:terr 3s ease-in-out infinite}
+.foot{position:absolute;border-radius:10px;transition:opacity .5s;animation:pulse 2s ease-in-out infinite;pointer-events:none;background:color-mix(in srgb, var(--ring) 14%, transparent)}
+.skuA{}.skuB{}
+.led{}
+.ghost{border:1.5px dashed #8A7FD6;background:rgba(138,127,214,0.10);animation:ghostP 2.6s ease-in-out infinite}
+.skul{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 6.5px 'Inter',sans-serif;letter-spacing:.06em;color:rgba(255,255,255,0.95);text-align:center}
+.tagstrip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 5.5px 'Inter',sans-serif;letter-spacing:.08em;color:#FFFFFF;white-space:nowrap}
+.pos{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 11px 'Inter',sans-serif;color:#F2D45C}
+.beam{position:absolute;left:0;top:0;width:90px;height:300px;transform:translate(-50%,-100%);transform-origin:bottom;border-radius:45px 45px 0 0;transition:opacity .6s;animation:beam 3s ease-in-out infinite;pointer-events:none}
+.heat{transition:opacity .8s;pointer-events:none}
+.lbl{position:absolute;transform-style:preserve-3d}
+.lblIn{position:absolute;left:0;top:0;transform:translate(-50%,-100%);animation:bob 3s ease-in-out infinite;border-top:none;border-right:none;border-bottom:none;cursor:pointer;border-radius:10px;padding:5px 9px;text-align:left;white-space:nowrap;box-shadow:0 8px 18px rgba(18,18,30,0.16);transition:background .3s,color .3s}
+.live{animation:live 1.2s steps(2) infinite}
+.bar{transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.hbar{transition:width .8s cubic-bezier(.2,.8,.2,1)}
+@supports (animation-timeline: view()){
+  .dash{animation:dashIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}
+@media (prefers-reduced-motion: reduce){.skuA,.skuB,.led,.ghost,.beam,.rise,.dash,.swapA,.swapB,.spinA,.spinB,.foot,.lblIn,.coach,.walker,.belt,.star,.steam,.terr,.live{animation:none}.world,.bar,.hbar{transition:none}.lblIn{transform:translate(-50%,-100%)}.coach{transform:translate(20px,330px)}}
+</style>
+</helmet>
+<div id="experience" style="width: 100%; min-height: 1290px; position: relative; overflow: hidden; background: #F4F3EF; color: #121212; font-family: 'Inter', sans-serif">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 0; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px">
+    <div>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #5F5F66"><span style="width: 6px; height: 6px; border-radius: 50%; background: #121212"></span>02 · Experience · The Trishala Vilas, Oct '23 – Mar '26</div>
+      <h2 style="margin: 16px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 70px; line-height: 0.96; letter-spacing: -1.4px"><span class="rise" style="display: inline-block">I ran a hotel</span><br><i class="rise" style="display: inline-block; color: #8A7FD6; animation-delay: .15s">like a category.</i></h2>
+    </div>
+    <div class="rise" style="text-align: right; max-width: 360px; padding-top: 26px; animation-delay: .3s">
+      <div style="font-size: 13.5px; line-height: 1.5; color: #5F5F66">A 20-room heritage hotel has everything a category manager runs: a range to curate, a price ladder, perishable inventory, trade partners and promotions. The numbers are real; the 3D property map is a stylised model.</div>
+      <div style="margin-top: 12px; display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #3A3A40"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2E9E5B"></span>6 category levers, one P&amp;L</div>
+    </div>
+  </div>
+
+  <div class="dash" style="max-width: 1280px; margin: 26px auto 0; box-sizing: border-box; background: #F8F7F4; border: 1px solid #E3E1DA; border-radius: 28px; box-shadow: 0 30px 70px rgba(18,18,30,0.08); overflow: hidden">
+    <header style="height: 66px; display: flex; align-items: center; gap: 16px; padding: 0 20px; border-bottom: 1px solid #E8E6E0; background: #FFFFFF">
+      <div style="display: flex; align-items: center; gap: 10px; min-width: 210px"><span style="width: 34px; height: 34px; border-radius: 10px; background: #121212; color: #F2C14E; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', serif; font-size: 18px">TV</span><span style="line-height: 1.1"><b style="font-size: 15px">Trishala Vilas</b><br><span style="font-size: 11px; color: #5F5F66">Category Control Tower</span></span></div>
+      <nav aria-label="Category levers" style="display: flex; gap: 4px; flex: 1">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+          <button class="tabbtn" type="button" aria-pressed="{{t.on}}" onClick="{{t.go}}" style="background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+        </sc-for>
+      </nav>
+      <label style="display: flex; align-items: center; gap: 8px; width: 270px; height: 40px; box-sizing: border-box; border: 1px solid #E3E1DA; border-radius: 999px; padding: 0 12px; color: #5F5F66; font-size: 13px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5F5F66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search</span><input type="search" placeholder="Search SKU, experience, partner…" style="border: none; outline: none; background: transparent; flex: 1; font: 13px 'Inter', sans-serif; min-width: 0"><span style="font: 500 10.5px 'JetBrains Mono', monospace; border: 1px solid #E3E1DA; border-radius: 5px; padding: 1px 5px">⌘K</span></label>
+      <span style="position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"></path></svg><span class="live" style="position: absolute; right: 7px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: #C7563E"></span></span>
+      <img src="/_blob/7bf9c2c86e4c91a991792a585230758b" alt="Abhishek Sharma" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: 50% 24%">
+    </header>
+
+    <div style="display: grid; grid-template-columns: 250px minmax(0, 1fr) 270px; gap: 14px; padding: 14px">
+      <aside style="display: flex; flex-direction: column; gap: 10px">
+        <div class="panel" style="padding: 14px">
+          <div style="font-size: 13px; font-weight: 600">Category</div>
+          <div style="margin-top: 8px; border: 1px solid #E3E1DA; border-radius: 10px; padding: 9px 10px; font-size: 12.5px; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"></path></svg>Hospitality › Luxury stays</div>
+        </div>
+        <div class="{{anim}}" style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{d.kpis}}" as="k" hint-placeholder-count="4">
+            <div class="panel" style="padding: 12px 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px">
+              <div style="min-width: 0"><div style="font-size: 12px; color: #5F5F66">{{k.label}}</div><div style="margin-top: 3px; font-size: 25px; font-weight: 700; letter-spacing: -0.5px">{{k.value}}</div><span style="display: inline-block; margin-top: 4px; background: {{k.dbg}}; color: {{k.dfg}}; border-radius: 6px; padding: 2px 7px; font-size: 11.5px; font-weight: 600">{{k.delta}}</span></div>
+              <svg width="70" height="36" viewBox="0 0 70 36" aria-hidden="true"><path d="{{k.area}}" fill="rgba(46,158,91,0.12)"></path><path d="{{k.line}}" fill="none" stroke="#2E9E5B" stroke-width="2"></path></svg>
+            </div>
+          </sc-for>
+          <div class="panel" style="padding: 12px 14px">
+            <div style="font-size: 12px; color: #5F5F66">{{d.health.title}}</div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 4px"><b style="font-size: 23px">{{d.health.value}}</b><span style="flex: 1; height: 9px; border-radius: 5px; background: #ECE9E3; overflow: hidden; display: flex"><span class="hbar" style="width: {{d.health.pct}}; background: linear-gradient(90deg, #2E9E5B, #6FB18D)"></span></span></div>
+            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 3px">
+              <sc-for list="{{d.health.legend}}" as="l" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; font-size: 11.5px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{l.c}}"></span>{{l.t}}</span><b style="font-weight: 600">{{l.v}}</b></div></sc-for>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section style="position: relative; min-width: 0">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div class="{{anim}}">
+            <h3 style="margin: 0; font-size: 27px; font-weight: 700; letter-spacing: -0.5px">{{d.title}}</h3>
+            <div style="margin-top: 3px; font-size: 13.5px; color: #5F5F66">Hospitality › Luxury stays › {{d.crumb}}</div>
+          </div>
+          <div style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; padding: 4px">
+            <sc-for list="{{periods}}" as="p" hint-placeholder-count="3"><button class="tabbtn" type="button" aria-pressed="{{p.on}}" onClick="{{p.go}}" style="padding: 6px 11px; font-size: 12.5px; background: {{p.bg}}; color: {{p.fg}}">{{p.label}}</button></sc-for>
+          </div>
+        </div>
+        <div class="{{anim}}" style="margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+          <div style="background: #121212; color: #FFFFFF; border-radius: 12px; padding: 9px 12px; font-size: 12.5px; line-height: 1.4"><span style="font: 500 9.5px 'JetBrains Mono', monospace; color: #B9B0F2; letter-spacing: .08em">IN CM TERMS</span><br>{{d.cm}}</div>
+          <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; padding: 9px 12px; font-size: 12.5px; line-height: 1.4"><span style="font: 500 9.5px 'JetBrains Mono', monospace; color: #5B4FB8; letter-spacing: .08em">AT THE HOTEL</span><br>{{d.hotel}}</div>
+        </div>
+
+        <div style="position: relative; margin-top: 10px; height: 480px; border-radius: 20px; overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #FFFFFF, #EDE8FA 55%, #E2DBF5); border: 1px solid #E3E1DA; perspective: 1800px">
+          <div class="world" style="transform: {{world}}">
+<div class="fc" style="left: 0; top: 0; width: 720px; height: 460px; border-radius: 6px; background-color: #F3EEE6; background-image: linear-gradient(rgba(91,79,184,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(91,79,184,0.06) 1px, transparent 1px), radial-gradient(ellipse at 40% 40%, #FFFFFF, #EDE6DA); background-size: 36px 36px, 36px 36px, 100% 100%; box-shadow: 0 0 0 12px #E2DACB, 0 40px 80px rgba(60,40,20,0.25)"></div>
+<div class="fc" style="left: 40px; top: 118px; width: 330px; height: 52px; border-radius: 26px; background: rgba(138,127,214,0.10)"></div>
+<div class="fc" style="left: 40px; top: 246px; width: 470px; height: 44px; border-radius: 22px; background: rgba(90,169,230,0.10)"></div>
+<div class="fc paint" style="left: 20px; top: 74px">A1</div>
+<div class="fc paint" style="left: 20px; top: 204px">A2</div>
+<div class="fc heat" style="left: 0; top: 0; width: 720px; height: 460px; opacity: {{heatOp}}; background: radial-gradient(circle at 190px 145px, rgba(232,70,58,0.55), rgba(232,70,58,0) 110px), radial-gradient(circle at 425px 155px, rgba(242,163,58,0.6), rgba(242,163,58,0) 90px), radial-gradient(circle at 190px 260px, rgba(242,212,92,0.5), rgba(242,212,92,0) 120px), radial-gradient(circle at 605px 320px, rgba(232,70,58,0.45), rgba(232,70,58,0) 90px), radial-gradient(circle at 105px 405px, rgba(242,163,58,0.45), rgba(242,163,58,0) 90px)"></div>
+<div class="bx" style="left: 0px; top: -14px; width: 720px; height: 14px;"><div class="bx " style="left: 0; top: 0; width: 720px; height: 14px;">
+<div class="fc" style="left: 0; top: 0; width: 720px; height: 92px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(180deg,#6B5BD6,#8A7FD6 60%,#B9B0F2)"></div>
+<div class="fc" style="left: 628px; top: 0; width: 92px; height: 14px; transform-origin: right; transform: rotateY(90deg); background: #5B4FB8"></div>
+<div class="fc" style="left: 0; top: 0; width: 92px; height: 14px; transform-origin: left; transform: rotateY(-90deg); background: #5B4FB8"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 720px; height: 92px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(180deg,#6B5BD6,#8A7FD6 60%,#B9B0F2)"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;font:600 15px Inter,sans-serif;letter-spacing:.18em;color:#FFFFFF">THE TRISHALA VILAS <span style="color:#F2D45C">✦</span> CATEGORY STORE</div></div>
+<div class="fc" style="left: 0; top: 0; width: 720px; height: 14px; transform: translateZ(92px); background: #D6CFF0"></div>
+</div></div>
+<div class="bx" style="left: 720px; top: -14px; width: 14px; height: 488px;"><div class="bx " style="left: 0; top: 0; width: 14px; height: 488px;">
+<div class="fc" style="left: 0; top: 0; width: 14px; height: 92px; transform-origin: top; transform: rotateX(90deg); background: #CFC7EE"></div>
+<div class="fc" style="left: -78px; top: 0; width: 92px; height: 488px; transform-origin: right; transform: rotateY(90deg); background: repeating-linear-gradient(180deg,#E9E4FA 0 34px,#A9D0EE 34px 64px,#E9E4FA 64px 80px)"></div>
+<div class="fc" style="left: 0; top: 0; width: 92px; height: 488px; transform-origin: left; transform: rotateY(-90deg); background: repeating-linear-gradient(180deg,#E9E4FA 0 34px,#A9D0EE 34px 64px,#E9E4FA 64px 80px)"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 14px; height: 92px; transform-origin: bottom; transform: rotateX(-90deg); background: #CFC7EE"></div>
+<div class="fc" style="left: 0; top: 0; width: 14px; height: 488px; transform: translateZ(92px); background: #D6CFF0"></div>
+</div></div>
+<div class="bx" style="left: 60px; top: 60px; width: 270px; height: 30px;"><div class="bx " style="left: 0; top: 0; width: 270px; height: 30px;">
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 8px; transform-origin: top; transform: rotateX(90deg); background: #2A2A30"></div>
+<div class="fc" style="left: 262px; top: 0; width: 8px; height: 30px; transform-origin: right; transform: rotateY(90deg); background: #232328"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 30px; transform-origin: left; transform: rotateY(-90deg); background: #232328"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 270px; height: 8px; transform-origin: bottom; transform: rotateX(-90deg); background: #2A2A30"></div>
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 30px; transform: translateZ(8px); background: #3A3A40"></div>
+</div></div>
+<div class="bx" style="left: 60px; top: 60px; width: 270px; height: 6px;"><div class="bx " style="left: 0; top: 0; width: 270px; height: 6px;">
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 124px; transform-origin: top; transform: rotateX(90deg); background: #CFC7EE"></div>
+<div class="fc" style="left: 146px; top: 0; width: 124px; height: 6px; transform-origin: right; transform: rotateY(90deg); background: #DDD6F3"></div>
+<div class="fc" style="left: 0; top: 0; width: 124px; height: 6px; transform-origin: left; transform: rotateY(-90deg); background: #DDD6F3"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 270px; height: 124px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(180deg,#F7F5FF,#E9E4FA)"></div>
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 6px; transform: translateZ(124px); background: #FFFFFF"></div>
+</div></div>
+<div class="bx" style="left: 60px; top: 66px; width: 270px; height: 24px; transform: translateZ(8px);"><div class="bx led" style="left: 0; top: 0; width: 270px; height: 24px;">
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 3px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(90deg,#8A7FD6,#5AA9E6)"></div>
+<div class="fc" style="left: 267px; top: 0; width: 3px; height: 24px; transform-origin: right; transform: rotateY(90deg); background: #BDB8AC"></div>
+<div class="fc" style="left: 0; top: 0; width: 3px; height: 24px; transform-origin: left; transform: rotateY(-90deg); background: #BDB8AC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 270px; height: 3px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(90deg,#8A7FD6,#5AA9E6)"><span class="tagstrip">ROOM ONLY ₹7,000 SUMMER · ₹9,000 WINTER</span></div>
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 24px; transform: translateZ(3px); background: #F2F0EA"></div>
+</div></div>
+<div class="bx" style="left: 60px; top: 66px; width: 270px; height: 24px; transform: translateZ(48px);"><div class="bx led" style="left: 0; top: 0; width: 270px; height: 24px;">
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 3px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(90deg,#8A7FD6,#5AA9E6)"></div>
+<div class="fc" style="left: 267px; top: 0; width: 3px; height: 24px; transform-origin: right; transform: rotateY(90deg); background: #BDB8AC"></div>
+<div class="fc" style="left: 0; top: 0; width: 3px; height: 24px; transform-origin: left; transform: rotateY(-90deg); background: #BDB8AC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 270px; height: 3px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(90deg,#8A7FD6,#5AA9E6)"></div>
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 24px; transform: translateZ(3px); background: #F2F0EA"></div>
+</div></div>
+<div class="bx" style="left: 60px; top: 66px; width: 270px; height: 24px; transform: translateZ(88px);"><div class="bx led" style="left: 0; top: 0; width: 270px; height: 24px;">
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 3px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(90deg,#8A7FD6,#5AA9E6)"></div>
+<div class="fc" style="left: 267px; top: 0; width: 3px; height: 24px; transform-origin: right; transform: rotateY(90deg); background: #BDB8AC"></div>
+<div class="fc" style="left: 0; top: 0; width: 3px; height: 24px; transform-origin: left; transform: rotateY(-90deg); background: #BDB8AC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 270px; height: 3px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(90deg,#8A7FD6,#5AA9E6)"></div>
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 24px; transform: translateZ(3px); background: #F2F0EA"></div>
+</div></div>
+<div class="bx" style="left: 66px; top: 68px; width: 25px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 25px; height: 18px; animation-delay: 0.00s;">
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: -3px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #7C72C0"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #7168AF"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 25px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"><span class="skul">RH</span></div>
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 18px; transform: translateZ(28px); background: #9A8EEF"></div>
+</div></div>
+<div class="bx" style="left: 95px; top: 68px; width: 25px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 25px; height: 18px; animation-delay: 0.03s;">
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: -3px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #7C72C0"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #7168AF"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 25px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"><span class="skul">RH</span></div>
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 18px; transform: translateZ(28px); background: #9A8EEF"></div>
+</div></div>
+<div class="bx" style="left: 123px; top: 68px; width: 25px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 25px; height: 18px; animation-delay: 0.06s;">
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: -3px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #7C72C0"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #7168AF"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 25px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"><span class="skul">RH</span></div>
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 18px; transform: translateZ(28px); background: #9A8EEF"></div>
+</div></div>
+<div class="bx" style="left: 152px; top: 68px; width: 25px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 25px; height: 18px; animation-delay: 0.09s;">
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: -3px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #7C72C0"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #7168AF"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 25px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"><span class="skul">RH</span></div>
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 18px; transform: translateZ(28px); background: #9A8EEF"></div>
+</div></div>
+<div class="bx" style="left: 181px; top: 68px; width: 25px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 25px; height: 18px; animation-delay: 0.12s;">
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: -3px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #7C72C0"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #7168AF"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 25px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"><span class="skul">RH</span></div>
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 18px; transform: translateZ(28px); background: #9A8EEF"></div>
+</div></div>
+<div class="bx" style="left: 209px; top: 68px; width: 25px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 25px; height: 18px; animation-delay: 0.15s;">
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: -3px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #7C72C0"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #7168AF"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 25px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"><span class="skul">RH</span></div>
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 18px; transform: translateZ(28px); background: #9A8EEF"></div>
+</div></div>
+<div class="bx" style="left: 238px; top: 68px; width: 25px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 25px; height: 18px; animation-delay: 0.18s;">
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: -3px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #7C72C0"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #7168AF"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 25px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"><span class="skul">RH</span></div>
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 18px; transform: translateZ(28px); background: #9A8EEF"></div>
+</div></div>
+<div class="bx" style="left: 267px; top: 68px; width: 25px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 25px; height: 18px; animation-delay: 0.21s;">
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: -3px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #7C72C0"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #7168AF"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 25px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"><span class="skul">RH</span></div>
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 18px; transform: translateZ(28px); background: #9A8EEF"></div>
+</div></div>
+<div class="bx" style="left: 295px; top: 68px; width: 25px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 25px; height: 18px; animation-delay: 0.24s;">
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: -3px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #7C72C0"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #7168AF"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 25px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"><span class="skul">RH</span></div>
+<div class="fc" style="left: 0; top: 0; width: 25px; height: 18px; transform: translateZ(28px); background: #9A8EEF"></div>
+</div></div>
+<div class="bx" style="left: 66px; top: 68px; width: 28px; height: 18px; transform: translateZ(51px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 28px; height: 18px; animation-delay: 0.27s;">
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: 0px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #7C72C0"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #7168AF"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"><span class="skul">RH</span></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px); background: #9A8EEF"></div>
+</div></div>
+<div class="bx" style="left: 98px; top: 68px; width: 28px; height: 18px; transform: translateZ(51px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 28px; height: 18px; animation-delay: 0.30s;">
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 0px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #5198CF"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #498ABC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"><span class="skul">BAL</span></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px); background: #64BDFF"></div>
+</div></div>
+<div class="bx" style="left: 130px; top: 68px; width: 28px; height: 18px; transform: translateZ(51px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 28px; height: 18px; animation-delay: 0.33s;">
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 0px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #5198CF"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #498ABC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"><span class="skul">BAL</span></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px); background: #64BDFF"></div>
+</div></div>
+<div class="bx" style="left: 163px; top: 68px; width: 28px; height: 18px; transform: translateZ(51px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 28px; height: 18px; animation-delay: 0.36s;">
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 0px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #5198CF"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #498ABC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"><span class="skul">BAL</span></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px); background: #64BDFF"></div>
+</div></div>
+<div class="bx" style="left: 195px; top: 68px; width: 28px; height: 18px; transform: translateZ(51px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 28px; height: 18px; animation-delay: 0.39s;">
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 0px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #5198CF"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #498ABC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"><span class="skul">BAL</span></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px); background: #64BDFF"></div>
+</div></div>
+<div class="bx" style="left: 227px; top: 68px; width: 28px; height: 18px; transform: translateZ(51px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 28px; height: 18px; animation-delay: 0.42s;">
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 0px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #5198CF"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #498ABC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"><span class="skul">BAL</span></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px); background: #64BDFF"></div>
+</div></div>
+<div class="bx" style="left: 260px; top: 68px; width: 28px; height: 18px; transform: translateZ(51px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 28px; height: 18px; animation-delay: 0.45s;">
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 0px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #5198CF"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #498ABC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"><span class="skul">BAL</span></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px); background: #64BDFF"></div>
+</div></div>
+<div class="bx" style="left: 292px; top: 68px; width: 28px; height: 18px; transform: translateZ(51px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 28px; height: 18px; animation-delay: 0.48s;">
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 0px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #5198CF"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #498ABC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"><span class="skul">BAL</span></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px); background: #64BDFF"></div>
+</div></div>
+<div class="bx" style="left: 66px; top: 68px; width: 28px; height: 18px; transform: translateZ(91px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 28px; height: 18px; animation-delay: 0.51s;">
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 0px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #5198CF"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #498ABC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"><span class="skul">BAL</span></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px); background: #64BDFF"></div>
+</div></div>
+<div class="bx" style="left: 98px; top: 68px; width: 28px; height: 18px; transform: translateZ(91px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 28px; height: 18px; animation-delay: 0.54s;">
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 0px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #5198CF"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #498ABC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"><span class="skul">BAL</span></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px); background: #64BDFF"></div>
+</div></div>
+<div class="bx" style="left: 130px; top: 68px; width: 28px; height: 18px; transform: translateZ(91px);"><div class="bx {{z.rooms.sk}}" style="left: 0; top: 0; width: 28px; height: 18px; animation-delay: 0.57s;">
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 28px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 0px; top: 0; width: 28px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #5198CF"></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #498ABC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"><span class="skul">BAL</span></div>
+<div class="fc" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px); background: #64BDFF"></div>
+</div></div>
+<div class="bx" style="left: 163px; top: 68px; width: 28px; height: 18px; transform: translateZ(91px)"><div class="fc ghost" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg)"></div><div class="fc ghost" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px)"></div></div>
+<div class="bx" style="left: 195px; top: 68px; width: 28px; height: 18px; transform: translateZ(91px)"><div class="fc ghost" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg)"></div><div class="fc ghost" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px)"></div></div>
+<div class="bx" style="left: 227px; top: 68px; width: 28px; height: 18px; transform: translateZ(91px)"><div class="fc ghost" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg)"></div><div class="fc ghost" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px)"></div></div>
+<div class="bx" style="left: 260px; top: 68px; width: 28px; height: 18px; transform: translateZ(91px)"><div class="fc ghost" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg)"></div><div class="fc ghost" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px)"></div></div>
+<div class="bx" style="left: 292px; top: 68px; width: 28px; height: 18px; transform: translateZ(91px)"><div class="fc ghost" style="left: 0; bottom: 0; width: 28px; height: 28px; transform-origin: bottom; transform: rotateX(-90deg)"></div><div class="fc ghost" style="left: 0; top: 0; width: 28px; height: 18px; transform: translateZ(28px)"></div></div>
+<div class="bx" style="left: 60px; top: 190px; width: 270px; height: 30px;"><div class="bx " style="left: 0; top: 0; width: 270px; height: 30px;">
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 8px; transform-origin: top; transform: rotateX(90deg); background: #2A2A30"></div>
+<div class="fc" style="left: 262px; top: 0; width: 8px; height: 30px; transform-origin: right; transform: rotateY(90deg); background: #232328"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 30px; transform-origin: left; transform: rotateY(-90deg); background: #232328"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 270px; height: 8px; transform-origin: bottom; transform: rotateX(-90deg); background: #2A2A30"></div>
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 30px; transform: translateZ(8px); background: #3A3A40"></div>
+</div></div>
+<div class="bx" style="left: 60px; top: 190px; width: 270px; height: 6px;"><div class="bx " style="left: 0; top: 0; width: 270px; height: 6px;">
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 104px; transform-origin: top; transform: rotateX(90deg); background: #CFC7EE"></div>
+<div class="fc" style="left: 166px; top: 0; width: 104px; height: 6px; transform-origin: right; transform: rotateY(90deg); background: #DDD6F3"></div>
+<div class="fc" style="left: 0; top: 0; width: 104px; height: 6px; transform-origin: left; transform: rotateY(-90deg); background: #DDD6F3"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 270px; height: 104px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(180deg,#F7F5FF,#E9E4FA)"></div>
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 6px; transform: translateZ(104px); background: #FFFFFF"></div>
+</div></div>
+<div class="bx" style="left: 60px; top: 196px; width: 270px; height: 24px; transform: translateZ(8px);"><div class="bx led" style="left: 0; top: 0; width: 270px; height: 24px;">
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 3px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(90deg,#6FCF97,#F2D45C)"></div>
+<div class="fc" style="left: 267px; top: 0; width: 3px; height: 24px; transform-origin: right; transform: rotateY(90deg); background: #BDB8AC"></div>
+<div class="fc" style="left: 0; top: 0; width: 3px; height: 24px; transform-origin: left; transform: rotateY(-90deg); background: #BDB8AC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 270px; height: 3px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(90deg,#6FCF97,#F2D45C)"><span class="tagstrip">SEASONAL RANGE · 10+ EXPERIENCES</span></div>
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 24px; transform: translateZ(3px); background: #F2F0EA"></div>
+</div></div>
+<div class="bx" style="left: 60px; top: 196px; width: 270px; height: 24px; transform: translateZ(54px);"><div class="bx led" style="left: 0; top: 0; width: 270px; height: 24px;">
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 3px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(90deg,#6FCF97,#F2D45C)"></div>
+<div class="fc" style="left: 267px; top: 0; width: 3px; height: 24px; transform-origin: right; transform: rotateY(90deg); background: #BDB8AC"></div>
+<div class="fc" style="left: 0; top: 0; width: 3px; height: 24px; transform-origin: left; transform: rotateY(-90deg); background: #BDB8AC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 270px; height: 3px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(90deg,#6FCF97,#F2D45C)"></div>
+<div class="fc" style="left: 0; top: 0; width: 270px; height: 24px; transform: translateZ(3px); background: #F2F0EA"></div>
+</div></div>
+<div class="bx" style="left: 70px; top: 198px; width: 78px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.exp.sk}}" style="left: 0; top: 0; width: 78px; height: 18px; animation-delay: 0.00s;">
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 38px; transform-origin: top; transform: rotateX(90deg); background: #C7853A"></div>
+<div class="fc" style="left: 40px; top: 0; width: 38px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #B37734"></div>
+<div class="fc" style="left: 0; top: 0; width: 38px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #A36D2F"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 78px; height: 38px; transform-origin: bottom; transform: rotateX(-90deg); background: #C7853A"><span class="skul">SAFARI</span></div>
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 18px; transform: translateZ(38px); background: #DE9440"></div>
+</div></div>
+<div class="bx" style="left: 156px; top: 198px; width: 78px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.exp.sk}}" style="left: 0; top: 0; width: 78px; height: 18px; animation-delay: 0.08s;">
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 38px; transform-origin: top; transform: rotateX(90deg); background: #E8B84A"></div>
+<div class="fc" style="left: 40px; top: 0; width: 38px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #D0A542"></div>
+<div class="fc" style="left: 0; top: 0; width: 38px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #BE963C"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 78px; height: 38px; transform-origin: bottom; transform: rotateX(-90deg); background: #E8B84A"><span class="skul">TEMPLE</span></div>
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 18px; transform: translateZ(38px); background: #FFCE52"></div>
+</div></div>
+<div class="bx" style="left: 242px; top: 198px; width: 78px; height: 18px; transform: translateZ(11px);"><div class="bx {{z.exp.sk}}" style="left: 0; top: 0; width: 78px; height: 18px; animation-delay: 0.16s;">
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 38px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: 40px; top: 0; width: 38px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #7C72C0"></div>
+<div class="fc" style="left: 0; top: 0; width: 38px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #7168AF"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 78px; height: 38px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"><span class="skul">GURU</span></div>
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 18px; transform: translateZ(38px); background: #9A8EEF"></div>
+</div></div>
+<div class="bx" style="left: 70px; top: 198px; width: 78px; height: 18px; transform: translateZ(57px);"><div class="bx {{z.exp.sk}}" style="left: 0; top: 0; width: 78px; height: 18px; animation-delay: 0.24s;">
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 38px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 40px; top: 0; width: 38px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #5198CF"></div>
+<div class="fc" style="left: 0; top: 0; width: 38px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #498ABC"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 78px; height: 38px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"><span class="skul">POOLSIDE</span></div>
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 18px; transform: translateZ(38px); background: #64BDFF"></div>
+</div></div>
+<div class="bx" style="left: 156px; top: 198px; width: 78px; height: 18px; transform: translateZ(57px);"><div class="bx {{z.exp.sk}}" style="left: 0; top: 0; width: 78px; height: 18px; animation-delay: 0.32s;">
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 38px; transform-origin: top; transform: rotateX(90deg); background: #3FA37A"></div>
+<div class="fc" style="left: 40px; top: 0; width: 38px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #38926D"></div>
+<div class="fc" style="left: 0; top: 0; width: 38px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #338564"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 78px; height: 38px; transform-origin: bottom; transform: rotateX(-90deg); background: #3FA37A"><span class="skul">DAM</span></div>
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 18px; transform: translateZ(38px); background: #46B688"></div>
+</div></div>
+<div class="bx" style="left: 242px; top: 198px; width: 78px; height: 18px; transform: translateZ(57px);"><div class="bx {{z.exp.sk}}" style="left: 0; top: 0; width: 78px; height: 18px; animation-delay: 0.40s;">
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 38px; transform-origin: top; transform: rotateX(90deg); background: #D86A8E"></div>
+<div class="fc" style="left: 40px; top: 0; width: 38px; height: 18px; transform-origin: right; transform: rotateY(90deg); background: #C25F7F"></div>
+<div class="fc" style="left: 0; top: 0; width: 38px; height: 18px; transform-origin: left; transform: rotateY(-90deg); background: #B15674"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 78px; height: 38px; transform-origin: bottom; transform: rotateX(-90deg); background: #D86A8E"><span class="skul">TRIBAL</span></div>
+<div class="fc" style="left: 0; top: 0; width: 78px; height: 18px; transform: translateZ(38px); background: #F1769F"></div>
+</div></div>
+<div class="bx" style="left: 380px; top: 112px; width: 92px; height: 92px;"><div class="bx " style="left: 0; top: 0; width: 92px; height: 92px;">
+<div class="fc" style="left: 0; top: 0; width: 92px; height: 30px; transform-origin: top; transform: rotateX(90deg); background: #D9821E"></div>
+<div class="fc" style="left: 62px; top: 0; width: 30px; height: 92px; transform-origin: right; transform: rotateY(90deg); background: #B8661A"></div>
+<div class="fc" style="left: 0; top: 0; width: 30px; height: 92px; transform-origin: left; transform: rotateY(-90deg); background: #B8661A"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 92px; height: 30px; transform-origin: bottom; transform: rotateX(-90deg); background: #D9821E"><span class="skul" style="color:#FFFFFF">NEW LAUNCH</span></div>
+<div class="fc" style="left: 0; top: 0; width: 92px; height: 92px; transform: translateZ(30px); background: linear-gradient(135deg,#F2A33A,#E8892A)"></div>
+</div></div>
+<div class="bx" style="left: 388px; top: 120px; width: 20px; height: 20px; transform: translateZ(30px);"><div class="bx {{z.cafe.sk}}" style="left: 0; top: 0; width: 20px; height: 20px; animation-delay: 0.00s;">
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #6B3F2A"></div>
+<div class="fc" style="left: -4px; top: 0; width: 24px; height: 20px; transform-origin: right; transform: rotateY(90deg); background: #603825"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 20px; transform-origin: left; transform: rotateY(-90deg); background: #573322"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 20px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #6B3F2A"></div>
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 20px; transform: translateZ(24px); background: #77462F"></div>
+</div></div>
+<div class="bx" style="left: 416px; top: 120px; width: 20px; height: 20px; transform: translateZ(30px);"><div class="bx {{z.cafe.sk}}" style="left: 0; top: 0; width: 20px; height: 20px; animation-delay: 0.06s;">
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C69C6D"></div>
+<div class="fc" style="left: -4px; top: 0; width: 24px; height: 20px; transform-origin: right; transform: rotateY(90deg); background: #B28C62"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 20px; transform-origin: left; transform: rotateY(-90deg); background: #A27F59"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 20px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C69C6D"></div>
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 20px; transform: translateZ(24px); background: #DDAE7A"></div>
+</div></div>
+<div class="bx" style="left: 444px; top: 120px; width: 20px; height: 20px; transform: translateZ(30px);"><div class="bx {{z.cafe.sk}}" style="left: 0; top: 0; width: 20px; height: 20px; animation-delay: 0.12s;">
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #4A2C1E"></div>
+<div class="fc" style="left: -4px; top: 0; width: 24px; height: 20px; transform-origin: right; transform: rotateY(90deg); background: #42271B"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 20px; transform-origin: left; transform: rotateY(-90deg); background: #3C2418"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 20px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #4A2C1E"></div>
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 20px; transform: translateZ(24px); background: #523121"></div>
+</div></div>
+<div class="bx" style="left: 388px; top: 148px; width: 20px; height: 20px; transform: translateZ(30px);"><div class="bx {{z.cafe.sk}}" style="left: 0; top: 0; width: 20px; height: 20px; animation-delay: 0.18s;">
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #D8B48A"></div>
+<div class="fc" style="left: -4px; top: 0; width: 24px; height: 20px; transform-origin: right; transform: rotateY(90deg); background: #C2A27C"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 20px; transform-origin: left; transform: rotateY(-90deg); background: #B19371"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 20px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #D8B48A"></div>
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 20px; transform: translateZ(24px); background: #F1C99A"></div>
+</div></div>
+<div class="bx" style="left: 416px; top: 148px; width: 20px; height: 20px; transform: translateZ(30px);"><div class="bx {{z.cafe.sk}}" style="left: 0; top: 0; width: 20px; height: 20px; animation-delay: 0.24s;">
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #8FB8D8"></div>
+<div class="fc" style="left: -4px; top: 0; width: 24px; height: 20px; transform-origin: right; transform: rotateY(90deg); background: #80A5C2"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 20px; transform-origin: left; transform: rotateY(-90deg); background: #7596B1"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 20px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #8FB8D8"></div>
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 20px; transform: translateZ(24px); background: #A0CEF1"></div>
+</div></div>
+<div class="bx" style="left: 444px; top: 148px; width: 20px; height: 20px; transform: translateZ(30px);"><div class="bx {{z.cafe.sk}}" style="left: 0; top: 0; width: 20px; height: 20px; animation-delay: 0.30s;">
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #F2D9A8"></div>
+<div class="fc" style="left: -4px; top: 0; width: 24px; height: 20px; transform-origin: right; transform: rotateY(90deg); background: #D9C397"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 20px; transform-origin: left; transform: rotateY(-90deg); background: #C6B189"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 20px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #F2D9A8"></div>
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 20px; transform: translateZ(24px); background: #FFF3BC"></div>
+</div></div>
+<div class="bx" style="left: 388px; top: 176px; width: 20px; height: 20px; transform: translateZ(30px);"><div class="bx {{z.cafe.sk}}" style="left: 0; top: 0; width: 20px; height: 20px; animation-delay: 0.36s;">
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #5E7FA0"></div>
+<div class="fc" style="left: -4px; top: 0; width: 24px; height: 20px; transform-origin: right; transform: rotateY(90deg); background: #547290"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 20px; transform-origin: left; transform: rotateY(-90deg); background: #4D6883"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 20px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #5E7FA0"></div>
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 20px; transform: translateZ(24px); background: #698EB3"></div>
+</div></div>
+<div class="bx" style="left: 416px; top: 176px; width: 20px; height: 20px; transform: translateZ(30px);"><div class="bx {{z.cafe.sk}}" style="left: 0; top: 0; width: 20px; height: 20px; animation-delay: 0.42s;">
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #E9DDC9"></div>
+<div class="fc" style="left: -4px; top: 0; width: 24px; height: 20px; transform-origin: right; transform: rotateY(90deg); background: #D1C6B4"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 20px; transform-origin: left; transform: rotateY(-90deg); background: #BFB5A4"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 20px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #E9DDC9"></div>
+<div class="fc" style="left: 0; top: 0; width: 20px; height: 20px; transform: translateZ(24px); background: #FFF7E1"></div>
+</div></div>
+<div class="bx" style="left: 520px; top: 40px; width: 6px; height: 44px;"><div class="bx " style="left: 0; top: 0; width: 6px; height: 44px;">
+<div class="fc" style="left: 0; top: 0; width: 6px; height: 140px; transform-origin: top; transform: rotateX(90deg); background: #4A4A52"></div>
+<div class="fc" style="left: -134px; top: 0; width: 140px; height: 44px; transform-origin: right; transform: rotateY(90deg); background: #2A2A30"></div>
+<div class="fc" style="left: 0; top: 0; width: 140px; height: 44px; transform-origin: left; transform: rotateY(-90deg); background: #2A2A30"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 6px; height: 140px; transform-origin: bottom; transform: rotateX(-90deg); background: #4A4A52"></div>
+<div class="fc" style="left: 0; top: 0; width: 6px; height: 44px; transform: translateZ(140px); background: #3A3A40"></div>
+</div></div>
+<div class="bx" style="left: 610px; top: 40px; width: 6px; height: 44px;"><div class="bx " style="left: 0; top: 0; width: 6px; height: 44px;">
+<div class="fc" style="left: 0; top: 0; width: 6px; height: 140px; transform-origin: top; transform: rotateX(90deg); background: #4A4A52"></div>
+<div class="fc" style="left: -134px; top: 0; width: 140px; height: 44px; transform-origin: right; transform: rotateY(90deg); background: #2A2A30"></div>
+<div class="fc" style="left: 0; top: 0; width: 140px; height: 44px; transform-origin: left; transform: rotateY(-90deg); background: #2A2A30"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 6px; height: 140px; transform-origin: bottom; transform: rotateX(-90deg); background: #4A4A52"></div>
+<div class="fc" style="left: 0; top: 0; width: 6px; height: 44px; transform: translateZ(140px); background: #3A3A40"></div>
+</div></div>
+<div class="bx" style="left: 700px; top: 40px; width: 6px; height: 44px;"><div class="bx " style="left: 0; top: 0; width: 6px; height: 44px;">
+<div class="fc" style="left: 0; top: 0; width: 6px; height: 140px; transform-origin: top; transform: rotateX(90deg); background: #4A4A52"></div>
+<div class="fc" style="left: -134px; top: 0; width: 140px; height: 44px; transform-origin: right; transform: rotateY(90deg); background: #2A2A30"></div>
+<div class="fc" style="left: 0; top: 0; width: 140px; height: 44px; transform-origin: left; transform: rotateY(-90deg); background: #2A2A30"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 6px; height: 140px; transform-origin: bottom; transform: rotateX(-90deg); background: #4A4A52"></div>
+<div class="fc" style="left: 0; top: 0; width: 6px; height: 44px; transform: translateZ(140px); background: #3A3A40"></div>
+</div></div>
+<div class="bx" style="left: 520px; top: 40px; width: 186px; height: 44px; transform: translateZ(20px);"><div class="bx " style="left: 0; top: 0; width: 186px; height: 44px;">
+<div class="fc" style="left: 0; top: 0; width: 186px; height: 4px; transform-origin: top; transform: rotateX(90deg); background: #E8892A"></div>
+<div class="fc" style="left: 182px; top: 0; width: 4px; height: 44px; transform-origin: right; transform: rotateY(90deg); background: #C8701E"></div>
+<div class="fc" style="left: 0; top: 0; width: 4px; height: 44px; transform-origin: left; transform: rotateY(-90deg); background: #C8701E"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 186px; height: 4px; transform-origin: bottom; transform: rotateX(-90deg); background: #E8892A"></div>
+<div class="fc" style="left: 0; top: 0; width: 186px; height: 44px; transform: translateZ(4px); background: #F2A33A"></div>
+</div></div>
+<div class="bx" style="left: 528px; top: 46px; width: 36px; height: 32px; transform: translateZ(24px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.00s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 572px; top: 46px; width: 36px; height: 32px; transform: translateZ(24px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.05s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 616px; top: 46px; width: 36px; height: 32px; transform: translateZ(24px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.10s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 660px; top: 46px; width: 36px; height: 32px; transform: translateZ(24px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.15s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 520px; top: 40px; width: 186px; height: 44px; transform: translateZ(66px);"><div class="bx " style="left: 0; top: 0; width: 186px; height: 44px;">
+<div class="fc" style="left: 0; top: 0; width: 186px; height: 4px; transform-origin: top; transform: rotateX(90deg); background: #E8892A"></div>
+<div class="fc" style="left: 182px; top: 0; width: 4px; height: 44px; transform-origin: right; transform: rotateY(90deg); background: #C8701E"></div>
+<div class="fc" style="left: 0; top: 0; width: 4px; height: 44px; transform-origin: left; transform: rotateY(-90deg); background: #C8701E"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 186px; height: 4px; transform-origin: bottom; transform: rotateX(-90deg); background: #E8892A"></div>
+<div class="fc" style="left: 0; top: 0; width: 186px; height: 44px; transform: translateZ(4px); background: #F2A33A"></div>
+</div></div>
+<div class="bx" style="left: 528px; top: 46px; width: 36px; height: 32px; transform: translateZ(70px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.15s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 572px; top: 46px; width: 36px; height: 32px; transform: translateZ(70px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.20s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 616px; top: 46px; width: 36px; height: 32px; transform: translateZ(70px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.25s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 660px; top: 46px; width: 36px; height: 32px; transform: translateZ(70px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.30s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 520px; top: 40px; width: 186px; height: 44px; transform: translateZ(112px);"><div class="bx " style="left: 0; top: 0; width: 186px; height: 44px;">
+<div class="fc" style="left: 0; top: 0; width: 186px; height: 4px; transform-origin: top; transform: rotateX(90deg); background: #E8892A"></div>
+<div class="fc" style="left: 182px; top: 0; width: 4px; height: 44px; transform-origin: right; transform: rotateY(90deg); background: #C8701E"></div>
+<div class="fc" style="left: 0; top: 0; width: 4px; height: 44px; transform-origin: left; transform: rotateY(-90deg); background: #C8701E"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 186px; height: 4px; transform-origin: bottom; transform: rotateX(-90deg); background: #E8892A"></div>
+<div class="fc" style="left: 0; top: 0; width: 186px; height: 44px; transform: translateZ(4px); background: #F2A33A"></div>
+</div></div>
+<div class="bx" style="left: 528px; top: 46px; width: 36px; height: 32px; transform: translateZ(116px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.31s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 572px; top: 46px; width: 36px; height: 32px; transform: translateZ(116px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.36s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 616px; top: 46px; width: 36px; height: 32px; transform: translateZ(116px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.41s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 660px; top: 46px; width: 36px; height: 32px; transform: translateZ(116px);"><div class="bx {{z.kitchen.sk}}" style="left: 0; top: 0; width: 36px; height: 32px; animation-delay: 0.46s;">
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 24px; transform-origin: top; transform: rotateX(90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 12px; top: 0; width: 24px; height: 32px; transform-origin: right; transform: rotateY(90deg); background: #B49160"></div>
+<div class="fc" style="left: 0; top: 0; width: 24px; height: 32px; transform-origin: left; transform: rotateY(-90deg); background: #A48457"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 36px; height: 24px; transform-origin: bottom; transform: rotateX(-90deg); background: #C9A26B"></div>
+<div class="fc" style="left: 0; top: 0; width: 36px; height: 32px; transform: translateZ(24px); background: #E1B577"></div>
+</div></div>
+<div class="bx" style="left: 520px; top: 300px; width: 180px; height: 44px;"><div class="bx " style="left: 0; top: 0; width: 180px; height: 44px;">
+<div class="fc" style="left: 0; top: 0; width: 180px; height: 38px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(90deg,#3A3A40,#121212)"></div>
+<div class="fc" style="left: 142px; top: 0; width: 38px; height: 44px; transform-origin: right; transform: rotateY(90deg); background: #1E1E24"></div>
+<div class="fc" style="left: 0; top: 0; width: 38px; height: 44px; transform-origin: left; transform: rotateY(-90deg); background: #1E1E24"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 180px; height: 38px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(90deg,#3A3A40,#121212)"><span class="skul" style="color:#F2D45C">CHECKOUT · REVIEWS</span></div>
+<div class="fc" style="left: 0; top: 0; width: 180px; height: 44px; transform: translateZ(38px); background: #2A2A30"></div>
+</div></div>
+<div class="bx" style="left: 530px; top: 306px; width: 110px; height: 18px; transform: translateZ(38.5px)"><div class="fc belt" style="left: 0; top: 0; width: 110px; height: 18px"></div><div class="fc star" style="left: 0; top: 1px; animation-delay: 0s">★</div><div class="fc star" style="left: 0; top: 1px; animation-delay: 1.3s">★</div><div class="fc star" style="left: 0; top: 1px; animation-delay: 2.6s">★</div></div>
+<div class="bx" style="left: 652px; top: 304px; width: 40px; height: 6px; transform: translateZ(38px);"><div class="bx " style="left: 0; top: 0; width: 40px; height: 6px;">
+<div class="fc" style="left: 0; top: 0; width: 40px; height: 40px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(180deg,#1E1E24,#2E2580)"></div>
+<div class="fc" style="left: 0px; top: 0; width: 40px; height: 6px; transform-origin: right; transform: rotateY(90deg); background: #121212"></div>
+<div class="fc" style="left: 0; top: 0; width: 40px; height: 6px; transform-origin: left; transform: rotateY(-90deg); background: #121212"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 40px; height: 40px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(180deg,#1E1E24,#2E2580)"><span class="pos">4.9★</span></div>
+<div class="fc" style="left: 0; top: 0; width: 40px; height: 6px; transform: translateZ(40px); background: #121212"></div>
+</div></div>
+<div class="fc dock" style="left: 8px; top: 352px; width: 196px; height: 100px"><span>IN ›› TRADE PARTNERS</span></div>
+<div class="coach"><div class="bx" style="left: 0px; top: 0px; width: 124px; height: 46px;"><div class="bx " style="left: 0; top: 0; width: 124px; height: 46px;">
+<div class="fc" style="left: 0; top: 0; width: 124px; height: 42px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(90deg,#FFFFFF 0 66%,#8A7FD6 66% 82%,#F2A33A 82%)"></div>
+<div class="fc" style="left: 82px; top: 0; width: 42px; height: 46px; transform-origin: right; transform: rotateY(90deg); background: #F4F1EA"></div>
+<div class="fc" style="left: 0; top: 0; width: 42px; height: 46px; transform-origin: left; transform: rotateY(-90deg); background: #F4F1EA"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 124px; height: 42px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(90deg,#FFFFFF 0 66%,#8A7FD6 66% 82%,#F2A33A 82%)"></div>
+<div class="fc" style="left: 0; top: 0; width: 124px; height: 46px; transform: translateZ(42px); background: #FFFFFF"></div>
+</div></div></div>
+<div class="bx" style="left: 232px; top: 412px; width: 48px; height: 30px;"><div class="bx " style="left: 0; top: 0; width: 48px; height: 30px;">
+<div class="fc" style="left: 0; top: 0; width: 48px; height: 26px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(90deg,#FFFFFF 0 60%,#5AA9E6 60%)"></div>
+<div class="fc" style="left: 22px; top: 0; width: 26px; height: 30px; transform-origin: right; transform: rotateY(90deg); background: #ECE7DD"></div>
+<div class="fc" style="left: 0; top: 0; width: 26px; height: 30px; transform-origin: left; transform: rotateY(-90deg); background: #ECE7DD"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 48px; height: 26px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(90deg,#FFFFFF 0 60%,#5AA9E6 60%)"></div>
+<div class="fc" style="left: 0; top: 0; width: 48px; height: 30px; transform: translateZ(26px); background: #FFFFFF"></div>
+</div></div>
+<div class="bx" style="left: 290px; top: 412px; width: 48px; height: 30px;"><div class="bx " style="left: 0; top: 0; width: 48px; height: 30px;">
+<div class="fc" style="left: 0; top: 0; width: 48px; height: 26px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(90deg,#FFFFFF 0 60%,#6FCF97 60%)"></div>
+<div class="fc" style="left: 22px; top: 0; width: 26px; height: 30px; transform-origin: right; transform: rotateY(90deg); background: #ECE7DD"></div>
+<div class="fc" style="left: 0; top: 0; width: 26px; height: 30px; transform-origin: left; transform: rotateY(-90deg); background: #ECE7DD"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 48px; height: 26px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(90deg,#FFFFFF 0 60%,#6FCF97 60%)"></div>
+<div class="fc" style="left: 0; top: 0; width: 48px; height: 30px; transform: translateZ(26px); background: #FFFFFF"></div>
+</div></div>
+<div class="bx" style="left: 348px; top: 412px; width: 48px; height: 30px;"><div class="bx " style="left: 0; top: 0; width: 48px; height: 30px;">
+<div class="fc" style="left: 0; top: 0; width: 48px; height: 26px; transform-origin: top; transform: rotateX(90deg); background: linear-gradient(90deg,#FFFFFF 0 60%,#F28DB2 60%)"></div>
+<div class="fc" style="left: 22px; top: 0; width: 26px; height: 30px; transform-origin: right; transform: rotateY(90deg); background: #ECE7DD"></div>
+<div class="fc" style="left: 0; top: 0; width: 26px; height: 30px; transform-origin: left; transform: rotateY(-90deg); background: #ECE7DD"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 48px; height: 26px; transform-origin: bottom; transform: rotateX(-90deg); background: linear-gradient(90deg,#FFFFFF 0 60%,#F28DB2 60%)"></div>
+<div class="fc" style="left: 0; top: 0; width: 48px; height: 30px; transform: translateZ(26px); background: #FFFFFF"></div>
+</div></div>
+<div class="foot" style="left: 54px; top: 54px; width: 282px; height: 46px; opacity: {{z.rooms.op}}; --ring: #8A7FD6"></div><div class="foot" style="left: 54px; top: 184px; width: 282px; height: 46px; opacity: {{z.exp.op}}; --ring: #6FCF97"></div><div class="foot" style="left: 374px; top: 106px; width: 104px; height: 104px; opacity: {{z.cafe.op}}; --ring: #F2A33A"></div><div class="foot" style="left: 514px; top: 34px; width: 198px; height: 56px; opacity: {{z.kitchen.op}}; --ring: #C9A26B"></div><div class="foot" style="left: 514px; top: 294px; width: 192px; height: 56px; opacity: {{z.out.op}}; --ring: #F28DB2"></div><div class="foot" style="left: 4px; top: 348px; width: 204px; height: 108px; opacity: {{z.in.op}}; --ring: #5AA9E6"></div>
+<div class="walker" style="animation-duration: 15s; animation-delay: 0s; offset-path: path('M 110 400 L 350 260 L 350 145 L 80 145 L 350 145 L 350 260 Z')"><div style="position:absolute;left:-6px;top:-6px;transform-style:preserve-3d"><div class="bx" style="left: 0px; top: 0px; width: 12px; height: 12px;"><div class="bx " style="left: 0; top: 0; width: 12px; height: 12px;">
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 18px; transform-origin: top; transform: rotateX(90deg); background: #F28DB2"></div>
+<div class="fc" style="left: -6px; top: 0; width: 18px; height: 12px; transform-origin: right; transform: rotateY(90deg); background: #C1708E"></div>
+<div class="fc" style="left: 0; top: 0; width: 18px; height: 12px; transform-origin: left; transform: rotateY(-90deg); background: #C1708E"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 12px; height: 18px; transform-origin: bottom; transform: rotateX(-90deg); background: #F28DB2"></div>
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 12px; transform: translateZ(18px); background: #F28DB2"></div>
+</div></div><div class="bx" style="left: 2px; top: 2px; width: 8px; height: 8px; transform: translateZ(18px);"><div class="bx " style="left: 0; top: 0; width: 8px; height: 8px;">
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform-origin: top; transform: rotateX(90deg); background: #E8B88C"></div>
+<div class="fc" style="left: 0px; top: 0; width: 8px; height: 8px; transform-origin: right; transform: rotateY(90deg); background: #D9A77A"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform-origin: left; transform: rotateY(-90deg); background: #D9A77A"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 8px; height: 8px; transform-origin: bottom; transform: rotateX(-90deg); background: #E8B88C"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform: translateZ(8px); background: #F2C9A0"></div>
+</div></div></div><div style="position:absolute;left:10px;top:0;transform-style:preserve-3d"><div style="position:absolute;left:-9px;top:-6px;transform-style:preserve-3d"><div class="bx" style="left: 0px; top: 0px; width: 18px; height: 12px; transform: translateZ(3px);"><div class="bx " style="left: 0; top: 0; width: 18px; height: 12px;">
+<div class="fc" style="left: 0; top: 0; width: 18px; height: 12px; transform-origin: top; transform: rotateX(90deg); background: repeating-linear-gradient(90deg,#8A7FD6 0 2px,transparent 2px 5px)"></div>
+<div class="fc" style="left: 6px; top: 0; width: 12px; height: 12px; transform-origin: right; transform: rotateY(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 12px; transform-origin: left; transform: rotateY(-90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 18px; height: 12px; transform-origin: bottom; transform: rotateX(-90deg); background: repeating-linear-gradient(90deg,#8A7FD6 0 2px,transparent 2px 5px)"></div>
+<div class="fc" style="left: 0; top: 0; width: 18px; height: 12px; transform: translateZ(12px); background: repeating-linear-gradient(90deg,#B9B0F2 0 3px,transparent 3px 6px)"></div>
+</div></div></div></div></div>
+<div class="walker" style="animation-duration: 12s; animation-delay: -4s; offset-path: path('M 80 268 L 470 268 L 560 290 L 470 268 Z')"><div style="position:absolute;left:-6px;top:-6px;transform-style:preserve-3d"><div class="bx" style="left: 0px; top: 0px; width: 12px; height: 12px;"><div class="bx " style="left: 0; top: 0; width: 12px; height: 12px;">
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 18px; transform-origin: top; transform: rotateX(90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: -6px; top: 0; width: 18px; height: 12px; transform-origin: right; transform: rotateY(90deg); background: #4887B8"></div>
+<div class="fc" style="left: 0; top: 0; width: 18px; height: 12px; transform-origin: left; transform: rotateY(-90deg); background: #4887B8"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 12px; height: 18px; transform-origin: bottom; transform: rotateX(-90deg); background: #5AA9E6"></div>
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 12px; transform: translateZ(18px); background: #5AA9E6"></div>
+</div></div><div class="bx" style="left: 2px; top: 2px; width: 8px; height: 8px; transform: translateZ(18px);"><div class="bx " style="left: 0; top: 0; width: 8px; height: 8px;">
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform-origin: top; transform: rotateX(90deg); background: #E8B88C"></div>
+<div class="fc" style="left: 0px; top: 0; width: 8px; height: 8px; transform-origin: right; transform: rotateY(90deg); background: #D9A77A"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform-origin: left; transform: rotateY(-90deg); background: #D9A77A"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 8px; height: 8px; transform-origin: bottom; transform: rotateX(-90deg); background: #E8B88C"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform: translateZ(8px); background: #F2C9A0"></div>
+</div></div></div><div style="position:absolute;left:10px;top:0;transform-style:preserve-3d"><div style="position:absolute;left:-9px;top:-6px;transform-style:preserve-3d"><div class="bx" style="left: 0px; top: 0px; width: 18px; height: 12px; transform: translateZ(3px);"><div class="bx " style="left: 0; top: 0; width: 18px; height: 12px;">
+<div class="fc" style="left: 0; top: 0; width: 18px; height: 12px; transform-origin: top; transform: rotateX(90deg); background: repeating-linear-gradient(90deg,#8A7FD6 0 2px,transparent 2px 5px)"></div>
+<div class="fc" style="left: 6px; top: 0; width: 12px; height: 12px; transform-origin: right; transform: rotateY(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 12px; transform-origin: left; transform: rotateY(-90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 18px; height: 12px; transform-origin: bottom; transform: rotateX(-90deg); background: repeating-linear-gradient(90deg,#8A7FD6 0 2px,transparent 2px 5px)"></div>
+<div class="fc" style="left: 0; top: 0; width: 18px; height: 12px; transform: translateZ(12px); background: repeating-linear-gradient(90deg,#B9B0F2 0 3px,transparent 3px 6px)"></div>
+</div></div></div></div></div>
+<div class="walker" style="animation-duration: 10s; animation-delay: -2s; offset-path: path('M 200 395 L 420 240 L 430 214 L 420 240 Z')"><div style="position:absolute;left:-6px;top:-6px;transform-style:preserve-3d"><div class="bx" style="left: 0px; top: 0px; width: 12px; height: 12px;"><div class="bx " style="left: 0; top: 0; width: 12px; height: 12px;">
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 18px; transform-origin: top; transform: rotateX(90deg); background: #6FCF97"></div>
+<div class="fc" style="left: -6px; top: 0; width: 18px; height: 12px; transform-origin: right; transform: rotateY(90deg); background: #58A578"></div>
+<div class="fc" style="left: 0; top: 0; width: 18px; height: 12px; transform-origin: left; transform: rotateY(-90deg); background: #58A578"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 12px; height: 18px; transform-origin: bottom; transform: rotateX(-90deg); background: #6FCF97"></div>
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 12px; transform: translateZ(18px); background: #6FCF97"></div>
+</div></div><div class="bx" style="left: 2px; top: 2px; width: 8px; height: 8px; transform: translateZ(18px);"><div class="bx " style="left: 0; top: 0; width: 8px; height: 8px;">
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform-origin: top; transform: rotateX(90deg); background: #E8B88C"></div>
+<div class="fc" style="left: 0px; top: 0; width: 8px; height: 8px; transform-origin: right; transform: rotateY(90deg); background: #D9A77A"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform-origin: left; transform: rotateY(-90deg); background: #D9A77A"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 8px; height: 8px; transform-origin: bottom; transform: rotateX(-90deg); background: #E8B88C"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform: translateZ(8px); background: #F2C9A0"></div>
+</div></div></div></div>
+<div class="walker" style="animation-duration: 16s; animation-delay: -7s; offset-path: path('M 500 140 L 700 140 L 700 240 L 500 240 Z')"><div style="position:absolute;left:-6px;top:-6px;transform-style:preserve-3d"><div class="bx" style="left: 0px; top: 0px; width: 12px; height: 12px;"><div class="bx " style="left: 0; top: 0; width: 12px; height: 12px;">
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 18px; transform-origin: top; transform: rotateX(90deg); background: #F2A33A"></div>
+<div class="fc" style="left: -6px; top: 0; width: 18px; height: 12px; transform-origin: right; transform: rotateY(90deg); background: #C1822E"></div>
+<div class="fc" style="left: 0; top: 0; width: 18px; height: 12px; transform-origin: left; transform: rotateY(-90deg); background: #C1822E"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 12px; height: 18px; transform-origin: bottom; transform: rotateX(-90deg); background: #F2A33A"></div>
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 12px; transform: translateZ(18px); background: #F2A33A"></div>
+</div></div><div class="bx" style="left: 2px; top: 2px; width: 8px; height: 8px; transform: translateZ(18px);"><div class="bx " style="left: 0; top: 0; width: 8px; height: 8px;">
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform-origin: top; transform: rotateX(90deg); background: #E8B88C"></div>
+<div class="fc" style="left: 0px; top: 0; width: 8px; height: 8px; transform-origin: right; transform: rotateY(90deg); background: #D9A77A"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform-origin: left; transform: rotateY(-90deg); background: #D9A77A"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 8px; height: 8px; transform-origin: bottom; transform: rotateX(-90deg); background: #E8B88C"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform: translateZ(8px); background: #F2C9A0"></div>
+</div></div></div><div style="position:absolute;left:10px;top:0;transform-style:preserve-3d"><div style="position:absolute;left:-9px;top:-6px;transform-style:preserve-3d"><div class="bx" style="left: 0px; top: 0px; width: 18px; height: 12px; transform: translateZ(3px);"><div class="bx " style="left: 0; top: 0; width: 18px; height: 12px;">
+<div class="fc" style="left: 0; top: 0; width: 18px; height: 12px; transform-origin: top; transform: rotateX(90deg); background: repeating-linear-gradient(90deg,#8A7FD6 0 2px,transparent 2px 5px)"></div>
+<div class="fc" style="left: 6px; top: 0; width: 12px; height: 12px; transform-origin: right; transform: rotateY(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 12px; transform-origin: left; transform: rotateY(-90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 18px; height: 12px; transform-origin: bottom; transform: rotateX(-90deg); background: repeating-linear-gradient(90deg,#8A7FD6 0 2px,transparent 2px 5px)"></div>
+<div class="fc" style="left: 0; top: 0; width: 18px; height: 12px; transform: translateZ(12px); background: repeating-linear-gradient(90deg,#B9B0F2 0 3px,transparent 3px 6px)"></div>
+</div></div></div></div></div>
+<div class="walker" style="animation-duration: 18s; animation-delay: -9s; offset-path: path('M 360 300 L 360 120 L 480 120 L 480 300 Z')"><div style="position:absolute;left:-6px;top:-6px;transform-style:preserve-3d"><div class="bx" style="left: 0px; top: 0px; width: 12px; height: 12px;"><div class="bx " style="left: 0; top: 0; width: 12px; height: 12px;">
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 18px; transform-origin: top; transform: rotateX(90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: -6px; top: 0; width: 18px; height: 12px; transform-origin: right; transform: rotateY(90deg); background: #6E65AB"></div>
+<div class="fc" style="left: 0; top: 0; width: 18px; height: 12px; transform-origin: left; transform: rotateY(-90deg); background: #6E65AB"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 12px; height: 18px; transform-origin: bottom; transform: rotateX(-90deg); background: #8A7FD6"></div>
+<div class="fc" style="left: 0; top: 0; width: 12px; height: 12px; transform: translateZ(18px); background: #8A7FD6"></div>
+</div></div><div class="bx" style="left: 2px; top: 2px; width: 8px; height: 8px; transform: translateZ(18px);"><div class="bx " style="left: 0; top: 0; width: 8px; height: 8px;">
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform-origin: top; transform: rotateX(90deg); background: #E8B88C"></div>
+<div class="fc" style="left: 0px; top: 0; width: 8px; height: 8px; transform-origin: right; transform: rotateY(90deg); background: #D9A77A"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform-origin: left; transform: rotateY(-90deg); background: #D9A77A"></div>
+<div class="fc" style="left: 0; bottom: 0; width: 8px; height: 8px; transform-origin: bottom; transform: rotateX(-90deg); background: #E8B88C"></div>
+<div class="fc" style="left: 0; top: 0; width: 8px; height: 8px; transform: translateZ(8px); background: #F2C9A0"></div>
+</div></div></div></div>
+<div class="lbl" style="left: 195px; top: 75px; transform: {{bill}}"><span class="beam" style="opacity: {{z.rooms.op}}; background: linear-gradient(0deg, #8A7FD6cc, #8A7FD600)"></span></div><div class="lbl" style="left: 195px; top: 205px; transform: {{bill}}"><span class="beam" style="opacity: {{z.exp.op}}; background: linear-gradient(0deg, #6FCF97cc, #6FCF9700)"></span></div><div class="lbl" style="left: 426px; top: 158px; transform: {{bill}}"><span class="beam" style="opacity: {{z.cafe.op}}; background: linear-gradient(0deg, #F2A33Acc, #F2A33A00)"></span></div><div class="lbl" style="left: 610px; top: 62px; transform: {{bill}}"><span class="beam" style="opacity: {{z.kitchen.op}}; background: linear-gradient(0deg, #C9A26Bcc, #C9A26B00)"></span></div><div class="lbl" style="left: 610px; top: 322px; transform: {{bill}}"><span class="beam" style="opacity: {{z.out.op}}; background: linear-gradient(0deg, #F28DB2cc, #F28DB200)"></span></div><div class="lbl" style="left: 106px; top: 402px; transform: {{bill}}"><span class="beam" style="opacity: {{z.in.op}}; background: linear-gradient(0deg, #5AA9E6cc, #5AA9E600)"></span></div>
+<sc-for list="{{labels}}" as="b" hint-placeholder-count="6">
+              <div class="lbl" style="left: {{b.x}}; top: {{b.y}}; transform: translateZ({{b.z}}) {{bill}}">
+                <button class="lblIn" type="button" onClick="{{b.go}}" aria-label="{{b.aria}}" style="background: {{b.bg}}; color: {{b.fg}}; border-left: 4px solid {{b.c}}; font-family: 'Inter', sans-serif"><span style="display: block; font: 600 8px 'JetBrains Mono', monospace; letter-spacing: .06em; color: {{b.rc}}">{{b.role}}</span><span style="display: block; font-size: 11px; font-weight: 600">{{b.name}}</span><span style="display: block; font-size: 11.5px; font-weight: 700">{{b.val}} <span style="color: {{b.dc}}">{{b.delta}}</span></span></button>
+              </div>
+            </sc-for>
+          </div>
+
+          <div class="{{anim}}" style="position: absolute; right: 12px; top: 12px; width: 210px; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); border: 1px solid #E6DEFF; border-radius: 14px; padding: 10px 12px; box-shadow: 0 10px 24px rgba(91,79,184,0.12)">
+            <div style="font: 500 9.5px 'JetBrains Mono', monospace; letter-spacing: .08em; color: {{hud.c}}">{{hud.role}}</div>
+            <div style="margin-top: 2px; font-size: 14px; font-weight: 700">{{hud.name}}</div>
+            <div style="margin-top: 6px; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 11.5px"><span style="color: #5F5F66">Lever</span><b style="font-weight: 600">{{hud.lever}}</b><span style="color: #5F5F66">At the hotel</span><b style="font-weight: 600">{{hud.what}}</b><span style="color: #5F5F66">Result</span><b style="font-weight: 600; color: #1E7A48">{{hud.res}}</b></div>
+            <sc-if value="{{heatOn}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 6px; font-size: 10.5px; color: #8E3420">Heatmap = illustrative footfall, not tracked data.</div></sc-if>
+          </div>
+          <div style="position: absolute; left: 14px; top: 12px; font: 500 10px 'JetBrains Mono', monospace; color: #5F5F66; background: rgba(255,255,255,0.7); border-radius: 6px; padding: 4px 8px">CATEGORY STORE · STYLISED MODEL · CLICK AN AISLE</div>
+          <div style="position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 4px; background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); border: 1px solid #E3E1DA; border-radius: 14px; padding: 5px">
+            <sc-for list="{{views}}" as="v" hint-placeholder-count="4"><button class="chipbtn" type="button" aria-pressed="{{v.on}}" onClick="{{v.go}}" style="background: {{v.bg}}; color: {{v.fg}}; border-color: {{v.bd}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="{{v.icon}}"></path></svg>{{v.label}}</button></sc-for>
+          </div>
+          <div style="position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,0.85); border: 1px solid #E3E1DA; border-radius: 12px; padding: 4px">
+            <button class="sq" type="button" aria-label="Zoom in" onClick="{{zin}}">+</button>
+            <button class="sq" type="button" aria-label="Zoom out" onClick="{{zout}}">−</button>
+            <button class="sq" type="button" aria-label="Rotate the map" onClick="{{rot}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"></path></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <aside style="display: flex; flex-direction: column; gap: 10px">
+        <div class="panel" style="padding: 14px">
+          <div style="font-size: 15px; font-weight: 700">{{d.donut.title}}</div>
+          <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px">
+            <div class="{{spin}}" style="position: relative; width: 112px; height: 112px; flex: none; border-radius: 50%; background: {{d.donut.grad}}">
+              <div style="position: absolute; inset: 20px; border-radius: 50%; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center"><b style="font-size: 17px">{{d.donut.center}}</b><span style="font-size: 9.5px; color: #5F5F66">{{d.donut.sub}}</span></div>
+            </div>
+            <div class="{{anim}}" style="flex: 1; display: flex; flex-direction: column; gap: 5px">
+              <sc-for list="{{d.donut.segs}}" as="s" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 9px; height: 9px; border-radius: 3px; background: {{s.c}}"></span>{{s.t}}</span><b style="font-weight: 600">{{s.v}}</b></div></sc-for>
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="padding: 14px; flex: 1">
+          <div style="font-size: 15px; font-weight: 700">{{d.trend.title}}</div>
+          <div style="margin-top: 4px; display: flex; align-items: center; gap: 8px"><b style="font-size: 25px">{{d.trend.value}}</b><span style="background: #E3F3EA; color: #1E7A48; border-radius: 6px; padding: 2px 7px; font-size: 11.5px; font-weight: 600">{{d.trend.delta}}</span></div>
+          <div style="margin-top: 12px; height: 150px; display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid #E3E1DA">
+            <sc-for list="{{d.trend.bars}}" as="r" hint-placeholder-count="3">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%"><span style="font-size: 11px; font-weight: 600">{{r.v}}</span><span class="bar" style="width: 100%; height: {{r.h}}; border-radius: 8px 8px 2px 2px; background: {{r.c}}"></span></div>
+            </sc-for>
+          </div>
+          <div style="margin-top: 6px; display: flex; gap: 10px">
+            <sc-for list="{{d.trend.bars}}" as="r" hint-placeholder-count="3"><span style="flex: 1; text-align: center; font-size: 10.5px; color: #5F5F66">{{r.t}}</span></sc-for>
+          </div>
+          <div style="margin-top: 8px; font-size: 11px; color: #5F5F66">{{d.trend.note}}</div>
+        </div>
+      </aside>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.25fr 1fr 1.05fr; gap: 14px; padding: 0 14px 14px">
+      <div class="panel" style="padding: 14px 16px">
+        <div style="font-size: 15px; font-weight: 700">{{d.table.title}}</div>
+        <div class="{{anim}}" style="margin-top: 8px">
+          <div style="display: grid; grid-template-columns: 22px 1.6fr 1fr 1fr; gap: 8px; font-size: 11px; color: #5F5F66; padding-bottom: 6px; border-bottom: 1px solid #ECEAE4"><span>#</span><span>{{d.table.c1}}</span><span>{{d.table.c2}}</span><span>{{d.table.c3}}</span></div>
+          <sc-for list="{{d.table.rows}}" as="r" hint-placeholder-count="3">
+            <div style="display: grid; grid-template-columns: 22px 1.6fr 1fr 1fr; gap: 8px; align-items: center; font-size: 12.5px; padding: 8px 0; border-bottom: 1px solid #F1EFEA"><span style="color: #5F5F66">{{r.n}}</span><b style="font-weight: 600">{{r.a}}</b><span>{{r.b}}</span><span><span style="background: #E3F3EA; color: #1E7A48; border-radius: 6px; padding: 2px 7px; font-size: 11.5px; font-weight: 600">{{r.c}}</span></span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div class="panel" style="padding: 14px 16px">
+        <div style="font-size: 15px; font-weight: 700">{{d.mid.title}}</div>
+        <div class="{{anim}}" style="margin-top: 10px; display: flex; gap: 12px; align-items: flex-end">
+          <div style="flex: 1"><div style="font-size: 36px; font-weight: 700; color: #1E7A48; letter-spacing: -1px">{{d.mid.big}}</div><div style="font-size: 12.5px; color: #3A3A40">{{d.mid.sub}}</div><div style="margin-top: 10px; height: 10px; border-radius: 5px; background: #ECE9E3; overflow: hidden"><span class="hbar" style="display: block; height: 100%; width: {{d.mid.pct}}; background: #1E7A48; border-radius: 5px"></span></div></div>
+          <div style="width: 150px; border: 1px solid #E3E1DA; border-radius: 12px; padding: 10px"><div style="font-size: 12px; font-weight: 600">{{d.mid.oppTitle}}</div><div style="margin-top: 4px; font-size: 20px; font-weight: 700">{{d.mid.oppNum}}</div><div style="font-size: 11px; color: #5F5F66">{{d.mid.oppSub}}</div></div>
+        </div>
+      </div>
+      <div class="panel" style="padding: 14px 16px; background: linear-gradient(180deg, #F4FAF5, #FFFFFF)">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="#2E9E5B" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>Action Center · what I did</div>
+        <div class="{{anim}}" style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{d.actions}}" as="a" hint-placeholder-count="4">
+            <label style="display: flex; align-items: center; gap: 9px; font-size: 12.5px; cursor: pointer"><input type="checkbox" checked style="width: 16px; height: 16px; accent-color: #2E9E5B; margin: 0">{{a.t}}</label>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="max-width: 1280px; margin: 22px auto 0; padding: 0 32px 30px; box-sizing: border-box; display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #5F5F66">
+    <span>The hotel was my first category</span><span>Switch levers · click a zone · change the view</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1290}}'>
+class Component extends DCLogic {
+  pick(t) { this.setState({ tab: t, n: ((this.state && this.state.n) || 0) + 1 }); }
+  renderVals() {
+    const S = this.state || {};
+    const tab = S.tab || 'category';
+    const view = S.cam || 'store';
+    const period = S.period || 'after';
+    const zf = S.zf || 1;
+    const rotOff = S.rotOff || 0;
+    const G = '#2E9E5B', GL = '#A9D3BB', Y = '#F2C14E', L = '#8A7FD6', N = '#D6D2C7', I = '#121212';
+    const up = 'M0 30 H30 L38 8 H70', down = 'M0 8 H30 L38 30 H70', flat = 'M0 20 H70';
+    const k = (label, value, before, delta, dir) => ({ label, value, before, delta, dir: dir || 'up' });
+    const D = {
+      category: {
+        title: 'Category Control Tower', crumb: 'Ranakpur', zone: 'all',
+        cm: 'One category, one P&L: own the range, the price, the stock and the trade.',
+        hotel: 'Director’s Office for 2.5 years: 20 rooms, 2 restaurants, 35 people.',
+        kpis: [k('Annual revenue (GMV)', '₹1.2 Cr', 'baseline', 'category P&L'), k('ADR', '₹7,452', '₹6,986', '▲ 6.7%'), k('Off-season occupancy', '+20%', 'flat-rate year', '▲ 20%'), k('HNI / CXO repeat', '90%', 'baseline', 'loyalty')],
+        health: { title: 'Shopper rating (reputation)', value: '4.9★', pct: '98%', legend: [{ c: G, t: 'TripAdvisor', v: '4.9' }, { c: GL, t: 'Google', v: '4.8' }, { c: Y, t: 'Travellers’ Choice', v: '×2' }] },
+        donut: { title: 'Channel mix (bookings)', center: '43%', sub: 'via partners', segs: [{ c: G, t: 'Trade partners', v: '43%', p: 43 }, { c: N, t: 'OTAs + direct', v: '57%', p: 57 }] },
+        trend: { title: 'ADR, before → after', value: '₹7,452', delta: '▲ 6.7%', bars: [{ t: 'Flat rate', v: '₹6,986', h: '84%', c: N }, { t: 'Seasonal tiers', v: '₹7,452', h: '90%', c: G }], note: 'Average daily rate after splitting one flat rate into two seasonal tiers.' },
+        table: { title: 'Top SKUs (what earned the shelf)', c1: 'SKU', c2: 'Role', c3: 'Result', rows: [{ n: 1, a: 'Regal Heritage rooms ×20', b: 'Core range', c: 'ADR +6.7%' }, { n: 2, a: 'Off-season experiences', b: 'Seasonal', c: 'Occ. +20%' }, { n: 3, a: 'Specialty coffee', b: 'New launch', c: 'AOV +30%' }] },
+        mid: { title: 'Team & operations', big: '35', sub: 'people led across rooms, F&B and ops', pct: '100%', oppTitle: 'Reporting time', oppNum: '−87.5%', oppSub: '8+ KPIs in one AI dashboard' },
+        actions: ['Signed 20+ tour-operator & referral partners', 'Split one flat rate into two seasonal tiers', 'Launched the only authentic-bean coffee in Ranakpur', 'Built an AI KPI dashboard for 8+ KPIs']
+      },
+      assortment: {
+        title: 'Assortment', crumb: 'Range & experiences', zone: 'exp',
+        cm: 'Range review: core SKUs, seasonal SKUs, new launches and range gaps.',
+        hotel: 'Rooms are the core range; experiences, F&B outlets and coffee are the add-on range.',
+        kpis: [k('Experiences curated', '10+', 'none in off-season', 'seasonal range'), k('Core range (rooms)', '20', '20', '10 + 10 balcony'), k('Coffee menu SKUs', '8', '0', 'new launch'), k('Operators adopting coffee', '90%+', '0%', '▲ trade buy-in')],
+        health: { title: 'Range live (rooms)', value: '20/25', pct: '80%', legend: [{ c: G, t: 'Regal Heritage', v: '10' }, { c: GL, t: 'with Balcony', v: '10' }, { c: L, t: 'Terrace (building)', v: '5' }] },
+        donut: { title: 'Signature experiences', center: '6', sub: 'in the range', segs: [{ c: G, t: 'Jain Temple visit', v: 'heritage', p: 17 }, { c: GL, t: 'Leopard safari', v: 'wildlife', p: 17 }, { c: Y, t: 'Jain-guru meditation', v: 'wellness', p: 17 }, { c: L, t: 'Poolside dining', v: 'F&B', p: 17 }, { c: '#C7A63A', t: 'Dam viewpoints', v: 'nature', p: 16 }, { c: N, t: 'Tribal village visit', v: 'culture', p: 16 }] },
+        trend: { title: 'Order value with coffee', value: '+30%', delta: '▲ AOV', bars: [{ t: 'Before launch', v: '100', h: '68%', c: N }, { t: 'After launch', v: '130', h: '88%', c: G }], note: 'Indexed AOV (before = 100). Slices in the ring show range, not sales share.' },
+        table: { title: 'Range by role', c1: 'SKU', c2: 'Role', c3: 'Why it’s there', rows: [{ n: 1, a: 'Leopard safari, Aravallis', b: 'Destination', c: '₹8,000 / jeep' }, { n: 2, a: 'Café Italiano', b: 'Differentiator', c: 'only Italian in town' }, { n: 3, a: 'Specialty coffee ×8', b: 'New launch', c: 'AOV +30%' }] },
+        mid: { title: 'Assortment health', big: '80%', sub: 'room range live (20 of 25)', pct: '80%', oppTitle: 'Range extension', oppNum: '5', oppSub: 'terrace rooms in build' },
+        actions: ['Curated 10+ off-season experiences', 'Added an 8-drink specialty-coffee menu', 'Got 90%+ of tour operators to adopt it', 'Planned 5 terrace rooms as a range extension']
+      },
+      pricing: {
+        title: 'Pricing', crumb: 'Price ladder', zone: 'rooms',
+        cm: 'Price ladder: good-better-best tiers, seasonal pricing, bundles.',
+        hotel: 'Room-only → meal plan → festive package, priced by season.',
+        kpis: [k('ADR', '₹7,452', '₹6,986', '▲ 6.7%'), k('Rate tiers', '2', '1 flat rate', 'summer + winter'), k('Off-season occupancy', '+20%', 'flat-rate year', '▲ 20%'), k('Top of ladder', '₹16,000', '—', 'festive package')],
+        health: { title: 'Ladder coverage', value: '3 rungs', pct: '100%', legend: [{ c: N, t: 'Room only (CPAI)', v: '₹7–9K' }, { c: GL, t: 'Meal plan (MAPAI)', v: '₹10–13K' }, { c: G, t: 'Festive package', v: '₹12–16K' }] },
+        donut: { title: 'ADR uplift', center: '+₹466', sub: 'per room-night', segs: [{ c: N, t: 'Old flat ADR', v: '₹6,986', p: 93.7 }, { c: G, t: 'Uplift', v: '₹466', p: 6.3 }] },
+        trend: { title: 'Room-only ladder (CPAI)', value: '₹9,000', delta: 'winter tier', bars: [{ t: 'Summer', v: '₹7,000', h: '58%', c: GL }, { t: 'Winter', v: '₹9,000', h: '74%', c: G }, { t: 'Festive pkg', v: '₹12,000', h: '96%', c: I }] },
+        table: { title: 'Price ladder (2026–27 general tariff)', c1: 'Tier', c2: 'Summer', c3: 'Winter', rows: [{ n: 1, a: 'Room only (CPAI)', b: '₹7,000', c: '₹9,000' }, { n: 2, a: 'Meal plan (MAPAI)', b: '₹10,000', c: '₹13,000' }, { n: 3, a: 'Diwali / NYE package', b: '₹12,000', c: '₹16,000' }] },
+        mid: { title: 'Price realisation', big: '+6.7%', sub: 'ADR: ₹6,986 → ₹7,452', pct: '67%', oppTitle: 'Bundles', oppNum: '10+', oppSub: 'experiences paired with off-season stays' },
+        actions: ['Mapped demand into two clear seasons', 'Priced summer and winter rate tiers', 'Built meal-plan and festive-package rungs', 'Paired the off-season with experiences']
+      },
+      inventory: {
+        title: 'Inventory', crumb: 'Perishables & working capital', zone: 'kitchen',
+        cm: 'Inventory health: shrink, stock cover, working capital, replenishment.',
+        hotel: 'Room-nights expire daily; F&B stock leaks; receivables tie up cash.',
+        kpis: [k('Food-cost leakage', '−15%', 'baseline', '▼ shrink', 'down'), k('Saved per year', '₹2L', '₹0', 'from F&B controls'), k('Receivables cycle', '3 mo', '5 mo', '▼ 2 months', 'down'), k('Weekly reporting time', '−87.5%', 'manual', '▼ AI dashboard', 'down')],
+        health: { title: 'Cash cycle improvement', value: '−40%', pct: '40%', legend: [{ c: N, t: 'Before', v: '5 months' }, { c: G, t: 'After', v: '3 months' }, { c: L, t: 'Tool', v: 'credit-priority dashboard' }] },
+        donut: { title: 'Reporting time saved', center: '87.5%', sub: 'of the week back', segs: [{ c: G, t: 'Saved', v: '87.5%', p: 87.5 }, { c: N, t: 'Still manual', v: '12.5%', p: 12.5 }] },
+        trend: { title: 'Receivables cycle', value: '3 mo', delta: '▼ 40%', bars: [{ t: 'Before', v: '5 mo', h: '90%', c: N }, { t: 'After', v: '3 mo', h: '54%', c: G }] },
+        table: { title: 'Inventory & control tools', c1: 'Tool', c2: 'Covers', c3: 'Result', rows: [{ n: 1, a: 'AI KPI dashboard', b: 'ADR, OCC, F&B, REV, NPS', c: '−87.5% time' }, { n: 2, a: 'Credit-priority dashboard', b: 'Open receivables', c: '5 → 3 mo' }, { n: 3, a: 'F&B cost controls', b: 'Manvaar + Café', c: '−15% leakage' }] },
+        mid: { title: 'Shrink control', big: '−15%', sub: 'food-cost leakage across 2 outlets', pct: '85%', oppTitle: 'Savings', oppNum: '₹2L', oppSub: 'a year' },
+        actions: ['Pulled 8+ scattered KPIs into one AI view', 'Re-ranked receivables so we chased the right invoice', 'Tightened F&B costing at Manvaar and Café Italiano', 'Tracked room-nights as perishable stock']
+      },
+      promotions: {
+        title: 'Promotions', crumb: 'Trade & channel', zone: 'in',
+        cm: 'Trade marketing: channel partners, joint promotions, influencer reach.',
+        hotel: 'OTAs ate the margin, so I built a partner channel and creator stays.',
+        kpis: [k('Trade partners signed', '20+', '0', 'tour operators + referrals'), k('Bookings via partners', '43%', 'OTA-led', '▲ channel shift'), k('Creator-stay reach', '112K', '—', 'influencer'), k('Ratings', '4.8 · 4.9', '—', 'Google · TripAdvisor')],
+        health: { title: 'Partner share of bookings', value: '43%', pct: '43%', legend: [{ c: G, t: 'Partners', v: '43%' }, { c: N, t: 'OTAs + direct', v: '57%' }, { c: Y, t: 'Operators on coffee', v: '90%+' }] },
+        donut: { title: 'Channel mix (bookings)', center: '43%', sub: 'via partners', segs: [{ c: G, t: 'Trade partners', v: '43%', p: 43 }, { c: N, t: 'OTAs + direct', v: '57%', p: 57 }] },
+        trend: { title: 'Reputation by channel', value: '4.9★', delta: 'TripAdvisor', bars: [{ t: 'Google', v: '4.8', h: '82%', c: GL }, { t: 'TripAdvisor', v: '4.9', h: '86%', c: G }] , note: 'Travellers’ Choice twice; top 10% of hotels globally.' },
+        table: { title: 'Channel plan', c1: 'Channel', c2: 'Type', c3: 'Result', rows: [{ n: 1, a: 'Tour operators & referrals', b: 'Trade', c: '43% of bookings' }, { n: 2, a: 'Creator stays', b: 'Influencer', c: '112K reach' }, { n: 3, a: 'Coffee via operators', b: 'Trade adoption', c: '90%+' }] },
+        mid: { title: 'Channel shift', big: '43%', sub: 'of bookings now via partners, not OTAs', pct: '43%', oppTitle: 'Partners', oppNum: '20+', oppSub: 'signed and active' },
+        actions: ['Spotted OTA commission eating the margin', 'Signed 20+ tour-operator & referral partners', 'Hosted creator stays (112K reach)', 'Kept ratings at 4.8 Google / 4.9 TripAdvisor']
+      },
+      growth: {
+        title: 'Growth', crumb: 'Levers & outcomes', zone: 'cafe',
+        cm: 'Category growth: price, mix, penetration and basket size.',
+        hotel: 'Three levers moved the P&L: price tiers, partners and a premium add-on.',
+        kpis: [k('Basket size (AOV)', '+30%', 'baseline', '▲ coffee'), k('ADR', '+6.7%', 'baseline', '▲ pricing'), k('Off-season occupancy', '+20%', 'baseline', '▲ experiences'), k('Repeat HNI / CXO', '90%', 'baseline', 'retention')],
+        health: { title: 'Recognition', value: 'Top 10%', pct: '90%', legend: [{ c: G, t: 'TripAdvisor Travellers’ Choice', v: '×2' }, { c: GL, t: 'Hotels globally', v: 'top 10%' }, { c: Y, t: 'Repeat HNI/CXO', v: '90%' }] },
+        donut: { title: 'Repeat guests (HNI / CXO)', center: '90%', sub: 'come back', segs: [{ c: G, t: 'Repeat', v: '90%', p: 90 }, { c: N, t: 'One-time', v: '10%', p: 10 }] },
+        trend: { title: 'Uplift by lever', value: '+30%', delta: 'biggest: AOV', bars: [{ t: 'ADR', v: '+6.7%', h: '22%', c: GL }, { t: 'Off-season occ.', v: '+20%', h: '62%', c: G }, { t: 'AOV', v: '+30%', h: '92%', c: I }] },
+        table: { title: 'Growth levers', c1: 'Lever', c2: 'Move', c3: 'Result', rows: [{ n: 1, a: 'Price', b: '2 seasonal tiers', c: 'ADR +6.7%' }, { n: 2, a: 'Mix', b: 'Specialty coffee', c: 'AOV +30%' }, { n: 3, a: 'Penetration', b: 'Off-season experiences', c: 'Occ. +20%' }] },
+        mid: { title: 'Category size', big: '₹1.2 Cr', sub: 'annual revenue under my office', pct: '100%', oppTitle: 'Team', oppNum: '35', oppSub: 'people led' },
+        actions: ['Grew ADR with seasonal tiers', 'Grew basket size with a premium coffee line', 'Filled the off-season with experiences', 'Kept 90% of HNI/CXO guests coming back']
+      }
+    };
+    const d0 = D[tab];
+    const before = period === 'before';
+    const kpis = d0.kpis.map((x) => ({
+      label: x.label, value: before ? x.before : x.value, delta: before ? 'before' : x.delta,
+      dbg: before ? '#ECE9E3' : '#E3F3EA', dfg: before ? '#5F5F66' : '#1E7A48',
+      line: before ? flat : (x.dir === 'down' ? down : up),
+      area: (before ? flat : (x.dir === 'down' ? down : up)) + ' V36 H0 Z'
+    }));
+    let acc = 0;
+    const grad = 'conic-gradient(' + d0.donut.segs.map((s) => { const a = acc; acc += s.p; return s.c + ' ' + a + '% ' + acc + '%'; }).join(', ') + ')';
+    const d = Object.assign({}, d0, {
+      kpis, donut: Object.assign({}, d0.donut, { grad }),
+      trend: Object.assign({ note: '' }, d0.trend),
+      actions: d0.actions.map((t) => ({ t }))
+    });
+    const zoneTab = { rooms: 'pricing', exp: 'assortment', cafe: 'growth', kitchen: 'inventory', in: 'promotions', out: 'category' };
+    const Z = {
+      rooms: { x: 195, y: 75, h: 150, c: '#8A7FD6', role: 'AISLE A1 · CORE RANGE', name: 'Rooms ×20 (+5 coming)', val: 'ADR ₹7,452', delta: '▲ 6.7%', lever: 'Pricing', what: 'Two seasonal rate tiers', res: 'ADR +6.7%' },
+      exp: { x: 195, y: 205, h: 126, c: '#3FA37A', role: 'AISLE A2 · SEASONAL', name: 'Experiences ×10+', val: 'Off-season occ.', delta: '▲ 20%', lever: 'Assortment', what: 'Curated off-season range', res: 'Occupancy +20%' },
+      cafe: { x: 426, y: 158, h: 96, c: '#E8892A', role: 'ENDCAP · NEW LAUNCH', name: 'Specialty coffee ×8', val: 'AOV', delta: '▲ 30%', lever: 'Growth', what: 'Premium add-on, only one in Ranakpur', res: 'AOV +30%' },
+      kitchen: { x: 610, y: 62, h: 170, c: '#A8771E', role: 'BACK OF HOUSE · STOCK', name: 'F&B stockroom', val: 'Leakage', delta: '▼ 15%', lever: 'Inventory', what: 'F&B costing at 2 outlets', res: '₹2L saved a year' },
+      out: { x: 610, y: 322, h: 96, c: '#D85A9A', role: 'CHECKOUT · SHOPPER VOICE', name: 'Reviews & repeat', val: '4.9★', delta: '90% repeat', lever: 'Category', what: 'Guest experience across the stay', res: 'Top 10% globally' },
+      in: { x: 106, y: 402, h: 64, c: '#2F7BC4', role: 'TRADE DOCK · CHANNEL', name: 'Partners ×20+', val: '43%', delta: 'of bookings', lever: 'Promotions', what: 'Tour-operator & referral deals', res: '43% of bookings' }
+    };
+    const active = d0.zone;
+    const flipZ = (S.n || 0) % 2 ? 'skuA' : 'skuB';
+    const z = {};
+    Object.keys(Z).forEach((key) => { const on = active === 'all' || active === key; z[key] = { op: active === 'all' ? '0.35' : (active === key ? '1' : '0'), sk: on ? flipZ : '' }; });
+    const labels = Object.keys(Z).map((key) => {
+      const v = Z[key], on = active === key;
+      return {
+        x: v.x + 'px', y: v.y + 'px', z: v.h + 'px', name: v.name, val: v.val, delta: v.delta, role: v.role, c: v.c,
+        bg: on ? '#121212' : 'rgba(255,255,255,0.95)', fg: on ? '#FFFFFF' : '#121212', dc: on ? '#7DDBA0' : '#1E7A48', rc: on ? '#B9B0F2' : v.c,
+        aria: 'Show ' + v.name, go: () => this.pick(zoneTab[key])
+      };
+    });
+    const hud = active === 'all'
+      ? { c: '#5B4FB8', role: 'WHOLE STORE · 6 ZONES', name: 'The hotel as one category', lever: 'Category P&L', what: '20 rooms, 2 outlets, 35 people', res: '₹1.2 Cr a year' }
+      : Object.assign({}, Z[active]);
+    const V = { store: [56, 0.6, -38], aisle: [52, 1.1, -32], planogram: [72, 1.3, 0], heat: [24, 0.62, -24] };
+    const tilt = V[view][0], s = ((view === 'planogram' && active === 'all' ? 0.85 : V[view][1]) * zf).toFixed(2);
+    const rot = V[view][2] + rotOff;
+    const f = (view === 'store' || view === 'heat' || active === 'all') ? { x: 360, y: 230 } : Z[active];
+    const world = 'rotateX(' + tilt + 'deg) rotateZ(' + rot + 'deg) scale(' + s + ') translate(' + (-f.x) + 'px, ' + (-f.y) + 'px)';
+    const bill = 'rotateZ(' + (-rot) + 'deg) rotateX(' + (-tilt) + 'deg)';
+    const tabDefs = [['category', 'Category'], ['assortment', 'Assortment'], ['pricing', 'Pricing'], ['inventory', 'Inventory'], ['promotions', 'Promotions'], ['growth', 'Growth']];
+    const tabs = tabDefs.map(([key, label]) => ({ label, on: tab === key ? 'true' : 'false', bg: tab === key ? '#E3F3EA' : 'transparent', fg: tab === key ? '#1E7A48' : '#3A3A40', go: () => this.pick(key) }));
+    const viewDefs = [['store', 'Store view', 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8'], ['aisle', 'Aisle view', 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5'], ['planogram', 'Planogram', 'M4 5h16M4 12h16M4 19h16M8 5v14M16 5v14'], ['heat', 'Heatmap', 'M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z']];
+    const views = viewDefs.map(([key, label, icon]) => ({ label, icon, on: view === key ? 'true' : 'false', bg: view === key ? '#1E7A48' : '#FFFFFF', fg: view === key ? '#FFFFFF' : '#121212', bd: view === key ? '#1E7A48' : '#E3E1DA', go: () => this.setState({ cam: key, n: ((this.state && this.state.n) || 0) + 1 }) }));
+    const periods = [['before', 'Before'], ['after', 'After']].map(([key, label]) => ({ label, on: period === key ? 'true' : 'false', bg: period === key ? '#1E7A48' : 'transparent', fg: period === key ? '#FFFFFF' : '#3A3A40', go: () => this.setState({ period: key, n: ((this.state && this.state.n) || 0) + 1 }) }));
+    const flip = (S.n || 0) % 2;
+    return {
+      d, tabs, views, periods, labels, z, world, bill, hud,
+      heatOp: view === 'heat' ? '1' : '0', heatOn: view === 'heat',
+      anim: flip ? 'swapA' : 'swapB', spin: flip ? 'spinA' : 'spinB',
+      zin: () => this.setState({ zf: Math.min(1.8, zf + 0.2) }),
+      zout: () => this.setState({ zf: Math.max(0.6, zf - 0.2) }),
+      rot: () => this.setState({ rotOff: rotOff >= 60 ? 0 : rotOff + 30 })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

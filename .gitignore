@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+test-results
+playwright-report
+.lighthouseci
+.shots
+.DS_Store
+
+# The build brief stays local; the public repo carries the site only
+CLAUDE.md

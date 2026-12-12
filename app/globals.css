@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ground: #f4f3ef;
+  --color-ground-warm: #fbf6ee;
+  --color-card: #ffffff;
+  --color-ink: #121212;
+  --color-muted: #5f5f66;
+  --color-muted-2: #3a3a40;
+  --color-hairline: #e3e1da;
+  --color-lavender: #8a7fd6;
+  --color-lavender-ink: #5b4fb8;
+  --color-violet-deep: #3f3399;
+  --color-saffron: #f2a33a;
+  --color-saffron-deep: #d9821e;
+  --color-saffron-ink: #a85a0e;
+  --color-mint: #6fcf97;
+  --color-green: #2e9e5b;
+  --color-green-ink: #1e7a48;
+  --color-sky: #5aa9e6;
+  --color-pink: #f28db2;
+  --color-gold: #f2d45c;
+  --font-serif: var(--f-serif), 'Times New Roman', serif;
+  --font-sans: var(--f-sans), system-ui, sans-serif;
+  --font-mono: var(--f-mono), ui-monospace, monospace;
+}
+
+:root {
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --holo: linear-gradient(125deg, #e9e4ff, #d8f1ff 28%, #fff1d6 50%, #f6d9f2 72%, #e1f7ea);
+  --cta-gradient: linear-gradient(120deg, #5b4fb8, #8a5cd6 55%, #c8559a);
+  /* Unitless viewport size, set before paint by the inline script in layout.tsx.
+     Artboards use it to scale without layout shift. */
+  --vw: 1440;
+  --vh: 900;
+  --gutter: 20px;
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --gutter: 80px;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    scroll-padding-top: 84px;
+  }
+  html.lenis {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-lavender-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: calc(1280px + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section {
+    position: relative;
+    overflow: clip;
+    padding-block: 56px 30px;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--dot, #121212);
+  }
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(46px, 5.6vw, 84px);
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border: 1px solid #fff;
+    border-radius: 22px;
+    box-shadow: 0 20px 44px rgba(18, 18, 30, 0.08);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    transition:
+      transform 0.25s,
+      background 0.25s;
+  }
+  .pill:hover {
+    transform: translateY(-2px);
+  }
+  .pill-dark {
+    background: #121212;
+    color: #fff;
+  }
+  .pill-light {
+    background: #fff;
+    border: 1px solid var(--color-hairline);
+  }
+  .holo {
+    background: var(--holo);
+    background-size: 220% 220%;
+  }
+  .swap {
+    animation: swap 0.55s var(--ease);
+  }
+  .placeholder {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    color: #8e3420;
+    background: #fff1e6;
+    border: 1px dashed #d9821e;
+    border-radius: 6px;
+    padding: 1px 6px;
+  }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+}
+.skip:focus {
+  top: 12px;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes twinkle {
+  50% {
+    transform: scale(0.7) rotate(45deg);
+    opacity: 0.6;
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes travel {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Entrance. Content is only hidden once the inline script has marked the page as scripted
+   and the visitor has not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rise {
+    opacity: 0;
+    translate: 0 34px;
+    filter: blur(6px);
+    transition:
+      opacity 0.9s var(--ease) var(--d, 0s),
+      translate 0.9s var(--ease) var(--d, 0s),
+      filter 0.9s var(--ease) var(--d, 0s);
+  }
+  .js .rise[data-in] {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+  }
+}
+
+/* Ambient loops stop while their section is off screen. */
+[data-live='off'] *,
+[data-live='off'] *::before,
+[data-live='off'] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

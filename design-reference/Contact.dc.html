@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>05 Flight log — cleared for your next route</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#121212}a:hover{color:#5B4FB8}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes stopIn{from{opacity:0;transform:translateY(40px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes trail{from{stroke-dashoffset:2100}to{stroke-dashoffset:0}}
+@keyframes holo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes sweep{from{background-position:160% 0}to{background-position:-60% 0}}
+@keyframes stamp{0%{opacity:0;transform:rotate(-10deg) scale(2.2)}100%{opacity:1;transform:rotate(-10deg) scale(1)}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes passIn{from{opacity:0;transform:perspective(1200px) rotateX(18deg) translateY(60px)}to{opacity:1;transform:none}}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.stopIn{animation:stopIn .8s cubic-bezier(.2,.8,.2,1) both}
+.stop{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.stop:hover{transform:translateY(-10px) scale(1.05)}
+.plane{offset-rotate:auto;animation:fly 12s cubic-bezier(.45,0,.55,1) infinite}
+.trail{stroke-dasharray:2100;animation:trail 12s cubic-bezier(.45,0,.55,1) infinite}
+.holo{background:linear-gradient(125deg,#E9E4FF,#D8F1FF 28%,#FFF1D6 50%,#F6D9F2 72%,#E1F7EA);background-size:220% 220%;animation:holo 8s ease-in-out infinite}
+.pass{animation:passIn 1s cubic-bezier(.2,.8,.2,1) .3s both}
+.pass:hover .shine{opacity:1;animation:sweep 1.2s ease-out both}
+.shine{position:absolute;inset:0;border-radius:26px;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%);background-size:250% 100%;transition:opacity .3s}
+.stampIn{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both}
+.blink{animation:blink 1.2s steps(2) infinite}
+.field{border:none;border-bottom:1px solid rgba(18,18,18,0.28);background:transparent;padding:6px 0;font:500 15px 'Inter',sans-serif;color:#121212;width:100%;box-sizing:border-box;outline:none}
+.field:focus{border-bottom-color:#5B4FB8}
+.board{transition:transform .25s, background .25s}.board:hover{transform:translateY(-2px);background:#2A2A30}
+.pill{transition:transform .25s}.pill:hover{transform:translateY(-2px)}
+@supports (animation-timeline: view()){
+  .plane{animation:fly linear both;animation-timeline:view();animation-range:entry 30% exit 20%}
+  .trail{animation:trail linear both;animation-timeline:view();animation-range:entry 30% exit 20%}
+}
+@media (prefers-reduced-motion: reduce){.rise,.stopIn,.plane,.trail,.holo,.pass,.stampIn,.blink,.pass:hover .shine{animation:none}.plane{offset-distance:60%}.trail{stroke-dashoffset:0}}
+</style>
+</helmet>
+<div id="flight" style="width: 100%; min-height: 1000px; position: relative; overflow: hidden; background: radial-gradient(ellipse 60% 55% at 50% 70%, #FFFFFF, #F4F3EF 70%); color: #121212; font-family: 'Inter', sans-serif">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 0; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; position: relative; z-index: 3">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #5F5F66"><span style="width: 6px; height: 6px; border-radius: 50%; background: #121212"></span>05 · Flight log</div>
+    <div style="text-align: right; max-width: 270px">
+      <div style="font-size: 13.5px; line-height: 1.5; color: #5F5F66">I love aviation, so here's the route so far. The last stop is open.</div>
+      <div style="margin-top: 12px; display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #3A3A40"><span class="blink" style="width: 6px; height: 6px; border-radius: 50%; background: #2E9E5B"></span>Boarding · class of '27</div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 50%; top: 0; margin-left: -720px; width: 1440px; height: 1000px">
+    <svg aria-hidden="true" width="1440" height="1000" viewBox="0 0 1440 1000" style="position: absolute; left: 0; top: 0">
+      <path d="M 86.2 950.9 A 640 640 0 0 1 1353.8 950.9" fill="none" stroke="#DCD9D0" stroke-width="1.4" stroke-dasharray="2 8" stroke-linecap="round"></path>
+      <path class="trail" d="M 86.2 950.9 A 640 640 0 0 1 1353.8 950.9" fill="none" stroke="#8A7FD6" stroke-width="1.6"></path>
+    </svg>
+    <div style="position: absolute; left: 720px; top: 1040px; width: 0; height: 0">
+<div style="position: absolute; left: 0; top: 0; transform: rotate(-76deg) translateY(-640px)">
+  <div class="stopIn" style="position: absolute; left: -84px; top: -58px; animation-delay: 0.00s">
+    <div class="stop" style="width: 168px; height: 116px; box-sizing: border-box; background: #E6F0FB; border: 1px solid #ECEAE4; border-radius: 20px; padding: 12px 14px; box-shadow: 0 16px 30px rgba(18,18,30,0.08); display: flex; flex-direction: column; justify-content: space-between">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">MAA</span><span style="font: 500 9.5px 'JetBrains Mono', monospace; color: #5F5F66">2019–23</span></div>
+      <div><div style="font-size: 12.5px; font-weight: 600">B.Tech · SRM</div><div style="font-size: 11px; color: #5F5F66">Chennai</div></div>
+    </div>
+  </div>
+</div>
+<div style="position: absolute; left: 0; top: 0; transform: rotate(-48deg) translateY(-640px)">
+  <div class="stopIn" style="position: absolute; left: -84px; top: -58px; animation-delay: 0.12s">
+    <div class="stop" style="width: 168px; height: 116px; box-sizing: border-box; background: #EDE3F3; border: 1px solid #ECEAE4; border-radius: 20px; padding: 12px 14px; box-shadow: 0 16px 30px rgba(18,18,30,0.08); display: flex; flex-direction: column; justify-content: space-between">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">DED</span><span style="font: 500 9.5px 'JetBrains Mono', monospace; color: #5F5F66">internship</span></div>
+      <div><div style="font-size: 12.5px; font-weight: 600">ISRO · IIRS</div><div style="font-size: 11px; color: #5F5F66">Dehradun</div></div>
+    </div>
+  </div>
+</div>
+<div style="position: absolute; left: 0; top: 0; transform: rotate(-26deg) translateY(-640px)">
+  <div class="stopIn" style="position: absolute; left: -84px; top: -58px; animation-delay: 0.24s">
+    <div class="stop" style="width: 168px; height: 116px; box-sizing: border-box; background: #FFF0DC; border: 1px solid #ECEAE4; border-radius: 20px; padding: 12px 14px; box-shadow: 0 16px 30px rgba(18,18,30,0.08); display: flex; flex-direction: column; justify-content: space-between">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">UDR</span><span style="font: 500 9.5px 'JetBrains Mono', monospace; color: #5F5F66">Oct '23–Mar '26</span></div>
+      <div><div style="font-size: 12.5px; font-weight: 600">Trishala Vilas</div><div style="font-size: 11px; color: #5F5F66">Udaipur</div></div>
+    </div>
+  </div>
+</div>
+<div style="position: absolute; left: 0; top: 0; transform: rotate(26deg) translateY(-640px)">
+  <div class="stopIn" style="position: absolute; left: -84px; top: -58px; animation-delay: 0.36s">
+    <div class="stop" style="width: 168px; height: 116px; box-sizing: border-box; background: #E3F3EA; border: 1px solid #ECEAE4; border-radius: 20px; padding: 12px 14px; box-shadow: 0 16px 30px rgba(18,18,30,0.08); display: flex; flex-direction: column; justify-content: space-between">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">DEL</span><span style="font: 500 9.5px 'JetBrains Mono', monospace; color: #5F5F66">MBA '27</span></div>
+      <div><div style="font-size: 12.5px; font-weight: 600">Masters' Union</div><div style="font-size: 11px; color: #5F5F66">Gurugram</div></div>
+    </div>
+  </div>
+</div>
+<div style="position: absolute; left: 0; top: 0; transform: rotate(48deg) translateY(-640px)">
+  <div class="stopIn" style="position: absolute; left: -84px; top: -58px; animation-delay: 0.48s">
+    <div class="stop" style="width: 168px; height: 116px; box-sizing: border-box; background: #FBE6EE; border: 1px solid #ECEAE4; border-radius: 20px; padding: 12px 14px; box-shadow: 0 16px 30px rgba(18,18,30,0.08); display: flex; flex-direction: column; justify-content: space-between">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">BLR</span><span style="font: 500 9.5px 'JetBrains Mono', monospace; color: #5F5F66">Nov '26</span></div>
+      <div><div style="font-size: 12.5px; font-weight: 600">IIM B case final</div><div style="font-size: 11px; color: #5F5F66">Bengaluru</div></div>
+    </div>
+  </div>
+</div>
+<div style="position: absolute; left: 0; top: 0; transform: rotate(76deg) translateY(-640px)">
+  <div class="stopIn" style="position: absolute; left: -84px; top: -58px; animation-delay: 0.60s">
+    <div class="stop" style="width: 168px; height: 116px; box-sizing: border-box; background: #FFFFFF; border: 1.5px dashed #8A7FD6; border-radius: 20px; padding: 12px 14px; box-shadow: 0 16px 30px rgba(18,18,30,0.08); display: flex; flex-direction: column; justify-content: space-between">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">???</span><span style="font: 500 9.5px 'JetBrains Mono', monospace; color: #5F5F66">next</span></div>
+      <div><div style="font-size: 12.5px; font-weight: 600">Your team</div><div style="font-size: 11px; color: #5F5F66">Your city</div></div>
+    </div>
+  </div>
+</div>
+    </div>
+    <span class="plane" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 30px; height: 30px; offset-path: path('M 86.2 950.9 A 640 640 0 0 1 1353.8 950.9'); z-index: 4"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M21 12.5c0-.8-.7-1.5-1.5-1.5H14L9 3H7l2.5 8H5L3.5 9H2l1 3.5L2 16h1.5L5 14h4.5L7 22h2l5-8h5.5c.8 0 1.5-.7 1.5-1.5z" fill="#121212" transform="rotate(0 12 12)"></path></svg></span>
+  </div>
+
+  <div style="position: relative; z-index: 3; text-align: center; margin-top: 18px">
+    <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 88px; line-height: 0.96; letter-spacing: -1.7px"><span class="rise" style="display: inline-block">Cleared for</span><br><i class="rise" style="display: inline-block; animation-delay: .15s">your next route.</i></h2>
+    <p class="rise" style="margin: 16px auto 0; max-width: 430px; font-size: 15.5px; line-height: 1.55; color: #5F5F66; animation-delay: .3s">Fill in the boarding pass. I reply within 24 hours, by email.</p>
+  </div>
+
+  <form class="pass holo" aria-label="Contact form" style="position: relative; z-index: 3; width: 640px; margin: 150px auto 0; border-radius: 26px; border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 34px 70px rgba(18,18,30,0.14); display: grid; grid-template-columns: minmax(0, 1fr) 170px">
+    <span class="shine" aria-hidden="true"></span>
+    <div style="padding: 22px 26px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; font: 500 10px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #3A3A40"><span>BOARDING PASS · DATA → DECISIONS</span><span>FLT AS27</span></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px">
+        <label style="display: flex; flex-direction: column; gap: 2px; font: 500 9.5px 'Inter', sans-serif; letter-spacing: .14em; color: #3A3A40">PASSENGER<input class="field" type="text" name="name" placeholder="Your name"></label>
+        <label style="display: flex; flex-direction: column; gap: 2px; font: 500 9.5px 'Inter', sans-serif; letter-spacing: .14em; color: #3A3A40">AIRLINE<input class="field" type="text" name="company" placeholder="Your company"></label>
+        <label style="display: flex; flex-direction: column; gap: 2px; font: 500 9.5px 'Inter', sans-serif; letter-spacing: .14em; color: #3A3A40; grid-column: 1 / -1">FREQUENCY<input class="field" type="email" name="email" placeholder="you@company.com"></label>
+        <label style="display: flex; flex-direction: column; gap: 2px; font: 500 9.5px 'Inter', sans-serif; letter-spacing: .14em; color: #3A3A40; grid-column: 1 / -1">REMARKS<input class="field" type="text" name="message" placeholder="A role, a case, a coffee?"></label>
+      </div>
+      <div style="font-size: 11px; color: #3A3A40">Email only. No phone numbers collected.</div>
+    </div>
+    <div style="position: relative; border-left: 2px dashed rgba(18,18,18,0.22); padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between">
+      <span aria-hidden="true" style="position: absolute; left: -12px; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: #F4F3EF"></span>
+      <span aria-hidden="true" style="position: absolute; left: -12px; bottom: -12px; width: 22px; height: 22px; border-radius: 50%; background: #F4F3EF"></span>
+      <div style="font: 500 9.5px 'JetBrains Mono', monospace; line-height: 1.7; color: #3A3A40">TO<br><b style="font: 400 26px 'Instrument Serif', serif; color: #121212">Abhishek</b><br>GATE '27 · SEAT 1A</div>
+      <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+        <div class="stampIn" role="status" style="border: 2px solid #1E7A48; color: #1E7A48; border-radius: 6px; padding: 6px 8px; text-align: center; font: 700 12px 'JetBrains Mono', monospace; background: rgba(255,255,255,0.7)">BOARDED ✓<div style="font-weight: 500; font-size: 9.5px">reply within 24h</div></div>
+      </sc-if>
+      <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+        <button class="board" type="button" onClick="{{send}}" style="border: none; cursor: pointer; background: #121212; color: #FFFFFF; border-radius: 999px; padding: 12px 14px; font: 500 13.5px 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px">Board <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+      </sc-if>
+    </div>
+  </form>
+
+  <div style="position: relative; z-index: 3; margin-top: 26px; display: flex; justify-content: center; gap: 10px">
+    <a class="pill" href="#email" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 999px; padding: 10px 18px; text-decoration: none; font-size: 13.5px; font-weight: 500">Email</a>
+    <a class="pill" href="#linkedin" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 999px; padding: 10px 18px; text-decoration: none; font-size: 13.5px; font-weight: 500">LinkedIn</a>
+    <a class="pill" href="#resume" style="background: #121212; color: #FFFFFF; border-radius: 999px; padding: 10px 18px; text-decoration: none; font-size: 13.5px; font-weight: 500">Résumé · PDF</a>
+  </div>
+
+  <footer style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; max-width: 1280px; margin: 0 auto; padding: 0 32px 30px; box-sizing: border-box; display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #5F5F66">
+    <span>Built with Claude Code · Vercel · © 2026 Abhishek Sharma</span><span>Scroll to fly the route · hover the pass</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sent = !!(this.state && this.state.sent);
+    return {
+      sent, open: !sent,
+      send: () => this.setState({ sent: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

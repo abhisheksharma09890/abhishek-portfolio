@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abhishek Sharma — from raw data to the right call</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#121212}a:hover{color:#5B4FB8}
+@keyframes rise{from{opacity:0;transform:translateY(38px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes portraitIn{from{opacity:0;transform:translateX(-50%) translateY(80px) scale(.96)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes orbit{from{transform:rotateX(-12deg) rotateY(0deg)}to{transform:rotateX(-12deg) rotateY(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+@keyframes travel{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.7) rotate(45deg);opacity:.6}}
+@keyframes heroOut{to{opacity:0;transform:translateY(-60px) scale(.97)}}
+@keyframes orbitOut{to{transform:scale(1.35);opacity:0}}
+@keyframes blobA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-30px) scale(1.12)}}
+@keyframes blobB{0%,100%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-70px,40px) scale(.92)}}
+@keyframes halo{to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes gradText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(20deg)}}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.portrait{animation:portraitIn 1.2s cubic-bezier(.2,.8,.2,1) .35s both}
+.ring{transform-style:preserve-3d;animation:orbit 30s linear infinite}
+.spin{animation:spin 22s linear infinite}
+.bob{animation:bob 6s ease-in-out infinite}
+.wv{transform-origin:bottom;animation:wave 1.2s ease-in-out infinite}
+.draw{stroke-dasharray:420;animation:draw 1.6s ease-out 1s both}
+.dot{animation:travel 4.5s linear infinite}
+.twinkle{animation:twinkle 3s ease-in-out infinite}
+.blobA{animation:blobA 16s ease-in-out infinite}
+.blobB{animation:blobB 19s ease-in-out infinite}
+.halo{animation:halo 26s linear infinite}
+.gradText{background:linear-gradient(90deg,#6B5BD6,#D85A9A 35%,#E8892A 65%,#6B5BD6);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradText 8s ease-in-out infinite}
+.floaty{animation:floaty 7s ease-in-out infinite}
+.pill{transition:background .25s, transform .25s}
+.pill:hover{transform:translateY(-2px)}
+.navlink{text-decoration:none;color:#3A3A40;padding:8px 14px;border-radius:999px;transition:background .2s}
+.navlink:hover{background:#ECE8FF;color:#3F3399}
+@supports (animation-timeline: view()){
+  .heroOut{animation:heroOut linear both;animation-timeline:view();animation-range:exit 0% exit 60%}
+  .orbitOut{animation:orbitOut linear both;animation-timeline:view();animation-range:exit 10% exit 80%}
+}
+@media (prefers-reduced-motion: reduce){.blobA,.blobB,.halo,.gradText,.floaty,.rise,.portrait,.ring,.spin,.bob,.wv,.draw,.dot,.twinkle,.heroOut,.orbitOut{animation:none}.portrait{transform:translateX(-50%)}.ring{transform:rotateX(-12deg) rotateY(20deg)}}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 900px; position: relative; overflow: hidden; background: linear-gradient(180deg, #F7F3FF 0%, #FBF6EE 45%, #F4F3EF 100%); color: #121212; font-family: 'Inter', sans-serif">
+  <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden">
+    <span class="blobA" style="position: absolute; left: -6%; top: 8%; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(138,127,214,0.45), rgba(138,127,214,0) 68%); filter: blur(10px)"></span>
+    <span class="blobB" style="position: absolute; right: -8%; top: 14%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(242,163,58,0.38), rgba(242,163,58,0) 68%); filter: blur(10px)"></span>
+    <span class="blobA" style="position: absolute; left: 30%; bottom: -22%; width: 640px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(111,207,151,0.34), rgba(111,207,151,0) 68%); filter: blur(12px); animation-delay: -6s"></span>
+    <span class="blobB" style="position: absolute; left: 52%; top: -12%; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(242,141,178,0.30), rgba(242,141,178,0) 68%); filter: blur(10px); animation-delay: -9s"></span>
+  </div>
+
+  <header style="position: relative; z-index: 6; max-width: 1280px; margin: 0 auto; padding: 26px 32px 0; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 16px">
+    <a href="#top" style="text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -0.3px">Abhishek Sharma<sup style="font-size: 13px; color: #8A7FD6">°</sup></a>
+    <nav aria-label="Sections" style="display: flex; gap: 2px; background: rgba(255,255,255,0.65); border: 1px solid #E6DEFF; border-radius: 999px; padding: 4px; font-size: 13.5px; box-shadow: 0 8px 24px rgba(138,127,214,0.15)">
+      <a class="navlink" href="#data">Data</a>
+      <a class="navlink" href="#roles">Roles</a>
+      <a class="navlink" href="#cases">Cases</a>
+      <a class="navlink" href="#experience">Experience</a>
+      <a class="navlink" href="#flight">Flight log</a>
+    </nav>
+    <a class="pill" href="#resume" style="background: #121212; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 11px 18px; font-size: 13.5px; font-weight: 500; display: flex; align-items: center; gap: 8px">Résumé <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+  </header>
+
+  <svg aria-hidden="true" width="1440" height="900" viewBox="0 0 1440 900" style="position: absolute; left: 50%; top: 0; margin-left: -720px; z-index: 1; pointer-events: none">
+    <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A7FD6"></stop><stop offset=".5" stop-color="#F28DB2"></stop><stop offset="1" stop-color="#F2A33A"></stop></linearGradient></defs><ellipse cx="720" cy="590" rx="560" ry="170" fill="none" stroke="url(#ringGrad)" stroke-opacity=".55" stroke-width="1.4"></ellipse>
+    <path class="draw" d="M 330 420 C 400 470, 360 570, 430 610" fill="none" stroke="#8A7FD6" stroke-opacity=".6" stroke-width="1.4"></path>
+    <path class="draw" d="M 1110 500 C 1060 540, 1090 600, 1010 620" fill="none" stroke="#F2A33A" stroke-opacity=".7" stroke-width="1.4"></path>
+  </svg>
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: 0; margin-left: -720px; width: 1440px; height: 900px; z-index: 1; pointer-events: none">
+    <span class="dot" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #8A7FD6; offset-path: path('M 330 420 C 400 470, 360 570, 430 610')"></span>
+    <span class="dot" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #D9821E; animation-delay: 2.2s; offset-path: path('M 1110 500 C 1060 540, 1090 600, 1010 620')"></span>
+  </div>
+
+  <section class="heroOut" style="position: relative; z-index: 5; text-align: center; padding-top: 86px">
+    <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 98px; line-height: 0.96; letter-spacing: -2px; font-style: italic">
+      <span class="rise" style="display: inline-block; animation-delay: .05s">From</span> <span class="rise" style="display: inline-block; animation-delay: .12s">raw</span> <span class="rise" style="display: inline-block; animation-delay: .19s">data</span><br>
+      <i class="rise" style="display: inline-block; animation-delay: .3s; padding: 0 6px"><span class="gradText">to the right call.</span></i>
+    </h1>
+    <p class="rise" style="margin: 20px auto 0; max-width: 520px; font-size: 17px; line-height: 1.55; color: #5F5F66; animation-delay: .45s">I'm Abhishek. I build the dashboard, then make the decision it points to. Engineer by degree, hotel operator by trade, MBA by choice.</p>
+    <div class="rise" style="margin-top: 26px; display: flex; justify-content: center; gap: 12px; animation-delay: .55s">
+      <a class="pill" href="#data" style="background: linear-gradient(120deg, #5B4FB8, #8A5CD6 55%, #C8559A); box-shadow: 0 14px 30px rgba(91,79,184,0.35); color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 14px 22px; font-size: 14.5px; font-weight: 500; display: flex; align-items: center; gap: 10px">See the work <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a class="pill" href="#flight" style="background: #FFFFFF; color: #121212; text-decoration: none; border: 1px solid #E3E1DA; border-radius: 999px; padding: 8px 20px 8px 8px; font-size: 14.5px; font-weight: 500; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #F2A33A, #E8692A); display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"></path></svg></span>Book a call</a>
+    </div>
+  </section>
+
+  <div aria-hidden="true" style="position: absolute; left: calc(50% + 330px); top: 104px; width: 116px; height: 116px; z-index: 5; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0 46%, rgba(236,232,255,0.9) 47% 100%); box-shadow: 0 12px 30px rgba(138,127,214,0.25)">
+    <svg class="spin" width="116" height="116" viewBox="0 0 116 116"><defs><path id="badgeCircle" d="M58,58 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path></defs><text font-family="JetBrains Mono, monospace" font-size="9.6" letter-spacing="2.6" fill="#5B4FB8"><textPath href="#badgeCircle">DATA · DASHBOARDS · DECISIONS · </textPath></text></svg>
+    <svg class="twinkle" width="22" height="22" viewBox="0 0 24 24" style="position: absolute; left: 47px; top: 47px"><path d="M12 2L13.8 10.2 22 12 13.8 13.8 12 22 10.2 13.8 2 12 10.2 10.2Z" fill="#F2A33A"></path></svg>
+  </div>
+
+  <div class="orbitOut" style="position: absolute; left: 50%; top: 575px; width: 0; height: 0; z-index: 2; perspective: 1300px">
+    <div class="ring" style="position: absolute; left: 0; top: 0; animation-duration: {{dur}}">
+      <sc-for list="{{orbit}}" as="o" hint-placeholder-count="7">
+        <div style="position: absolute; left: -84px; top: -48px; width: 168px; height: 96px; box-sizing: border-box; transform: {{o.back}}; backface-visibility: hidden; background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.9); border-radius: 18px; padding: 12px; filter: blur(1.2px); opacity: .75; display: flex; flex-direction: column; justify-content: space-between">
+          <span style="width: 30px; height: 30px; border-radius: 9px; background: {{o.bg}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{o.c}}" stroke-width="2" aria-hidden="true"><path d="{{o.icon}}"></path></svg></span>
+          <span style="font-size: 14px; font-weight: 600">{{o.t}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div aria-hidden="true" class="halo" style="position: absolute; left: 50%; top: 430px; width: 430px; height: 430px; margin-top: 0; border-radius: 50%; z-index: 1; background: conic-gradient(from 0deg, #8A7FD6, #F28DB2, #F2A33A, #F2D45C, #6FCF97, #5AA9E6, #8A7FD6); opacity: .9; filter: blur(2px); transform: translateX(-50%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: 450px; width: 390px; height: 390px; margin-left: -195px; border-radius: 50%; z-index: 1; background: radial-gradient(circle at 50% 40%, #FFFFFF, #FBF4EA 70%)"></div>
+  <img class="portrait" src="/_blob/d3f7455312683e721384d9a3068cfb6c" alt="Abhishek Sharma, arms crossed, in a charcoal blazer" style="position: absolute; left: 50%; top: 455px; width: 380px; height: auto; z-index: 3; filter: drop-shadow(0 30px 40px rgba(18,18,18,0.18))">
+
+  <div class="orbitOut" style="position: absolute; left: 50%; top: 575px; width: 0; height: 0; z-index: 4; perspective: 1300px">
+    <div class="ring" style="position: absolute; left: 0; top: 0; animation-duration: {{dur}}">
+      <sc-for list="{{orbit}}" as="o" hint-placeholder-count="7">
+        <div style="position: absolute; left: -84px; top: -48px; width: 168px; height: 96px; box-sizing: border-box; transform: {{o.front}}; backface-visibility: hidden; background: rgba(255,255,255,0.68); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.95); border-radius: 18px; padding: 12px; box-shadow: 0 18px 40px {{o.glow}}; border-top: 3px solid {{o.c}}; display: flex; flex-direction: column; justify-content: space-between">
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 30px; height: 30px; border-radius: 9px; background: {{o.bg}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{o.c}}" stroke-width="2" aria-hidden="true"><path d="{{o.icon}}"></path></svg></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; color: {{o.c}}">{{o.k}}</span></span>
+          <span><span style="display: block; font-size: 14.5px; font-weight: 600">{{o.t}}</span><span style="display: block; font-size: 11.5px; color: #5F5F66">{{o.s}}</span></span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div class="bob" style="position: absolute; left: calc(50% - 600px); top: 290px; z-index: 5; width: 218px; box-sizing: border-box; background: linear-gradient(160deg, rgba(236,232,255,0.92), rgba(255,255,255,0.8)); backdrop-filter: blur(12px); border: 1px solid #FFFFFF; border-radius: 22px; padding: 18px; box-shadow: 0 20px 44px rgba(138,127,214,0.22)">
+    <div aria-hidden="true" style="display: flex; align-items: flex-end; gap: 3px; height: 22px">
+      <span class="wv" style="width: 3px; height: 22px; border-radius: 2px; background: #8A7FD6"></span>
+      <span class="wv" style="width: 3px; height: 22px; border-radius: 2px; background: #5AA9E6; animation-delay: .15s"></span>
+      <span class="wv" style="width: 3px; height: 22px; border-radius: 2px; background: #6FCF97; animation-delay: .3s"></span>
+      <span class="wv" style="width: 3px; height: 22px; border-radius: 2px; background: #F2A33A; animation-delay: .45s"></span>
+      <span class="wv" style="width: 3px; height: 22px; border-radius: 2px; background: #F28DB2; animation-delay: .6s"></span>
+    </div>
+    <div style="margin-top: 16px; font-size: 18px; font-weight: 600; line-height: 1.2">Turn rows<br>into signal.</div>
+    <div style="margin-top: 8px; font-size: 13px; color: #5F5F66; line-height: 1.45">Query, clean, chart: SQL, Python, Tableau, Excel.</div>
+  </div>
+
+  <div class="bob" style="position: absolute; left: calc(50% + 390px); top: 400px; z-index: 5; width: 226px; box-sizing: border-box; background: linear-gradient(160deg, rgba(255,236,214,0.92), rgba(255,255,255,0.8)); backdrop-filter: blur(12px); border: 1px solid #FFFFFF; border-radius: 22px; padding: 18px; box-shadow: 0 20px 44px rgba(232,137,42,0.22); animation-delay: -3s">
+    <div style="display: flex; align-items: center">
+      <span style="width: 32px; height: 32px; border-radius: 50%; background: #C9C1F7; color: #2E2580; border: 2px solid #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 9px; display: flex; align-items: center; justify-content: center">IIMB</span>
+      <span style="width: 32px; height: 32px; border-radius: 50%; background: #FFD29A; color: #7A3F06; border: 2px solid #FFFFFF; margin-left: -8px; font-family: 'JetBrains Mono', monospace; font-size: 9px; display: flex; align-items: center; justify-content: center">PF</span>
+      <span style="width: 32px; height: 32px; border-radius: 50%; background: #A9E3C1; color: #14532F; border: 2px solid #FFFFFF; margin-left: -8px; font-family: 'JetBrains Mono', monospace; font-size: 9px; display: flex; align-items: center; justify-content: center">PR</span>
+      <span style="width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; border: 1px solid #E3E1DA; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 14px">+</span>
+    </div>
+    <div style="margin-top: 16px; font-size: 18px; font-weight: 600; line-height: 1.2">Finalist,<br>three times.</div>
+    <div style="margin-top: 8px; font-size: 13px; color: #5F5F66; line-height: 1.45">IIM Bangalore, Pepperfry and Perfora case finals, Oct–Nov '26.</div>
+  </div>
+
+  <div class="rise" style="position: absolute; left: calc(50% - 600px); bottom: 64px; z-index: 5; animation-delay: .9s">
+    <div style="width: 44px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #8A7FD6, #F28DB2); margin-bottom: 14px"></div>
+    <div style="font-size: 14px; color: #3A3A40; line-height: 1.45">Top 10 of 496 teams<br><span style="color: #5F5F66">Boardroom Brawlz · IIM Bangalore</span></div>
+    <div aria-hidden="true" style="margin-top: 10px; display: flex; gap: 4px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #8A7FD6"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #5AA9E6"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #F28DB2"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #F2A33A"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #6FCF97"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #CFCCC3"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #CFCCC3"></span></div>
+  </div>
+
+  <div class="rise" style="position: absolute; right: calc(50% - 600px); bottom: 64px; z-index: 5; display: flex; align-items: flex-end; gap: 14px; animation-delay: 1s">
+    <svg class="twinkle" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="margin-bottom: 30px"><path d="M12 2L13.8 10.2 22 12 13.8 13.8 12 22 10.2 13.8 2 12 10.2 10.2Z" fill="#8A7FD6"></path></svg>
+    <div style="display: flex; align-items: center; gap: 12px"><span style="width: 28px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #F2A33A, #6FCF97)"></span><span style="font-size: 14px; color: #3A3A40; line-height: 1.45">Less noise.<br>More decisions.</span></div>
+  </div>
+
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: 0; margin-left: -720px; width: 1440px; height: 900px; z-index: 1; pointer-events: none">
+    <span class="floaty" style="position: absolute; left: 250px; top: 210px; width: 14px; height: 14px; border-radius: 4px; background: #5AA9E6; opacity: .8"></span>
+    <span class="floaty" style="position: absolute; left: 1190px; top: 300px; width: 12px; height: 12px; border-radius: 50%; background: #F28DB2; animation-delay: -2s"></span>
+    <span class="floaty" style="position: absolute; left: 470px; top: 360px; width: 10px; height: 10px; border-radius: 50%; background: #6FCF97; animation-delay: -4s"></span>
+    <span class="floaty" style="position: absolute; left: 960px; top: 250px; width: 16px; height: 16px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: #F2A33A; animation-delay: -1s"></span>
+    <span class="floaty" style="position: absolute; left: 180px; top: 560px; font: 600 20px 'Inter', sans-serif; color: #8A7FD6; animation-delay: -3s">+</span>
+    <span class="floaty" style="position: absolute; left: 1250px; top: 640px; font: 600 22px 'Inter', sans-serif; color: #5AA9E6; animation-delay: -5s">+</span>
+  </div>
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 70px; z-index: 4; background: linear-gradient(180deg, rgba(244,243,239,0), #F4F3EF)"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"orbitSeconds":{"editor":"number","default":30},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const items = [
+      { k: '01', t: 'Query', s: 'SQL', bg: '#DCEBFB', c: '#2F7BC4', icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
+      { k: '02', t: 'Clean', s: 'Python · Pandas', bg: '#D6F2E1', c: '#1E8A4C', icon: 'M8 4L3 12l5 8M16 4l5 8-5 8' },
+      { k: '03', t: 'Model', s: 'Excel', bg: '#FFE6C2', c: '#D9821E', icon: 'M3 4h18v16H3zM3 10h18M3 15h18M9 4v16' },
+      { k: '04', t: 'See', s: 'Tableau dashboards', bg: '#E4DEFF', c: '#5B4FB8', icon: 'M5 20V11M10 20V4M15 20v-8M20 20V8' },
+      { k: '05', t: 'Price', s: 'seasonal ADR tiers', bg: '#FBDDE9', c: '#C8457E', icon: 'M3 12l9-9h8v8l-9 9zM16 7.5h.01' },
+      { k: '06', t: 'Decide', s: '4Ps · category', bg: '#F6E7C4', c: '#A8771E', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' },
+      { k: '07', t: 'Ship', s: 'Claude Code · Vercel', bg: '#E8E6E0', c: '#3A3A40', icon: 'M7 17L17 7M8 7h9v9' }
+    ];
+    const n = items.length;
+    const orbit = items.map((it, i) => Object.assign({}, it, {
+      glow: it.c + '40',
+      front: 'rotateY(' + (i * 360 / n).toFixed(2) + 'deg) translateZ(320px)',
+      back: 'rotateY(' + (i * 360 / n).toFixed(2) + 'deg) translateZ(320px) rotateY(180deg)'
+    }));
+    const secs = this.props.orbitSeconds ?? 30;
+    return { orbit, dur: secs + 's' };
+  }
+}
+</script>
+</body>
+</html>
