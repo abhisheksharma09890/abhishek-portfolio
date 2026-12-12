@@ -1,17 +1,5 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChartColumn,
-  Code,
-  Database,
-  Plane,
-  Rocket,
-  Table2,
-  Tag,
-  Target,
-} from 'lucide-react';
+import { ArrowRight, ChartColumn, Code, Database, Plane, Rocket, Table2, Tag, Target } from 'lucide-react';
 import { hero } from '@/content/hero';
-import { sections, site } from '@/content/site';
 import { Sparkle, SpinBadge, type Vars } from '@/components/ui';
 import { HeroExit } from './HeroExit';
 import s from './hero.module.css';
@@ -25,7 +13,6 @@ const icons = {
   target: Target,
   ship: Rocket,
 };
-const navIds = ['experience', 'data', 'roles', 'cases', 'flight'];
 const L = 'M 330 420 C 400 470, 360 570, 430 610';
 const R = 'M 1110 500 C 1060 540, 1090 600, 1010 620';
 
@@ -84,22 +71,6 @@ export function Hero() {
         <i />
       </div>
       <div className={s.art}>
-        <header className={s.nav}>
-          <a href="#top" className="text-[18px] font-semibold tracking-tight">
-            Abhishek Sharma<sup className="text-[13px] text-lavender">°</sup>
-          </a>
-          <nav aria-label="Highlights" className={s.links}>
-            {navIds.map((id) => (
-              <a key={id} href={`#${id}`}>
-                {sections.find((x) => x.id === id)!.label}
-              </a>
-            ))}
-          </nav>
-          <a className="pill pill-dark" href={site.resume}>
-            Resume <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        </header>
-
         <svg className={s.lines} viewBox="0 0 1440 900" aria-hidden="true">
           <defs>
             <linearGradient id="ringGrad">

@@ -84,35 +84,6 @@
   animation: blobB 19s ease-in-out -9s infinite;
 }
 
-.nav {
-  position: absolute;
-  inset: 24px 100px auto;
-  z-index: 6;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.links {
-  display: flex;
-  gap: 2px;
-  padding: 4px;
-  font-size: 13.5px;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid #e6deff;
-  border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(138, 127, 214, 0.15);
-}
-.links a {
-  color: #3a3a40;
-  padding: 8px 14px;
-  border-radius: 999px;
-  transition: background 0.2s;
-}
-.links a:hover {
-  background: #ece8ff;
-  color: #3f3399;
-}
-
 .lines {
   position: absolute;
   inset: 0;
@@ -439,7 +410,7 @@
 @media (max-width: 1023.98px) {
   .hero {
     height: auto;
-    padding: 18px var(--gutter) 40px;
+    padding: 82px var(--gutter) 40px;
   }
   .art {
     position: relative;
@@ -451,13 +422,11 @@
     display: flex;
     flex-direction: column;
   }
-  .nav,
   .copy,
   .foot {
     position: relative;
     inset: auto;
   }
-  .links,
   .lines,
   .dot,
   .badge,
@@ -468,7 +437,7 @@
     display: none;
   }
   .copy {
-    margin-top: 48px;
+    margin-top: 28px;
   }
   .h1 {
     font-size: clamp(50px, 15vw, 92px);

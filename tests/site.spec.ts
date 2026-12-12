@@ -117,12 +117,30 @@ test('sound is off until asked for', async ({ page }) => {
 test.describe('laptop only', () => {
   test.skip(({ viewport }) => viewport!.width < 1024);
 
-  test('sticky nav appears after the hero and marks the section', async ({ page }) => {
+  test('one menu bar keeps its links, size and place down the page', async ({ page }) => {
     const nav = page.getByTestId('site-nav');
-    await expect(nav).toHaveAttribute('data-shown', 'false');
+    await expect(page.getByRole('banner')).toHaveCount(1);
+    const boxes = () =>
+      nav.locator('a').evaluateAll((all) =>
+        all.map((a) => {
+          const r = a.getBoundingClientRect();
+          return [a.textContent, Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)];
+        }),
+      );
+    const hero = await boxes();
+    expect(hero).toHaveLength(10);
+    await expect(nav.locator('[aria-current]')).toHaveCount(0);
     await goTo(page, 'cases');
-    await expect(nav).toHaveAttribute('data-shown', 'true');
     await expect(nav.locator('[aria-current]')).toHaveText('Cases');
+    expect(await boxes()).toEqual(hero);
+    await page
+      .getByTestId('interlude-signal')
+      .evaluate((n) =>
+        scrollTo({ top: n.getBoundingClientRect().top + scrollY + innerHeight, behavior: 'instant' }),
+      );
+    await expect(page.locator('html')).toHaveAttribute('data-night', 'signal');
+    await expect(nav.locator('[aria-current]')).toHaveCount(0);
+    expect(await boxes()).toEqual(hero);
   });
 
   test('experience: every tab swaps numbers by keyboard, planogram moves the camera', async ({ page }) => {
