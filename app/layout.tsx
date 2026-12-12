@@ -41,7 +41,7 @@ const person = {
     { '@type': 'CollegeOrUniversity', name: 'SRM IST' },
     { '@type': 'CollegeOrUniversity', name: "Masters' Union" },
   ],
-  ...(site.linkedin && { sameAs: [site.linkedin] }),
+  sameAs: [site.linkedin],
 };
 const beacon = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 

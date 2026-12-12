@@ -48,7 +48,7 @@ export const roles: Role[] = [
   {
     id: 'isro',
     num: '02',
-    tag: 'ROLE · [ADD: year]',
+    tag: 'ROLE · 2022',
     org: 'ISRO · IIRS',
     role: 'Research intern, satellite data',
     title: 'Researcher · ISRO (IIRS) · internship',
@@ -104,5 +104,5 @@ export const roles: Role[] = [
   },
 ];
 
-export const ui = { view: 'VIEW ROLE', back: 'FLIP BACK', proof: 'SELECTED PROOF', qr: '[ADD: LinkedIn QR]' };
+export const ui = { view: 'VIEW ROLE', back: 'FLIP BACK', proof: 'SELECTED PROOF' };
 export const footer = { left: 'The roles make the operator', right: 'Hover to shimmer · click to flip' };

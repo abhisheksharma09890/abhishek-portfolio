@@ -1,6 +1,6 @@
 'use client';
 import { useRef } from 'react';
-import { delay, Eyebrow, HeaderBlurb, SectionFooter, type Vars } from '@/components/ui';
+import { delay, Eyebrow, HeaderBlurb, type Vars } from '@/components/ui';
 import { useScene } from '@/components/motion/useScene';
 import { flight } from '@/content/flight';
 import { site } from '@/content/site';
@@ -82,28 +82,17 @@ export function Contact() {
         <BoardingPass />
 
         <div className={s.links}>
-          {site.email ? (
-            <a className="pill pill-light" href={`mailto:${site.email}`}>
-              Email
-            </a>
-          ) : (
-            <span className="placeholder">[ADD: email address]</span>
-          )}
-          {site.linkedin ? (
-            <a className="pill pill-light" href={site.linkedin} target="_blank" rel="noopener">
-              LinkedIn<span className="sr"> (opens in a new tab)</span>
-            </a>
-          ) : (
-            <span className="placeholder">[ADD: LinkedIn URL]</span>
-          )}
+          <a className="pill pill-light" href={`mailto:${site.email}`}>
+            Email
+          </a>
+          <a className="pill pill-light" href={site.linkedin} target="_blank" rel="noopener">
+            LinkedIn<span className="sr"> (opens in a new tab)</span>
+          </a>
           <a className="pill pill-dark" href={site.resume}>
-            Résumé · PDF
+            Resume
           </a>
         </div>
       </div>
-      <footer>
-        <SectionFooter {...flight.footer} />
-      </footer>
     </section>
   );
 }

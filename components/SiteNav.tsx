@@ -60,7 +60,7 @@ export function SiteNav() {
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           <a className="pill pill-dark min-h-10! px-4! text-[13px]!" href={site.resume}>
-            Résumé <ArrowUpRight size={14} aria-hidden="true" />
+            Resume <ArrowUpRight size={14} aria-hidden="true" />
           </a>
           <button
             type="button"
