@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Instrument_Serif, Inter, JetBrains_Mono } from 'next/font/google';
 import { MotionRoot } from '@/components/motion/MotionRoot';
+import { SoundSwitch } from '@/components/sound/SoundSwitch';
 import { site } from '@/content/site';
 import './globals.css';
 
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <SoundSwitch />
         <MotionRoot />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         {beacon && (

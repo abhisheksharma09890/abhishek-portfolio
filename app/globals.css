@@ -213,6 +213,79 @@
   }
 }
 
+.word {
+  display: inline-block;
+}
+
+/* Sound switch: off until asked for */
+.sound {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #121212;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 10px 26px rgba(18, 18, 30, 0.12);
+}
+.sound-bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+}
+.sound-bars i {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--color-lavender-ink);
+  transform: scaleY(0.2);
+}
+.sound[aria-checked='true'] i {
+  animation: level 0.9s ease-in-out infinite alternate;
+}
+.sound[aria-checked='true'] i:nth-child(2) {
+  animation-duration: 0.6s;
+}
+.sound[aria-checked='true'] i:nth-child(3) {
+  animation-duration: 1.1s;
+}
+.sound[aria-checked='true'] i:nth-child(4) {
+  animation-duration: 0.75s;
+}
+@keyframes level {
+  to {
+    transform: scaleY(1);
+  }
+}
+/* The word shows on the opening screen, over dark scenes and on hover; elsewhere the icon keeps out of the way. */
+.sound-word {
+  max-width: 5em;
+  overflow: hidden;
+  transition:
+    max-width 0.35s var(--ease),
+    opacity 0.35s,
+    margin 0.35s;
+}
+html:not([data-night]) body:has(.site-nav[data-shown='true']) .sound:not(:hover, :focus-visible) .sound-word {
+  max-width: 0;
+  margin-left: -9px;
+  opacity: 0;
+}
+@media print {
+  .sound {
+    display: none;
+  }
+}
+
 /* Entrance. Content is only hidden once the inline script has marked the page as scripted
    and the visitor has not asked for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
@@ -224,6 +297,20 @@
       opacity 0.9s var(--ease) var(--d, 0s),
       translate 0.9s var(--ease) var(--d, 0s),
       filter 0.9s var(--ease) var(--d, 0s);
+  }
+  .js .words .word {
+    opacity: 0;
+    filter: blur(14px);
+    translate: calc((var(--i) + 1) * 0.28em) 0;
+    transition:
+      opacity 0.8s var(--ease) calc(var(--i) * 0.09s),
+      translate 1.1s var(--ease) calc(var(--i) * 0.09s),
+      filter 0.9s var(--ease) calc(var(--i) * 0.09s);
+  }
+  .js .words[data-in] .word {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
   }
   .js .rise[data-in] {
     opacity: 1;
@@ -274,6 +361,68 @@
 .site-nav[data-shown='true'] {
   transform: none;
   visibility: visible;
+}
+/* Over a dark scene the bar goes clear and its type turns light. */
+.site-nav,
+.site-nav * {
+  transition-property: transform, visibility, background-color, border-color, color;
+}
+[data-night] .site-nav {
+  color: #f4f3ef;
+  background: transparent;
+  backdrop-filter: none;
+  border-color: transparent;
+}
+[data-night] .site-nav #menu-button,
+[data-night] .site-links[data-open='true'] a {
+  color: #121212;
+}
+[data-night] .site-nav .pill-dark {
+  color: #121212;
+  background: #f4f3ef;
+}
+@media (min-width: 1024px) {
+  [data-night] .site-links {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+  [data-night] .site-links a {
+    color: #e6e3f5;
+  }
+  [data-night] .site-links a[aria-current],
+  [data-night] .site-links a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+.signal-line {
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 14px;
+  fill: none;
+  stroke: var(--color-lavender);
+  stroke-width: 1.5;
+  pointer-events: none;
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .signal-line {
+      display: block;
+      animation: trace linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes trace {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 .site-links {
   display: none;

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { Words } from './Words';
 
 export type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -35,10 +36,10 @@ export function SectionHeader({
       <div>
         <Eyebrow dot={dot}>{copy.eyebrow}</Eyebrow>
         <h2 className="display mt-4">
-          <span className="rise block">{copy.line1}</span>
-          <span className={`rise block ${accent}`} style={delay(0.15)}>
+          <Words>{copy.line1}</Words>
+          <Words className={accent} start={2}>
             {copy.line2}
-          </span>
+          </Words>
         </h2>
       </div>
       <HeaderBlurb copy={copy} />

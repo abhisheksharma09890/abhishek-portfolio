@@ -74,3 +74,11 @@ Pull requests get preview URLs, and `main` deploys to production. Caching and se
 - Loops pause off-screen: `MotionRoot` toggles `data-live` on each section.
 - Never put `opacity`, `filter` or `mix-blend-mode` on an element that holds a `preserve-3d` scene. It flattens the scene.
 - `node scripts/store-poster.mjs`, `temple-poster.mjs` and `social.mjs` regenerate the phone stills, social image and placeholder résumé with the dev server running.
+
+## Scroll scenes and sound
+
+- `components/interludes` holds the three full-screen scenes between sections. Their words are in `content/interludes.ts`; timing is in `components/dots/scenes.ts`.
+- `components/dots` draws the dots with plain WebGL. A formation is a list of positions and colours; `scenes.ts` says when one melts into the next. Scenes are built just before they appear and drawn only while on screen.
+- `components/sound` makes every sound in the browser, with no audio files. It is off until the visitor presses Sound, and its code is only fetched then. Call `cue('…')` to mark a moment.
+- With reduced motion each scene is a still picture with all of its text showing.
+- `components/dots/land.ts` is drawn from Natural Earth (public domain).

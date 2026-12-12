@@ -16,7 +16,8 @@
   text-align: center;
 }
 .route,
-.plane {
+.plane,
+.globe {
   display: none;
 }
 
@@ -266,6 +267,15 @@
     height: 1000px;
     transform: translateX(-50%) scale(var(--s));
     transform-origin: 50% 0;
+  }
+  /* The route is the edge of a circle, so the planet sits exactly inside it. */
+  .globe {
+    display: block;
+    position: absolute;
+    left: 60px;
+    top: 380px;
+    width: 1320px;
+    height: 1320px;
   }
   .route {
     display: block;

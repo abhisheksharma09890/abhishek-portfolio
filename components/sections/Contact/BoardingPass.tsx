@@ -1,6 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { cue } from '@/components/sound/cue';
 import { flight } from '@/content/flight';
 import s from './contact.module.css';
 
@@ -46,6 +47,7 @@ export function BoardingPass() {
       });
       if (!res.ok) throw new Error(String(res.status));
       setState('sent');
+      cue('chime');
     } catch {
       setState('idle');
       setError('failed');

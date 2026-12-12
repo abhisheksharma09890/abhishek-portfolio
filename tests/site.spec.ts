@@ -82,6 +82,38 @@ test('stillness: the switch toggles', async ({ page }) => {
   await expect(page.getByText('Slow signals. One clear call.')).toBeVisible();
 });
 
+test('interludes: scroll drives each scene and hands over to the next section', async ({ page }) => {
+  for (const [name, next] of [
+    ['signal', 'experience'],
+    ['orbit', 'roles'],
+    ['hush', 'stillness'],
+  ]) {
+    const scene = page.getByTestId(`interlude-${name}`);
+    const at = (p: number) =>
+      scene.evaluate((n, q) => {
+        const r = n.getBoundingClientRect();
+        scrollTo({ top: r.top + scrollY + q * (r.height - innerHeight), behavior: 'instant' });
+      }, p);
+    const progress = () => scene.evaluate((n) => Number(n.style.getPropertyValue('--p')));
+    await at(0.5);
+    await expect.poll(progress).toBeGreaterThan(0.45);
+    await expect(scene.locator('canvas')).toHaveAttribute('data-ready', '');
+    await at(1);
+    await expect.poll(progress).toBeGreaterThan(0.99);
+    await expect(page.locator(`#${next} h2`)).toBeInViewport();
+  }
+  await expect(page.locator('html')).not.toHaveAttribute('data-night');
+});
+
+test('sound is off until asked for', async ({ page }) => {
+  const sw = page.getByRole('switch', { name: 'Sound' });
+  await expect(sw).toHaveAttribute('aria-checked', 'false');
+  await sw.click();
+  await expect(sw).toHaveAttribute('aria-checked', 'true');
+  await sw.click();
+  await expect(sw).toHaveAttribute('aria-checked', 'false');
+});
+
 test.describe('laptop only', () => {
   test.skip(({ viewport }) => viewport!.width < 1024);
 
@@ -165,6 +197,11 @@ test.describe('reduced motion', () => {
           .map((n) => n.textContent),
       );
       expect(hidden, id).toEqual([]);
+    }
+    for (const line of await page.locator('[data-interlude] p:not(.sr)').all()) {
+      await line.scrollIntoViewIfNeeded();
+      await expect(line).toBeVisible();
+      await expect(line).toHaveCSS('opacity', '1');
     }
     const running = await page.evaluate(
       () =>

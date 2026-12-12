@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import { Clock } from 'lucide-react';
 import { Copy, delay, Eyebrow, HeaderBlurb, SectionFooter, SpinBadge, type Vars } from '@/components/ui';
+import { Words } from '@/components/ui/Words';
 import { useScene } from '@/components/motion/useScene';
 import { badge, cases, footer, header, moves, sub } from '@/content/cases';
 import { CaseArt } from './CaseArt';
@@ -47,10 +48,10 @@ export function Cases() {
       </div>
       <div className={s.head}>
         <h2 className="display">
-          <span className="rise block">{header.line1}</span>
-          <span className="rise block italic" style={delay(0.15)}>
+          <Words>{header.line1}</Words>
+          <Words className="italic" start={2}>
             {header.line2}
-          </span>
+          </Words>
         </h2>
         <p className="rise mx-auto mt-4 max-w-[470px] text-[15.5px] text-muted" style={delay(0.3)}>
           {sub}

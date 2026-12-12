@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Eyebrow, type Vars } from '@/components/ui';
+import { cue } from '@/components/sound/cue';
 import { mind } from '@/content/stillness';
 import { edges, nodes } from './brain';
 import s from './mind.module.css';
@@ -89,7 +90,10 @@ export function Mind() {
             type="button"
             role="switch"
             aria-checked={on}
-            onClick={() => setOn(!on)}
+            onClick={() => {
+              setOn(!on);
+              cue(on ? 'busy' : 'calm');
+            }}
             className={s.switch}
           >
             <span className={s.rail}>

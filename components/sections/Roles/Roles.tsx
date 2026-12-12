@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Avatar } from '@/components/ui/Avatar';
 import { Copy, SectionFooter, SectionHeader, type Vars } from '@/components/ui';
+import { cue } from '@/components/sound/cue';
 import { useScene } from '@/components/motion/useScene';
 import { footer, header, roles, ui, type Role } from '@/content/roles';
 import { site } from '@/content/site';
@@ -46,6 +47,7 @@ function Badge({ r, i }: { r: Role; i: number }) {
   const back = useRef<HTMLButtonElement>(null);
   const flip = () => {
     setFlipped(!flipped);
+    cue('flip');
     // The visible face is the only one that can be focused, so hand focus over.
     requestAnimationFrame(() => (flipped ? front : back).current?.focus({ preventScroll: true }));
   };
