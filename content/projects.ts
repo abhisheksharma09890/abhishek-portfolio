@@ -49,7 +49,7 @@ export const projects: Project[] = [
     proof: ['2 paying customers', '₹0 ad spend', 'Launched Nov 2026'],
     bg: 'linear-gradient(160deg,#FBE6EE,#F6D9F2 60%,#ECE8FF)',
     repo: null,
-    live: null,
+    live: 'https://www.dinesight.in',
   },
   {
     id: 'gman-dehazing',
@@ -75,9 +75,10 @@ export const projects: Project[] = [
     where: 'HTML · CSS · JS snippets',
     story: ['Animations you can copy-paste', 'Plain HTML, CSS and JS', 'No install'],
     stack: ['HTML', 'CSS', 'JavaScript'],
-    proof: ['Status: building', '[ADD: launch date]', '[ADD: live link]'],
+    proof: ['Status: building', '[ADD: launch date]'],
     bg: 'linear-gradient(160deg,#121212,#2A2440)',
     repo: null,
+    live: 'https://www.pastemotion.dev',
   },
   {
     id: 'nft-marketplace',
@@ -96,7 +97,7 @@ export const projects: Project[] = [
 ];
 
 export const address = 'abhisheksharma.tech/projects/';
-export const placeholders = { repo: '[ADD: GitHub link]', live: '[ADD: live link]' };
+export const placeholders = { repo: '[ADD: GitHub link]' };
 
 export const stats = [
   { value: '2 paying', label: 'DineSight customers, ₹0 ad spend' },

@@ -191,6 +191,26 @@ test.describe('laptop only', () => {
   });
 });
 
+test('projects: DineSight and Paste Motion link to their live sites', async ({ page }) => {
+  await goTo(page, 'projects');
+  const next = page.locator('#projects').getByRole('button', { name: /next/i }).first();
+  const dialog = page.locator('#projects dialog');
+  await page.getByRole('button', { name: 'Expand DineSight' }).click();
+  await expect(dialog.getByRole('link', { name: 'Live site' })).toHaveAttribute(
+    'href',
+    'https://www.dinesight.in',
+  );
+  await page.keyboard.press('Escape');
+  await next.click();
+  await next.click();
+  await page.getByRole('button', { name: 'Expand Paste Motion' }).click();
+  await expect(dialog.getByRole('link', { name: 'Live site' })).toHaveAttribute(
+    'href',
+    'https://www.pastemotion.dev',
+  );
+  await expect(dialog).not.toContainText('[ADD: live link]');
+});
+
 test('projects: the gallery advances', async ({ page }) => {
   await goTo(page, 'projects');
   const active = page.getByTestId('coverflow').locator('[data-off="0"]');
