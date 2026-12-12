@@ -160,8 +160,8 @@
     position: relative;
     height: calc(800px * var(--s));
     margin-top: calc(-70px * var(--s));
-    -webkit-mask-image: linear-gradient(#000 86%, transparent);
-    mask-image: linear-gradient(#000 86%, transparent);
+    -webkit-mask-image: linear-gradient(#000 94%, transparent);
+    mask-image: linear-gradient(#000 94%, transparent);
   }
   .pivot {
     position: absolute;

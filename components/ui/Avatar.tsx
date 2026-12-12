@@ -8,7 +8,7 @@ export function Avatar({ size, className = '' }: { size: number; className?: str
         width={size}
         height={size}
         loading="lazy"
-        className={`rounded-full object-cover ${className}`}
+        className={`shrink-0 rounded-full object-cover ${className}`}
         style={{ width: size, height: size }}
       />
     </picture>
